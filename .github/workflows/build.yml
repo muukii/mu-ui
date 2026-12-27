@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# A new push makes the run before it pointless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   swift:
     runs-on: macos-26
@@ -17,9 +22,12 @@ jobs:
       - run: xcodebuild -version
       - uses: jdx/mise-action@v5
       - run: mise run check
+        timeout-minutes: 10
       - run: mise run screenshots
+        if: ${{ !cancelled() }}
+        timeout-minutes: 15
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: screenshots
           path: screenshots
