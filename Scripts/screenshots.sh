@@ -69,13 +69,4 @@ picture() { # name, page, tint
   sleep 3
   xcrun simctl io "$device" screenshot "$out/$1.png"
 }
-for mode in light dark large; do
-  case $mode in
-    light) xcrun simctl ui "$device" appearance light ;;
-    dark) xcrun simctl ui "$device" appearance dark ;;
-    large) xcrun simctl ui "$device" appearance light; xcrun simctl ui "$device" content_size accessibility-large ;;
-  esac
-  for page in buttons choices containers; do picture "$page-$mode" $page start; done
-done
-xcrun simctl ui "$device" content_size large
-for tint in blue yellow; do for page in buttons choices; do picture "$page-$tint" $page $tint; done; done
+for page in row-sizes 0 1 2 3; do picture "row-$page" $page start; done

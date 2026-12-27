@@ -7,10 +7,19 @@ import SwiftUI
 struct GalleryApp: App {
   var body: some Scene {
     WindowGroup {
+      if UserDefaults.standard.string(forKey: "page") == "row-sizes" {
+        ScrollView { VStack(alignment: .leading, spacing: 20) { RowSizesPage() }.frame(maxWidth: .infinity, alignment: .leading).padding(DS.Space.s16) }
+          .background(DS.Colors.ground).tintColor(DS.Colors.tintColor)
+      } else if let at = UserDefaults.standard.string(forKey: "page").flatMap(Int.init), RowSize.allCases.indices.contains(at) {
+        #if os(iOS)
+        RowSizesInPlace(row: RowSize.allCases[at]).tintColor(DS.Colors.tintColor)
+        #endif
+      } else {
       GalleryScreen(
         page: UserDefaults.standard.string(forKey: "page").flatMap(GalleryPage.init) ?? .buttons,
         tint: UserDefaults.standard.string(forKey: "tint").flatMap(GalleryTint.init) ?? .start
       )
+      }
     }
   }
 }

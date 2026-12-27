@@ -1,31 +1,27 @@
-name: Build
-
+name: Row sizes
 on:
   push:
-    branches: [main]
-  pull_request:
-
+    branches: [row-sizes]
 permissions:
-  contents: read
-
-# A new push makes the run before it pointless.
+  contents: write
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: row-sizes
   cancel-in-progress: true
-
 jobs:
-  swift:
+  pictures:
     runs-on: macos-26
-    timeout-minutes: 30
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
-      - run: xcodebuild -version
-      - uses: jdx/mise-action@v5
-      - run: mise run check
-        timeout-minutes: 10
-  copies:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v5
-      - run: Scripts/check-copies.sh
+      - run: Scripts/screenshots.sh pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures
+          path: pictures
+      # Pictures stay off main: they go to a branch of their own.
+      - if: always()
+        run: |
+          mkdir out && cp pictures/*.png out/ && cd out && git init -q -b row-sizes-pictures
+          git add . && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Pictures of the row sizes"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" row-sizes-pictures
