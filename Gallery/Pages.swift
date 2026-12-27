@@ -46,6 +46,8 @@ struct ButtonsPage: View {
       RevealCapsule("Scroll to tab", action: {}) {
         Image(systemName: "globe").font(.system(size: 10)).foregroundStyle(.black)
       }
+      // It keeps room for its open width, so in the middle it does not look out of line.
+      .frame(maxWidth: .infinity)
     }
   }
 
