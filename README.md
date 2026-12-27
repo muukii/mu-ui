@@ -37,8 +37,16 @@ iOS 17 or macOS 14. Building needs Xcode 26.
 Search, tabs, sidebar, table and alert are the system's own, so there is nothing to import.
 [Examples](Examples) shows them next to `MuUI`.
 
-To see every part, open the package in Xcode and look at the previews in [Gallery](Gallery), or run
-`Scripts/screenshots.sh <folder>`, which pictures them on the simulator in light, dark and large text.
+To see every part, open the package in Xcode and look at the previews in [Gallery](Gallery).
+
+## Working on it
+
+Two commands, with [mise](https://mise.jdx.dev):
+
+```sh
+mise run check        # everything a pull request has to pass
+mise run screenshots  # every part on the simulator, into screenshots/
+```
 
 ## For an AI
 

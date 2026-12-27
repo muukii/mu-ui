@@ -32,8 +32,30 @@ P
 codesign --force --sign - "$app"
 
 # A simulator of its own, taken away at the end, so that no setting of yours changes.
-runtime=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; print([r for r in json.load(sys.stdin)["runtimes"] if r["isAvailable"] and r["platform"] == "iOS"][-1]["identifier"])')
-kind=$(xcrun simctl list runtimes -j | python3 -c 'import json,sys; r=[r for r in json.load(sys.stdin)["runtimes"] if r["isAvailable"] and r["platform"] == "iOS"][-1]; print([d for d in r["supportedDeviceTypes"] if d["productFamily"] == "iPhone" and "Pro" in d["name"] and "Max" not in d["name"]][-1]["identifier"])')
+# simctl does not promise an order. Prefer the newest Pro, then its newest available iOS.
+pair=$(xcrun simctl list runtimes -j | python3 -c '
+import json, re, sys
+
+candidates = []
+for runtime in json.load(sys.stdin)["runtimes"]:
+    if not runtime["isAvailable"] or runtime["platform"] != "iOS":
+        continue
+    version = tuple(map(int, runtime["version"].split(".")))
+    if version < (26,):
+        continue
+    for device in runtime["supportedDeviceTypes"]:
+        match = re.fullmatch(r"iPhone ([0-9]+) Pro", device["name"])
+        if match:
+            candidates.append((int(match[1]), version, device["identifier"], runtime["identifier"]))
+
+if not candidates:
+    sys.exit("No iPhone Pro simulator is available on iOS 26 or later.")
+_, _, kind, runtime = max(candidates)
+print(kind, runtime)
+')
+read -r kind runtime <<EOF
+$pair
+EOF
 device=$(xcrun simctl create MuUIGallery "$kind" "$runtime")
 trap 'xcrun simctl shutdown "$device" || true; xcrun simctl delete "$device"' EXIT
 echo "$kind on $runtime"
