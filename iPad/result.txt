@@ -1,0 +1,4 @@
+Test Case '-[LabUITests.LabTests test5Hover]' passed (117.489 seconds).
+Test Suite 'LabTests' passed at 2026-12-27 23:54:59.356.
+Test Suite 'LabUITests.xctest' passed at 2026-12-27 23:54:59.356.
+Test Suite 'Selected tests' passed at 2026-12-27 23:54:59.356.

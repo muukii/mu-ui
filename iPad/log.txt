@@ -1,0 +1,138 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Lab.xcodeproj -scheme Lab -derivedDataPath dd -destination id=BEAF3BED-A282-4069-AF62-68445E7917F3 -parallel-testing-enabled NO -resultBundlePath out-iPad.xcresult "-only-testing:LabUITests/LabTests/test5Hover"
+
+Writing result bundle at path:
+	/Users/runner/work/mu-ui/mu-ui/out-iPad.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:BEAF3BED-A282-4069-AF62-68445E7917F3, OS:26.2, name:LabiPad }
+{ platform:iOS Simulator, arch:x86_64, id:BEAF3BED-A282-4069-AF62-68445E7917F3, OS:26.2, name:LabiPad }
+2026-12-27 23:52:54.298810+0000 LabUITests-Runner[16876:56760] [Default] Running tests...
+2026-12-27 23:52:54.432325+0000 LabUITests-Runner[16876:56760] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-27 23:53:01.860.
+Test Suite 'LabUITests.xctest' started at 2026-12-27 23:53:01.862.
+Test Suite 'LabTests' started at 2026-12-27 23:53:01.862.
+Test Case '-[LabUITests.LabTests test5Hover]' started.
+    t =     0.00s Start Test at 2026-12-27 23:53:01.867
+    t =     0.75s Set Up
+LAB pointer true
+    t =     0.77s Open app.muukii.lab
+    t =     0.77s     Launch app.muukii.lab
+    t =    13.47s         Setting up automation session
+    t =    15.33s         Wait for app.muukii.lab to idle
+    t =    17.49s Waiting 20.0s for "frames" StaticText to exist
+    t =    18.55s     Checking `Expect predicate `existsNoRetry == 1` for object "frames" StaticText`
+    t =    18.57s         Checking existence of `"frames" StaticText`
+    t =    19.76s Find the "frames" StaticText
+LAB frames hover hover-automatic.button=60.0,815.5,96.5,20.5;hover-automatic.text=60.0,815.5,96.5,20.5;hover-bordered.button=60.0,556.5,120.5,34.5;hover-bordered.text=72.0,563.5,96.5,20.5;hover-borderless.button=60.0,311.5,96.5,20.5;hover-borderless.text=60.0,311.5,96.5,20.5;hover-highlight.button=60.0,693.0,96.5,20.5;hover-highlight.text=60.0,693.0,96.5,20.5;hover-none.button=60.0,189.0,96.5,20.5;hover-none.text=60.0,189.0,96.5,20.5;hover-plain.button=60.0,434.0,96.5,20.5;hover-plain.text=60.0,434.0,96.5,20.5
+    t =    19.86s Hover over Target Application 'app.muukii.lab'[0.90, 0.95]
+    t =    19.86s     Wait for app.muukii.lab to idle
+    t =    19.87s     Find the Target Application 'app.muukii.lab'
+    t =    19.92s     Check for interrupting elements affecting "Lab" Application
+    t =    20.02s         Wait for com.apple.springboard to idle
+    t =    20.23s     Synthesize event
+    t =    20.25s         Find the Target Application 'app.muukii.lab'
+    t =    20.27s         Find the Target Application 'app.muukii.lab'
+    t =    20.36s         Find the Target Application 'app.muukii.lab'
+    t =    25.92s     Wait for app.muukii.lab to idle
+LAB window hover-nothing 1798415607.787 1798415611.797
+    t =    29.94s Checking existence of `"Two" Button`
+    t =    30.17s Hover over "Two" Button
+    t =    30.17s     Wait for app.muukii.lab to idle
+    t =    30.18s     Find the "Two" Button
+    t =    30.29s     Check for interrupting elements affecting "Two" Button
+    t =    30.47s         Wait for com.apple.springboard to idle
+    t =    30.52s     Synthesize event
+    t =    35.90s     Wait for app.muukii.lab to idle
+LAB window hover-known 1798415617.772 1798415623.777
+    t =    42.32s Checking existence of `"hover-none" Button`
+    t =    42.41s Hover over "hover-none" Button
+    t =    42.41s     Wait for app.muukii.lab to idle
+    t =    42.42s     Find the "hover-none" Button
+    t =    42.45s     Check for interrupting elements affecting "hover-none" Button
+    t =    42.52s         Wait for com.apple.springboard to idle
+    t =    42.59s     Synthesize event
+    t =    47.99s     Wait for app.muukii.lab to idle
+LAB window hover-none 1798415629.862 1798415635.876
+    t =    54.01s Checking existence of `"hovered" StaticText`
+    t =    54.08s Find the "hovered" StaticText
+LAB hover none noticed=
+    t =    54.40s Checking existence of `"hover-borderless" Button`
+    t =    54.46s Hover over "hover-borderless" Button
+    t =    54.46s     Wait for app.muukii.lab to idle
+    t =    54.47s     Find the "hover-borderless" Button
+    t =    54.52s     Check for interrupting elements affecting "hover-borderless" Button
+    t =    54.64s         Wait for com.apple.springboard to idle
+    t =    54.71s     Synthesize event
+    t =    60.07s     Wait for app.muukii.lab to idle
+LAB window hover-borderless 1798415641.949 1798415647.956
+    t =    66.10s Checking existence of `"hovered" StaticText`
+    t =    66.18s Find the "hovered" StaticText
+LAB hover borderless noticed=
+    t =    66.53s Checking existence of `"hover-plain" Button`
+    t =    66.62s Hover over "hover-plain" Button
+    t =    66.62s     Wait for app.muukii.lab to idle
+    t =    66.64s     Find the "hover-plain" Button
+    t =    66.69s     Check for interrupting elements affecting "hover-plain" Button
+    t =    66.77s         Wait for com.apple.springboard to idle
+    t =    66.84s     Synthesize event
+    t =    72.21s     Wait for app.muukii.lab to idle
+LAB window hover-plain 1798415654.080 1798415660.088
+    t =    78.23s Checking existence of `"hovered" StaticText`
+    t =    78.30s Find the "hovered" StaticText
+LAB hover plain noticed=
+    t =    78.62s Checking existence of `"hover-bordered" Button`
+    t =    78.70s Hover over "hover-bordered" Button
+    t =    78.70s     Wait for app.muukii.lab to idle
+    t =    78.71s     Find the "hover-bordered" Button
+    t =    78.76s     Check for interrupting elements affecting "hover-bordered" Button
+    t =    78.81s         Wait for com.apple.springboard to idle
+    t =    78.88s     Synthesize event
+    t =    84.27s     Wait for app.muukii.lab to idle
+LAB window hover-bordered 1798415666.142 1798415672.153
+    t =    90.29s Checking existence of `"hovered" StaticText`
+    t =    90.72s Find the "hovered" StaticText
+LAB hover bordered noticed=
+    t =    91.34s Checking existence of `"hover-highlight" Button`
+    t =    92.77s Hover over "hover-highlight" Button
+    t =    92.77s     Wait for app.muukii.lab to idle
+    t =    92.79s     Find the "hover-highlight" Button
+    t =    92.91s     Check for interrupting elements affecting "hover-highlight" Button
+    t =    92.99s         Wait for com.apple.springboard to idle
+    t =    93.05s     Synthesize event
+    t =    98.49s     Wait for app.muukii.lab to idle
+LAB window hover-highlight 1798415680.362 1798415686.373
+    t =   104.51s Checking existence of `"hovered" StaticText`
+    t =   104.58s Find the "hovered" StaticText
+LAB hover highlight noticed=
+    t =   104.93s Checking existence of `"hover-automatic" Button`
+    t =   105.02s Hover over "hover-automatic" Button
+    t =   105.02s     Wait for app.muukii.lab to idle
+    t =   105.02s     Find the "hover-automatic" Button
+    t =   105.24s     Check for interrupting elements affecting "hover-automatic" Button
+    t =   105.37s         Wait for com.apple.springboard to idle
+    t =   105.44s     Synthesize event
+    t =   110.86s     Wait for app.muukii.lab to idle
+LAB window hover-automatic 1798415692.731 1798415698.744
+    t =   116.88s Checking existence of `"hovered" StaticText`
+    t =   116.91s Find the "hovered" StaticText
+LAB hover automatic noticed=
+    t =   117.14s Tear Down
+Test Case '-[LabUITests.LabTests test5Hover]' passed (117.489 seconds).
+Test Suite 'LabTests' passed at 2026-12-27 23:54:59.356.
+	 Executed 1 test, with 0 failures (0 unexpected) in 117.489 (117.493) seconds
+Test Suite 'LabUITests.xctest' passed at 2026-12-27 23:54:59.356.
+	 Executed 1 test, with 0 failures (0 unexpected) in 117.489 (117.494) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 23:54:59.356.
+	 Executed 1 test, with 0 failures (0 unexpected) in 117.489 (117.496) seconds
+2026-12-27 23:55:01.615 xcodebuild[14237:49528] [MT] IDETestOperationsObserverDebug: 160.304 elapsed -- Testing started completed.
+2026-12-27 23:55:01.615 xcodebuild[14237:49528] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 23:55:01.615 xcodebuild[14237:49528] [MT] IDETestOperationsObserverDebug: 160.304 sec, +160.304 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/mu-ui/mu-ui/out-iPad.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

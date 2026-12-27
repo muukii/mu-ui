@@ -1,0 +1,156 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Lab.xcodeproj -scheme Lab -derivedDataPath dd -destination id=E0072F66-29B6-4A6E-9F41-E0A0F6BE93FE -parallel-testing-enabled NO -resultBundlePath out-iPhone.xcresult "-only-testing:LabUITests/LabTests/test2Pressed"
+
+Writing result bundle at path:
+	/Users/runner/work/mu-ui/mu-ui/out-iPhone.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:E0072F66-29B6-4A6E-9F41-E0A0F6BE93FE, OS:26.2, name:LabiPhone }
+{ platform:iOS Simulator, arch:x86_64, id:E0072F66-29B6-4A6E-9F41-E0A0F6BE93FE, OS:26.2, name:LabiPhone }
+2026-12-27 23:46:07.103402+0000 LabUITests-Runner[8302:29869] [Default] Running tests...
+2026-12-27 23:46:07.268430+0000 LabUITests-Runner[8302:30333] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-27 23:46:07.312636+0000 LabUITests-Runner[8302:30329] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-27 23:46:15.446.
+Test Suite 'LabUITests.xctest' started at 2026-12-27 23:46:15.450.
+Test Suite 'LabTests' started at 2026-12-27 23:46:15.450.
+Test Case '-[LabUITests.LabTests test2Pressed]' started.
+    t =     0.01s Start Test at 2026-12-27 23:46:15.456
+    t =     0.79s Set Up
+    t =     0.82s Open app.muukii.lab
+    t =     0.82s     Launch app.muukii.lab
+    t =     9.26s         Setting up automation session
+    t =    10.87s         Wait for app.muukii.lab to idle
+    t =    13.08s Waiting 20.0s for "frames" StaticText to exist
+    t =    14.09s     Checking `Expect predicate `existsNoRetry == 1` for object "frames" StaticText`
+    t =    14.09s         Checking existence of `"frames" StaticText`
+    t =    15.24s Checking existence of `"below-none" Button`
+    t =    15.33s Press "below-none" Button for 3.5 seconds
+    t =    15.33s     Wait for app.muukii.lab to idle
+    t =    15.34s     Find the "below-none" Button
+    t =    15.43s     Check for interrupting elements affecting "below-none" Button
+    t =    15.59s     Synthesize event
+    t =    19.48s     Wait for app.muukii.lab to idle
+LAB window press-below-none 1798415190.777 1798415194.935
+    t =    20.49s Checking existence of `"below-borderless" Button`
+    t =    20.68s Press "below-borderless" Button for 3.5 seconds
+    t =    20.68s     Wait for app.muukii.lab to idle
+    t =    20.68s     Find the "below-borderless" Button
+    t =    20.75s     Check for interrupting elements affecting "below-borderless" Button
+    t =    20.87s     Synthesize event
+    t =    24.62s     Wait for app.muukii.lab to idle
+LAB window press-below-borderless 1798415196.127 1798415200.080
+    t =    25.64s Checking existence of `"below-plain" Button`
+    t =    25.82s Press "below-plain" Button for 3.5 seconds
+    t =    25.82s     Wait for app.muukii.lab to idle
+    t =    25.82s     Find the "below-plain" Button
+    t =    25.99s     Check for interrupting elements affecting "below-plain" Button
+    t =    26.06s     Synthesize event
+    t =    29.81s     Wait for app.muukii.lab to idle
+LAB window press-below-plain 1798415201.267 1798415205.261
+    t =    30.82s Checking existence of `"below-bordered" Button`
+    t =    30.93s Press "below-bordered" Button for 3.5 seconds
+    t =    30.93s     Wait for app.muukii.lab to idle
+    t =    30.93s     Find the "below-bordered" Button
+    t =    31.02s     Check for interrupting elements affecting "below-bordered" Button
+    t =    31.09s     Synthesize event
+    t =    34.83s     Wait for app.muukii.lab to idle
+LAB window press-below-bordered 1798415206.376 1798415210.287
+    t =    35.85s Open app.muukii.lab
+    t =    35.85s     Launch app.muukii.lab
+    t =    35.85s         Terminate app.muukii.lab:8895
+    t =    38.17s         Setting up automation session
+    t =    40.15s         Wait for app.muukii.lab to idle
+    t =    41.99s Waiting 20.0s for "frames" StaticText to exist
+    t =    43.04s     Checking `Expect predicate `existsNoRetry == 1` for object "frames" StaticText`
+    t =    43.04s         Checking existence of `"frames" StaticText`
+    t =    44.22s Checking existence of `"row-none" Button`
+    t =    44.94s Press "row-none" Button for 3.5 seconds
+    t =    44.94s     Wait for app.muukii.lab to idle
+    t =    44.99s     Find the "row-none" Button
+    t =    45.55s     Check for interrupting elements affecting "row-none" Button
+    t =    45.67s     Synthesize event
+    t =    49.44s     Wait for app.muukii.lab to idle
+LAB window press-row-none 1798415220.394 1798415225.146
+    t =    50.70s Checking existence of `"row-borderless" Button`
+    t =    51.20s Press "row-borderless" Button for 3.5 seconds
+    t =    51.20s     Wait for app.muukii.lab to idle
+    t =    51.21s     Find the "row-borderless" Button
+    t =    51.44s     Check for interrupting elements affecting "row-borderless" Button
+    t =    51.55s     Synthesize event
+    t =    55.33s     Wait for app.muukii.lab to idle
+LAB window press-row-borderless 1798415226.653 1798415230.786
+    t =    56.34s Checking existence of `"row-plain" Button`
+    t =    56.59s Press "row-plain" Button for 3.5 seconds
+    t =    56.59s     Wait for app.muukii.lab to idle
+    t =    56.59s     Find the "row-plain" Button
+    t =    56.74s     Check for interrupting elements affecting "row-plain" Button
+    t =    56.82s     Synthesize event
+    t =    60.62s     Wait for app.muukii.lab to idle
+LAB window press-row-plain 1798415232.041 1798415236.086
+    t =    61.64s Checking existence of `"row-bordered" Button`
+    t =    61.90s Press "row-bordered" Button for 3.5 seconds
+    t =    61.90s     Wait for app.muukii.lab to idle
+    t =    61.90s     Find the "row-bordered" Button
+    t =    62.11s     Check for interrupting elements affecting "row-bordered" Button
+    t =    62.23s     Synthesize event
+    t =    66.00s     Wait for app.muukii.lab to idle
+LAB window press-row-bordered 1798415237.351 1798415241.455
+    t =    67.01s Open app.muukii.lab
+    t =    67.02s     Launch app.muukii.lab
+    t =    67.02s         Terminate app.muukii.lab:10083
+    t =    68.65s         Setting up automation session
+    t =    71.00s         Wait for app.muukii.lab to idle
+    t =    72.80s Waiting 20.0s for "frames" StaticText to exist
+    t =    73.86s     Checking `Expect predicate `existsNoRetry == 1` for object "frames" StaticText`
+    t =    73.87s         Checking existence of `"frames" StaticText`
+    t =    74.99s Checking existence of `"mixed-none" Button`
+    t =    75.13s Press "mixed-none" Button for 3.5 seconds
+    t =    75.13s     Wait for app.muukii.lab to idle
+    t =    75.13s     Find the "mixed-none" Button
+    t =    75.24s     Check for interrupting elements affecting "mixed-none" Button
+    t =    75.31s     Synthesize event
+    t =    79.08s     Wait for app.muukii.lab to idle
+LAB window press-mixed-none 1798415250.576 1798415254.796
+    t =    80.36s Checking existence of `"mixed-borderless" Button`
+    t =    80.69s Press "mixed-borderless" Button for 3.5 seconds
+    t =    80.69s     Wait for app.muukii.lab to idle
+    t =    80.69s     Find the "mixed-borderless" Button
+    t =    80.96s     Check for interrupting elements affecting "mixed-borderless" Button
+    t =    81.09s     Synthesize event
+    t =    84.89s     Wait for app.muukii.lab to idle
+LAB window press-mixed-borderless 1798415256.137 1798415260.356
+    t =    85.92s Checking existence of `"mixed-plain" Button`
+    t =    86.11s Press "mixed-plain" Button for 3.5 seconds
+    t =    86.11s     Wait for app.muukii.lab to idle
+    t =    86.12s     Find the "mixed-plain" Button
+    t =    86.29s     Check for interrupting elements affecting "mixed-plain" Button
+    t =    86.38s     Synthesize event
+    t =    90.17s     Wait for app.muukii.lab to idle
+LAB window press-mixed-plain 1798415261.563 1798415265.672
+    t =    91.23s Checking existence of `"mixed-bordered" Button`
+    t =    91.50s Press "mixed-bordered" Button for 3.5 seconds
+    t =    91.50s     Wait for app.muukii.lab to idle
+    t =    91.50s     Find the "mixed-bordered" Button
+    t =    91.69s     Check for interrupting elements affecting "mixed-bordered" Button
+    t =    91.80s     Synthesize event
+    t =    95.58s     Wait for app.muukii.lab to idle
+LAB window press-mixed-bordered 1798415266.949 1798415271.038
+    t =    96.61s Tear Down
+Test Case '-[LabUITests.LabTests test2Pressed]' passed (97.020 seconds).
+Test Suite 'LabTests' passed at 2026-12-27 23:47:52.477.
+	 Executed 1 test, with 0 failures (0 unexpected) in 97.020 (97.027) seconds
+Test Suite 'LabUITests.xctest' passed at 2026-12-27 23:47:52.483.
+	 Executed 1 test, with 0 failures (0 unexpected) in 97.020 (97.033) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 23:47:52.483.
+	 Executed 1 test, with 0 failures (0 unexpected) in 97.020 (97.037) seconds
+2026-12-27 23:47:54.174 xcodebuild[5861:22828] [MT] IDETestOperationsObserverDebug: 138.253 elapsed -- Testing started completed.
+2026-12-27 23:47:54.175 xcodebuild[5861:22828] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 23:47:54.176 xcodebuild[5861:22828] [MT] IDETestOperationsObserverDebug: 138.253 sec, +138.253 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/mu-ui/mu-ui/out-iPhone.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

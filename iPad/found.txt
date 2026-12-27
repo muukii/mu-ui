@@ -1,0 +1,16 @@
+LAB pointer true
+LAB frames hover hover-automatic.button=60.0,815.5,96.5,20.5;hover-automatic.text=60.0,815.5,96.5,20.5;hover-bordered.button=60.0,556.5,120.5,34.5;hover-bordered.text=72.0,563.5,96.5,20.5;hover-borderless.button=60.0,311.5,96.5,20.5;hover-borderless.text=60.0,311.5,96.5,20.5;hover-highlight.button=60.0,693.0,96.5,20.5;hover-highlight.text=60.0,693.0,96.5,20.5;hover-none.button=60.0,189.0,96.5,20.5;hover-none.text=60.0,189.0,96.5,20.5;hover-plain.button=60.0,434.0,96.5,20.5;hover-plain.text=60.0,434.0,96.5,20.5
+LAB window hover-nothing 1798415607.787 1798415611.797
+LAB window hover-known 1798415617.772 1798415623.777
+LAB window hover-none 1798415629.862 1798415635.876
+LAB hover none noticed=
+LAB window hover-borderless 1798415641.949 1798415647.956
+LAB hover borderless noticed=
+LAB window hover-plain 1798415654.080 1798415660.088
+LAB hover plain noticed=
+LAB window hover-bordered 1798415666.142 1798415672.153
+LAB hover bordered noticed=
+LAB window hover-highlight 1798415680.362 1798415686.373
+LAB hover highlight noticed=
+LAB window hover-automatic 1798415692.731 1798415698.744
+LAB hover automatic noticed=

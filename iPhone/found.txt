@@ -1,0 +1,12 @@
+LAB window press-below-none 1798415190.777 1798415194.935
+LAB window press-below-borderless 1798415196.127 1798415200.080
+LAB window press-below-plain 1798415201.267 1798415205.261
+LAB window press-below-bordered 1798415206.376 1798415210.287
+LAB window press-row-none 1798415220.394 1798415225.146
+LAB window press-row-borderless 1798415226.653 1798415230.786
+LAB window press-row-plain 1798415232.041 1798415236.086
+LAB window press-row-bordered 1798415237.351 1798415241.455
+LAB window press-mixed-none 1798415250.576 1798415254.796
+LAB window press-mixed-borderless 1798415256.137 1798415260.356
+LAB window press-mixed-plain 1798415261.563 1798415265.672
+LAB window press-mixed-bordered 1798415266.949 1798415271.038

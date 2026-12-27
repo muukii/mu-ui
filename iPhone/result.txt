@@ -1,0 +1,4 @@
+Test Case '-[LabUITests.LabTests test2Pressed]' passed (97.020 seconds).
+Test Suite 'LabTests' passed at 2026-12-27 23:47:52.477.
+Test Suite 'LabUITests.xctest' passed at 2026-12-27 23:47:52.483.
+Test Suite 'Selected tests' passed at 2026-12-27 23:47:52.483.

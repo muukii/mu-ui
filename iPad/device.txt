@@ -1,0 +1,1 @@
+com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M5-16GB com.apple.CoreSimulator.SimRuntime.iOS-26-2
