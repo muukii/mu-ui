@@ -19,7 +19,8 @@ echo "$pair" | tee "$out/device.txt"
 udid=$(xcrun simctl create "Lab$family" $pair)
 xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b
 xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100
-( while :; do t=$(python3 -c 'import time; print("%.3f" % time.time())'); xcrun simctl io "$udid" screenshot "/tmp/shots-$family/$t.png" >/dev/null 2>&1; done ) &
+open -a Simulator --args -CurrentDeviceUDID "$udid" || true; sleep 15
+( while :; do t=$(python3 -c 'import time; print("%.3f" % time.time())'); xcrun simctl io "$udid" screenshot "/tmp/shots-$family/$t.png" >/dev/null 2>&1; screencapture -x "/tmp/shots-$family/screen-$t.png" >/dev/null 2>&1; done ) &
 shots=$!
 only=""; for t in "$@"; do only="$only -only-testing:LabUITests/LabTests/$t"; done
 xcodebuild test-without-building -project Lab.xcodeproj -scheme Lab -derivedDataPath dd -destination "id=$udid" \
@@ -31,7 +32,7 @@ grep -E "error:|failed|passed" "$out/log.txt" | head -40 > "$out/result.txt"
 python3 - "$out" "/tmp/shots-$family" <<'P'
 import os, shutil, sys
 out, shots = sys.argv[1:]
-times = sorted(float(n[:-4]) for n in os.listdir(shots) if n.endswith(".png"))
+times = sorted(float(n[:-4]) for n in os.listdir(shots) if n.endswith(".png") and n[0].isdigit())
 for line in open(out + "/found.txt"):
     if not line.startswith("LAB window"): continue
     _, _, name, a, b = line.split()
@@ -39,7 +40,11 @@ for line in open(out + "/found.txt"):
     # A press starts a little after the call: take pictures from the later half, before the finger lifts.
     inside = [t for t in times if a + (b - a) * 0.35 < t < b - 0.9]
     print(name, len(inside))
-    for i, t in enumerate(inside[:4]): shutil.copy(f"{shots}/{t:.3f}.png", f"{out}/{name}-{i}.png")
+    for i, t in enumerate(inside[:4]): 
+        shutil.copy(f"{shots}/{t:.3f}.png", f"{out}/{name}-{i}.png")
+        mac = f"{shots}/screen-{t:.3f}.png"
+        if os.path.exists(mac): shutil.copy(mac, f"{out}/mac-{name}-{i}.png")
 P
+cp /tmp/xcui-*.png "$out/" 2>/dev/null
 tail -5 "$out/log.txt"
 xcrun simctl shutdown "$udid"; xcrun simctl delete "$udid"

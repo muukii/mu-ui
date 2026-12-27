@@ -21,14 +21,14 @@ jobs:
       - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)" || true
       - run: xcodebuild -version && xcrun simctl list runtimes && brew install xcodegen && xcodegen generate
       - run: xcodebuild build-for-testing -quiet -project Lab.xcodeproj -scheme Lab -derivedDataPath dd -destination 'generic/platform=iOS Simulator'
-      - run: ./run.sh iPhone test1Rest test2Pressed test3Reach test4Row
+      - run: ./run.sh iPhone test2Pressed
         timeout-minutes: 20
-      - run: ./run.sh iPad test1Rest test5Hover
+      - run: ./run.sh iPad test5Hover
         if: always()
         timeout-minutes: 12
       # Pictures and numbers go to a branch of their own.
       - if: always()
         run: |
-          mkdir -p out && cd out && git init -q -b text-button-lab-results-${{ matrix.os }}
+          mkdir -p out && cd out && git init -q -b text-button-lab-hover-${{ matrix.os }}
           git add . && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "What iOS does with a text-only button"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" text-button-lab-results-${{ matrix.os }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" text-button-lab-hover-${{ matrix.os }}

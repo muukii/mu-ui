@@ -28,6 +28,7 @@ enum Look: String, CaseIterable, Identifiable {
 final class Log: ObservableObject {
   @Published var frames: [String: CGRect] = [:]
   @Published var pressed: [String] = []
+  @Published var hovered: [String] = []
   var text: String {
     frames.sorted { $0.key < $1.key }
       .map { String(format: "%@=%.1f,%.1f,%.1f,%.1f", $0.key, $0.value.minX, $0.value.minY, $0.value.width, $0.value.height) }
@@ -58,6 +59,7 @@ struct Sample: View {
     styled
       .accessibilityIdentifier(key)
       .measured(key + ".button")
+      .onHover { if $0 { log.hovered.append(key) } }
   }
 
   private var button: some View {
@@ -87,6 +89,7 @@ struct Root: View {
         VStack(spacing: 0) {
           Text(log.text).accessibilityIdentifier("frames")
           Text(log.pressed.joined(separator: ",")).accessibilityIdentifier("pressed")
+          Text(log.hovered.joined(separator: ",")).accessibilityIdentifier("hovered")
         }
         .font(.system(size: 1)).lineLimit(1).frame(width: 40, height: 4).opacity(0.02)
         .allowsHitTesting(false)
@@ -189,6 +192,11 @@ struct Hover: View {
       }
     }
     .padding(60)
+    // Something the system highlights by itself, to see whether a picture can show it at all.
+    .safeAreaInset(edge: .top) {
+      Picker("Known to highlight", selection: .constant(0)) { Text("One").tag(0); Text("Two").tag(1) }
+        .pickerStyle(.segmented).frame(width: 300).accessibilityIdentifier("hover-known")
+    }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
   }
 }

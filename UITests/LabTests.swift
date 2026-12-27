@@ -28,6 +28,11 @@ final class LabTests: XCTestCase {
     say(String(format: "accessibility %@=%.1f,%.1f,%.1f,%.1f", key, f.minX, f.minY, f.width, f.height))
   }
 
+  /// The test's own screenshot. In the simulator the test can write to the Mac's disk.
+  private func save(_ name: String) {
+    try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: "/tmp/\(name).png"))
+  }
+
   private func hold(_ name: String, seconds: TimeInterval, _ act: () -> Void) {
     let start = now()
     act()
@@ -108,11 +113,16 @@ final class LabTests: XCTestCase {
     frames(app, "hover")
     app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.95)).hover()
     hold("hover-nothing", seconds: 3) { sleep(4) }
+    let known = app.buttons["Two"].firstMatch
+    if known.exists { known.hover(); hold("hover-known", seconds: 3) { sleep(6) }; save("xcui-hover-known") }
     for look in ["none", "borderless", "plain", "bordered", "highlight", "automatic"] {
       let button = app.buttons["hover-\(look)"].firstMatch
       guard button.exists else { say("hover \(look) missing"); continue }
       button.hover()
-      hold("hover-\(look)", seconds: 3) { sleep(4) }
+      hold("hover-\(look)", seconds: 3) { sleep(6) }
+      let seen = app.staticTexts["hovered"]
+      say("hover \(look) noticed=\(seen.exists ? seen.label : "nothing")")
+      save("xcui-hover-\(look)")
     }
   }
 }
