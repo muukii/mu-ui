@@ -21,6 +21,7 @@ public struct FilterChips<Value: Hashable & Sendable>: View {
 
   private let filters: [Filter]
   @Binding private var selection: Value
+  @Environment(\.self) private var environment
 
   public init(_ filters: [Filter], selection: Binding<Value>) {
     self.filters = filters
@@ -43,6 +44,8 @@ public struct FilterChips<Value: Hashable & Sendable>: View {
       }
       .toggleStyle(.button)
       .buttonBorderShape(.capsule)
+      // The system writes the words in the tint itself, and a pale one cannot be read.
+      .tint(DS.Tint(environment).ink)
     }
     .scrollIndicators(.hidden)
   }
