@@ -21,16 +21,20 @@ struct AppTabs: View {
         screen("Foundations")
       }
       Tab(value: Place.search, role: .search) {
-        screen("Search").searchable(text: $query)
+        screen("Search", rows: found).searchable(text: $query)
       }
     }
     .tabViewStyle(.sidebarAdaptable)
     .barStepsBack()
   }
 
-  private func screen(_ title: LocalizedStringKey) -> some View {
+  private var found: [Int] {
+    query.isEmpty ? Array(0..<40) : (0..<40).filter { $0.formatted().contains(query) }
+  }
+
+  private func screen(_ title: LocalizedStringKey, rows: [Int] = Array(0..<40)) -> some View {
     NavigationStack {
-      List(0..<40, id: \.self) { Text($0, format: .number) }
+      List(rows, id: \.self) { Text($0, format: .number) }
         .navigationTitle(title)
     }
   }
