@@ -14,7 +14,7 @@
   ];
   const USES = [
     ["By address", "Nothing to install. Give an AI the address below, and it fetches what it needs."],
-    ["As a plugin", "It updates by itself once automatic updates are on for the marketplace. It is listed in FluidGroup/fluid-skill and kept in muukii/mu-ui, next to the Swift package."],
+    ["As a plugin", "It updates by itself once automatic updates are on for the marketplace. For now it comes from FluidGroup/fluid-skill, where it can be older than the address above."],
     ["As a folder", "Unpack the zip into .claude/skills in a project, or into .claude/skills in your home folder for all of them. It stays as it is until you replace it."],
     ["One file", "Every file below can be copied. SKILL.md says which of the others to read, and when."],
   ];
