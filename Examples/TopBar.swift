@@ -29,7 +29,7 @@ struct AppTabs: View {
   }
 
   private var found: [Int] {
-    query.isEmpty ? Array(0..<40) : (0..<40).filter { String($0).contains(query) }
+    query.isEmpty ? Array(0..<40) : (0..<40).filter { $0.formatted().contains(query) }
   }
 
   private func screen(_ title: LocalizedStringKey, rows: [Int] = Array(0..<40)) -> some View {
