@@ -1,0 +1,54 @@
+// Entry: the filters above the gallery. Fields are described in the catalogue's README.md.
+(function () {
+  "use strict";
+  const { h } = Catalog;
+  const FILTERS = [["All", "all", 12], ["Motion", "motion", 5], ["Press", "press", 4], ["Drag", "drag", 2]];
+  /** Two rows of two. */
+  const group = (options) => {
+    const { element } = FilterChips.create({ options: FILTERS, label: "Sample filters", ...options });
+    element.style.justifyContent = "center";
+    return h("div", { style: "width:13rem" }, element);
+  };
+
+  Catalog.add({
+    id: "filter-chips",
+    component: "FilterChips",
+    title: "Filter chips",
+    kind: "Component", uses: ["button"],
+    tags: { "Element": ["Choice"], "Trigger": ["Press"], "Motion": ["Shrink"] },
+    words: ["filter", "chip", "count", "toggle", "selection", "tintColor", "capsule"],
+    extent: [208, 92], // two rows of large chips, 4 points apart
+    source: "Made for this page",
+    added: "2026-12-26",
+    lead: "A row of buttons that stay on, one at a time. It narrows a list to one kind, and says how many there are before you press. The filters above the gallery are the same component.",
+    // On each platform: made as, the part in short, built from, leans on or sets, ours.
+    platforms: {
+      ios: ["System + custom", "Toggle", "Toggle with .button for each, since iOS has no chip", "The tint, a capsule border shape, and the count in the label", "The row, and that one is always on"],
+      android: ["System", "FilterChip", "A row of Material 3's FilterChip", "Colours, through the theme, and the count in the label. The corners stay Material's", "Nothing"],
+      web: ["Custom", "UI SDK's Toggle", "The button of this system, one for each filter", "On, off and events come from UI SDK, through the button", "The row, and that one is always on"],
+    },
+    live: ({ speed }) => group({ speed }),
+    states: [
+      { label: "One on", size: "It takes tintColor", make: () => group({ still: "rest", value: "motion" }) },
+      { label: "Pressed", size: "As the button", make: () => group({ still: "pressed", value: "motion" }) },
+      { label: "Disabled", size: "Loses its colour", make: () => group({ still: "rest", disabled: true }) },
+      { label: "Lower", size: "36 pt, for a row of settings", make: () => group({ still: "rest", size: "regular" }) },
+    ],
+    notes: [
+      ["Buttons in a row", "Look, press and count all come from the button. What this adds is the row, and that one of them is on."],
+      ["The number comes first", "Each chip carries its count in a lighter weight, so an empty or tiny result is no surprise."],
+      ["One at a time", "Choosing a chip lets go of the others. All is a chip too, so there is always one on and always a way back."],
+      ["Chosen means tint", "Only the chip that is on has tintColor. The rest share the quiet fill of things to choose."],
+      ["Chips or a segmented control", "Use chips when the choices are many, differ in length or wrap to a second line. For two to four fixed choices, use the segmented control."],
+    ],
+    values: [
+      ["Chip", "The button with chosen set: 28, 36, 44 pt", "Button"],
+      ["Between chips", "4 pt", "Foundations"],
+      ["Always one on", "The first, unless told otherwise", "Chosen"],
+    ],
+    code: [
+      { title: "iOS", note: "The system's toggles in a row. Not compiled or tried on a device yet.", file: "entries/filter-chips/FilterChips.swift.txt" },
+      { title: "Web", note: "This system's button on Vercel's UI SDK, still in beta. The live version on this page works this way.", file: "entries/filter-chips/FilterChips.web.txt" },
+    ],
+  });
+})();
