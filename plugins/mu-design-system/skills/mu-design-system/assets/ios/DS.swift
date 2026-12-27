@@ -52,9 +52,6 @@ public enum DS {
     public static func concentric(in outer: CGFloat, gap: CGFloat, least: CGFloat = mark) -> CGFloat {
       max(outer - gap, least)
     }
-
-    /// The least width of buttons and segments, in heights. Circles and shorter capsules are fine elsewhere.
-    public static let capsuleRatio: CGFloat = 1.8
   }
 
   /// At the normal text size. A view multiplies them by its own

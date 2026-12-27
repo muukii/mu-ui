@@ -49,7 +49,7 @@
       ["Width here", "15 rem", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's split view and list. Needs iOS 17. Not compiled or tried on a device yet.", file: "entries/side-bar/SideBar.swift.txt" },
+      { title: "iOS", note: "The system's split view and list. Needs iOS 17. Built with Xcode 26, not tried on a device yet.", file: "entries/side-bar/SideBar.swift.txt" },
       { title: "Web", note: "Native links and a native popover. The live version on this page works this way.", file: "entries/side-bar/SideBar.web.txt" },
     ],
   });

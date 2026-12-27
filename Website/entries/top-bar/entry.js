@@ -52,7 +52,7 @@
       ["Search", "At most 340 pt wide", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's tabs and navigation. Needs iOS 18; what is new in iOS 26 is used where it exists. Not compiled or tried on a device yet.", file: "entries/top-bar/TopBar.swift.txt" },
+      { title: "iOS", note: "The system's tabs and navigation. Needs iOS 18; what is new in iOS 26 is used where it exists. Built with Xcode 26, not tried on a device yet.", file: "entries/top-bar/TopBar.swift.txt" },
       { title: "Web", note: "Native links, and the search field, which is built on Vercel's UI SDK (still in beta). The live version on this page works this way.", file: "entries/top-bar/TopBar.web.txt" },
     ],
   });

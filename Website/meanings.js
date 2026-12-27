@@ -102,7 +102,7 @@
     ["Colours by meaning", colors],
     ["Properties of each component", own],
     ["Using and adding meanings", rules],
-    ["Semantics on iOS", () => [CodeBlock.create({ note: "The same layer for iOS. Not compiled yet.", text: Semantics.swift() }).element]],
+    ["Semantics on iOS", () => [CodeBlock.create({ note: "The same layer for iOS.", text: Semantics.swift() }).element]],
   ];
 
   Catalog.semantics = () => h("div", { className: "detail" },

@@ -175,9 +175,10 @@ the part, there is nothing to import: write the system's own, as the examples do
 read in `assets/ios/`: the package's source, and as examples `Dialog.swift`, `SearchField.swift`,
 `SideBar.swift`, `TopBar.swift` and `DataTable.swift`.
 
-It needs iOS 17 or macOS 14, and Xcode 26 to build. It has not been built with Xcode yet: build the
-project first, and report what the compiler says instead of working around it in the app, so that
-the package can be corrected. Only a project that cannot take a package copies the files it needs.
+It needs iOS 17 or macOS 14, and Xcode 26 to build. Its parts have been looked at in the simulator,
+not on a device yet. If the compiler complains, report what it says instead of working around it in
+the app, so that the package can be corrected. Only a project that cannot take a package copies the
+files it needs.
 
 ## On Android
 

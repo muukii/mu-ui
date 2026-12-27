@@ -43,7 +43,7 @@
       ["The cell that speaks up", "Weight 600", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's table where there is room, its list where there is not. Not compiled or tried on a device yet.", file: "entries/table/DataTable.swift.txt" },
+      { title: "iOS", note: "The system's table where there is room, its list where there is not. Built with Xcode 26, not tried on a device yet.", file: "entries/table/DataTable.swift.txt" },
       { title: "Web", note: "Native elements and this system's styles, with parts named as in UI SDK. The live version on this page works this way.", file: "entries/table/DataTable.web.txt" },
     ],
   });

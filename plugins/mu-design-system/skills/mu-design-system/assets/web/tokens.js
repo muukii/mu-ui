@@ -181,7 +181,8 @@
   };
   const roomy = ([least, most]) => { const per = (most - least) / 730; return `clamp(${rem(least)}, ${rem(least - per * 390)} + ${+(per * 100).toFixed(2)}cqi, ${rem(most)})`; };
 
-  // The least width of this system's own buttons and segments, in heights. Not a rule for shapes:
+  // The least width of the buttons and segments this system draws itself, in heights: on iOS the system's own
+  // width stays. Not a rule for shapes:
   // circles and shorter capsules are both fine.
   const capsuleRatio = 1.8;
 
@@ -276,9 +277,6 @@ ${Object.entries(corner).filter(([, [radius]]) => radius !== Infinity).map(([nam
     public static func concentric(in outer: CGFloat, gap: CGFloat, least: CGFloat = mark) -> CGFloat {
       max(outer - gap, least)
     }
-
-    /// The least width of buttons and segments, in heights. Circles and shorter capsules are fine elsewhere.
-    public static let capsuleRatio: CGFloat = ${capsuleRatio}
   }
 
   /// At the normal text size. A view multiplies them by its own

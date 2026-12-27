@@ -121,7 +121,7 @@
       ["Reduce Motion", "The widths change at once", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "Custom: buttons in a row that scrolls. The picker for any other colour is the system's. Not compiled or tried on a device yet.", file: "entries/color-capsules/ColorCapsules.swift.txt" },
+      { title: "iOS", note: "Custom: buttons in a row that scrolls. The picker for any other colour is the system's. Built with Xcode 26, not tried on a device yet.", file: "entries/color-capsules/ColorCapsules.swift.txt" },
       { title: "Web", note: "Vercel's UI SDK for behaviour, still in beta, and this system's styles. The live version on this page works this way.", file: "entries/color-capsules/ColorCapsules.web.txt" },
     ],
   });

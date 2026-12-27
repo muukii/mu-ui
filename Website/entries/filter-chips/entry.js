@@ -47,7 +47,7 @@
       ["Always one on", "The first, unless told otherwise", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's toggles in a row. Not compiled or tried on a device yet.", file: "entries/filter-chips/FilterChips.swift.txt" },
+      { title: "iOS", note: "The system's toggles in a row. Built with Xcode 26, not tried on a device yet.", file: "entries/filter-chips/FilterChips.swift.txt" },
       { title: "Web", note: "This system's button on Vercel's UI SDK, still in beta. The live version on this page works this way.", file: "entries/filter-chips/FilterChips.web.txt" },
     ],
   });

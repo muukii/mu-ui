@@ -51,7 +51,7 @@
     values: [
       ["Height", "compact 28 pt, regular 36 pt, large 44 pt", "Foundations"],
       ["Gap around the highlight", "4 pt, concentric with the track", "Foundations"],
-      ["Highlight width", "The word and 16 pt on each side, at least 1.8 times the height", "Foundations"],
+      ["Highlight width", "The word and 16 pt on each side, on the web at least 1.8 times the height", "Foundations"],
       ["Label", "label at 28 pt, control at 36 and 44 pt", "Foundations"],
       ["Colour", "lift on fill; every label in ink", "Foundations"],
       ["Slide spring", "close (the one that does not overshoot)", "Foundations"],
@@ -61,7 +61,7 @@
       ["Reduce Motion", "The highlight moves at once", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's picker, with nothing drawn over it. Not compiled or tried on a device yet.", file: "entries/segmented/SegmentedControl.swift.txt" },
+      { title: "iOS", note: "The system's picker, with nothing drawn over it. Built with Xcode 26, not tried on a device yet.", file: "entries/segmented/SegmentedControl.swift.txt" },
       { title: "Web", note: "Vercel's UI SDK for behaviour, still in beta, and this system's styles. The live version on this page works this way.", file: "entries/segmented/SegmentedControl.web.txt" },
     ],
   });

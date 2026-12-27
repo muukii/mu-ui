@@ -103,7 +103,7 @@
       ["Reduce Motion", "The width changes at once, the label fades in over 0.15 s", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "Custom, for a pointer. Not compiled or tried on a device yet.", file: "entries/reveal-capsule/RevealCapsule.swift.txt" },
+      { title: "iOS", note: "Custom, for a pointer. Built with Xcode 26, not tried on a device yet.", file: "entries/reveal-capsule/RevealCapsule.swift.txt" },
       { title: "Web", note: "Vercel's UI SDK for behaviour, still in beta, and this system's styles. The live version on this page works this way.", file: "entries/reveal-capsule/RevealCapsule.web.txt" },
     ],
   });

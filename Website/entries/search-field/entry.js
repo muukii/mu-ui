@@ -59,7 +59,7 @@
       ["Width in the bar", "At most 340 pt", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's search. There is no field of our own to put anywhere. Not compiled or tried on a device yet.", file: "entries/search-field/SearchField.swift.txt" },
+      { title: "iOS", note: "The system's search. There is no field of our own to put anywhere. Built with Xcode 26, not tried on a device yet.", file: "entries/search-field/SearchField.swift.txt" },
       { title: "Web", note: "Vercel's UI SDK for behaviour, still in beta, and this system's styles. The live version on this page works this way.", file: "entries/search-field/SearchField.web.txt" },
     ],
   });

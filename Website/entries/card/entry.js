@@ -45,7 +45,7 @@
       ["Focus ring", "ink, 2 pt, 6 pt inside the picture", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "Custom, since iOS has no card. Not compiled or tried on a device yet.", file: "entries/card/Card.swift.txt" },
+      { title: "iOS", note: "Custom, since iOS has no card. Built with Xcode 26, not tried on a device yet.", file: "entries/card/Card.swift.txt" },
       { title: "Web", note: "Native elements and this system's styles, with parts named as in UI SDK. The live version on this page works this way.", file: "entries/card/Card.web.txt" },
     ],
   });

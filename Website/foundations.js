@@ -290,7 +290,7 @@
     ["Controls", () => [controls()]],
     ["Floating", () => [floating()]],
     ["Motion", () => [h("p", { className: "key" }, "Press one to see its spring."), motions()]],
-    ["iOS values", () => [CodeBlock.create({ note: "The same values for iOS. Not compiled yet.", text: Tokens.swift() }).element]],
+    ["iOS values", () => [CodeBlock.create({ note: "The same values for iOS.", text: Tokens.swift() }).element]],
     ["Android values", () => [CodeBlock.create({ note: "The same values for Android, on top of Material 3. Not compiled yet.", text: TokensAndroid.kotlin() }).element]],
   ];
 

@@ -125,7 +125,7 @@
       ["Reduce Motion", "Only opacity", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's alert, with nothing drawn over it. Not compiled or tried on a device yet.", file: "entries/dialog/Dialog.swift.txt" },
+      { title: "iOS", note: "The system's alert, with nothing drawn over it. Built with Xcode 26, not tried on a device yet.", file: "entries/dialog/Dialog.swift.txt" },
       { title: "Web", note: "Vercel's UI SDK for behaviour, still in beta, and this system's styles. The dialog that opens over this page works this way.", file: "entries/dialog/Dialog.web.txt" },
     ],
   });

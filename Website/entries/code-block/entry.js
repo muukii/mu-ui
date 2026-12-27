@@ -44,7 +44,7 @@
       ["Copied stays", "1.6 s", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "Custom, around the system's button. Not compiled or tried on a device yet.", file: "entries/code-block/CodeBlock.swift.txt" },
+      { title: "iOS", note: "Custom, around the system's button. Built with Xcode 26, not tried on a device yet.", file: "entries/code-block/CodeBlock.swift.txt" },
       { title: "Web", note: "Vercel's UI SDK for behaviour, still in beta, and this system's styles. The live version on this page works this way.", file: "entries/code-block/CodeBlock.web.txt" },
     ],
   });

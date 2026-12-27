@@ -89,7 +89,7 @@
       ["Side padding", "12, 16, 24 pt; one that stays on 12, 12, 16", "Foundations"],
       ["Label to count", "8 pt, the count in regular weight", "Foundations"],
       ["Label", "label at 28 pt, control at 36 and 44 pt", "Foundations"],
-      ["Shape: capsule", "Continuous, at least 1.8 times as wide as high", "Foundations"],
+      ["Shape: capsule", "Continuous. On the web at least 1.8 times as wide as high; on iOS the system's own width", "Foundations"],
       ["Shape: rounded", "Continuous, 8, 11, 14 pt by height: about a third of it, as measured in a dialog", "Foundations"],
       ["Icon only", "As wide as it is high, no side padding: a circle, or a rounded square", "Chosen"],
       ["Colour", "tint-color, on-tint-color, tint-fill, tint-ink, float, rim, on-float; off: fill and ink", "Foundations"],
@@ -100,7 +100,7 @@
       ["Reduce Motion", "No shrinking, only opacity", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's button styles, named after the four kinds. Not compiled or tried on a device yet.", file: "entries/button/ActionButton.swift.txt" },
+      { title: "iOS", note: "The system's button styles, named after the four kinds. Built with Xcode 26, not tried on a device yet.", file: "entries/button/ActionButton.swift.txt" },
       { title: "Android", note: "Material 3's buttons, coloured by the theme (Android values, in the foundations). Not compiled or tried on a device yet.", file: "entries/button/ActionButton.kt.txt" },
       { title: "Web", note: "Vercel's UI SDK for behaviour, still in beta, and this system's styles. The live version on this page works this way.", file: "entries/button/ActionButton.web.txt" },
     ],
