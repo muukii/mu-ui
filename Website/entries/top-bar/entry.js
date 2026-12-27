@@ -10,7 +10,7 @@
       onSelect: (href, event) => { event.preventDefault(); made.setCurrent(href); } });
     return h("div", { style: "width:21.5rem" }, made.element);
   };
-  const still = (options) => h("div", { inert: "" }, bar(options));
+  const still = (options) => h("div", { inert: true }, bar(options));
 
   Catalog.add({
     id: "top-bar",

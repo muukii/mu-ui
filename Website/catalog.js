@@ -222,8 +222,12 @@
     const large = Card.stage(picture(entry, entry.live({ speed: () => speed }), "large"));
     const scaled = large.querySelector(".scaled");
     const controls = h("div", { className: "controls" },
-      setting("Scale", [["Fit card", "var(--fitted)"], ["Actual size", "calc(1 / var(--fit))"]], "var(--fitted)", (scale) => scaled.style.setProperty("--scale", scale)),
-      setting("Speed", [["Normal", 1], ["1/5", 0.2]], 1, (next) => { speed = next; }),
+      setting("Scale", [["Fit card", false], ["Actual size", true]], false, (actual) => {
+        large.classList.toggle("actual", actual);
+        scaled.style.setProperty("--scale", actual ? "calc(1 / var(--fit))" : "var(--fitted)"); // some parts reach for the frame's edges with it
+      }),
+      // Only where the part takes a speed: its `live` then has an argument to read it from.
+      entry.live.length > 0 && setting("Speed", [["Normal", 1], ["1/5", 0.2]], 1, (next) => { speed = next; }),
       ...(entry.controls ?? []).map(({ name, options, value, apply }) => setting(name, options, value, (next) => { apply(scaled.firstChild, next); kit.continuousCorners(large); })));
 
     const codes = [entry.code].flat().map(({ title, note, file }) => {

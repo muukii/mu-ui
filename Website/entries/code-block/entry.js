@@ -4,7 +4,7 @@
   const { h } = Catalog;
   const CODE = 'Button("Save", action: save)\n  .actionButton()\n  .tintColor(.blue)';
   const block = (options = {}) => h("div", { style: "width:20rem" }, CodeBlock.create({ text: CODE, note: "On iOS", tone: "surface", ...options }).element);
-  const still = (options) => h("div", { inert: "" }, block(options));
+  const still = (options) => h("div", { inert: true }, block(options));
 
   Catalog.add({
     id: "code-block",

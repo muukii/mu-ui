@@ -4,7 +4,7 @@
   const { h } = Catalog;
   const button = (still = null) => ({ content: ActionButton.create({ label: "Save", still }).element, extent: [84, 44] });
   const sample = (options = {}) => h("div", { style: "width:15rem" }, Card.create({ title: "Button", detail: "Button, Press", href: "#button", heading: "h3", tone: "surface", ...button(), ...options }));
-  const still = (node) => h("div", { inert: "", style: "width:15rem" }, node);
+  const still = (node) => h("div", { inert: true, style: "width:15rem" }, node);
 
   Catalog.add({
     id: "card",

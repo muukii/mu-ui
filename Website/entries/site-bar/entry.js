@@ -5,8 +5,8 @@
   // A part lies on the page's own ground and takes the width it is given; here that is a small page.
   const lay = (width, ...children) => h("div", { style: `width:${width}px;--tint-color:${Sample.TINT}` }, ...children);
   const still = (node) => { node.inert = true; return node; };
-  function bar(floating, quiet = false) {
-    const made = SiteBar.create({ name: "Loaf", mark: Sample.mark(), links: [["Plan", "#sample"], ["Bake", "#sample"], ["Questions", "#sample"]], action: Sample.get("row"), floating, still: quiet, onSelect: (href, event) => event.preventDefault() });
+  function bar(floating, { quiet = false, speed } = {}) {
+    const made = SiteBar.create({ name: "Loaf", mark: Sample.mark(), links: [["Plan", "#sample"], ["Bake", "#sample"], ["Questions", "#sample"]], action: Sample.get("row"), floating, still: quiet, speed, onSelect: (href, event) => event.preventDefault() });
     const box = lay(760, made.element);
     box.bar = made;
     return box;
@@ -29,13 +29,13 @@
       android: ["Web only", "", "TopAppBar with a scroll behaviour"],
       web: ["Custom", "a native header and nav", "A header with native links, and the button of this system", "The browser's own links and scrolling", "The drawing in, the glass and the edge"],
     },
-    live: () => bar(true),
+    live: ({ speed }) => bar(true, { speed }),
     controls: [
       { name: "Page", options: [["At the top", false], ["Scrolled", true]], value: true, apply: (box, floating) => box.bar.setFloating(floating) },
     ],
     states: [
-      { label: "At the top", size: "As wide as the page", make: () => still(bar(false, true)) },
-      { label: "Floating", size: "700 pt at most, 12 pt from the top", make: () => still(bar(true, true)) },
+      { label: "At the top", size: "As wide as the page", make: () => still(bar(false, { quiet: true })) },
+      { label: "Floating", size: "700 pt at most, 12 pt from the top", make: () => still(bar(true, { quiet: true })) },
     ],
     notes: [
       ["One number moves all of it", "Width, distance from the top, glass and edge follow the same value from 0 to 1, so nothing arrives before the rest."],

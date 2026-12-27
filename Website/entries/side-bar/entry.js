@@ -10,7 +10,7 @@
     const made = SideBar.create({ label: "Sample places", groups: GROUPS, current, onSelect: (href, event) => { event.preventDefault(); made.setCurrent(href); } });
     return h("div", { style: "width:13rem" }, made.element);
   };
-  const still = (current) => h("div", { inert: "" }, side(current));
+  const still = (current) => h("div", { inert: true }, side(current));
 
   Catalog.add({
     id: "side-bar",
