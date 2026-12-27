@@ -1,0 +1,74 @@
+LAB window rest-below 1798413208.034 1798413211.040
+LAB frames below below-bordered.body=20.0,558.7,338.0,42.3;below-bordered.button=20.0,609.0,120.7,34.3;below-bordered.text=32.0,616.0,96.7,20.3;below-bordered.title=20.0,530.3,111.3,20.3;below-borderless.body=20.0,274.0,338.0,42.3;below-borderless.button=20.0,324.3,96.7,20.3;below-borderless.text=20.0,324.3,96.7,20.3;below-borderless.title=20.0,245.7,111.3,20.3;below-none.body=20.0,131.7,338.0,42.3;below-none.button=20.0,182.0,96.7,20.3;below-none.text=20.0,182.0,96.7,20.3;below-none.title=20.0,103.3,111.3,20.3;below-plain.body=20.0,416.3,338.0,42.3;below-plain.button=20.0,466.7,96.7,20.3;below-plain.text=20.0,466.7,96.7,20.3;below-plain.title=20.0,388.0,111.3,20.3
+LAB accessibility below-none=20.0,182.0,96.7,20.3
+LAB accessibility below-borderless=20.0,324.3,96.7,20.3
+LAB accessibility below-plain=20.0,466.7,96.7,20.3
+LAB accessibility below-bordered=20.0,609.0,120.7,34.3
+LAB window rest-beside 1798413260.106 1798413263.106
+LAB frames beside first-bordered.button=20.0,439.7,53.3,34.3;first-bordered.text=32.0,446.7,29.3,20.3;first-borderless.button=20.0,235.7,29.3,20.3;first-borderless.text=20.0,235.7,29.3,20.3;first-none.button=20.0,137.7,29.3,20.3;first-none.text=20.0,137.7,29.3,20.3;first-plain.button=20.0,333.7,29.3,20.3;first-plain.text=20.0,333.7,29.3,20.3;second-bordered.button=81.3,439.7,68.0,34.3;second-bordered.text=93.3,446.7,44.0,20.3;second-borderless.button=57.3,235.7,44.0,20.3;second-borderless.text=57.3,235.7,44.0,20.3;second-none.button=57.3,137.7,44.0,20.3;second-none.text=57.3,137.7,44.0,20.3;second-plain.button=57.3,333.7,44.0,20.3;second-plain.text=57.3,333.7,44.0,20.3;trailing-bordered.button=308.0,397.3,74.0,34.3;trailing-bordered.text=320.0,404.3,50.0,20.3;trailing-bordered.title=20.0,399.7,72.3,26.3;trailing-borderless.button=332.0,206.0,50.0,20.3;trailing-borderless.text=332.0,206.0,50.0,20.3;trailing-borderless.title=20.0,201.3,72.3,26.3;trailing-none.button=332.0,108.0,50.0,20.3;trailing-none.text=332.0,108.0,50.0,20.3;trailing-none.title=20.0,103.3,72.3,26.3;trailing-plain.button=332.0,304.0,50.0,20.3;trailing-plain.text=332.0,304.0,50.0,20.3;trailing-plain.title=20.0,299.3,72.3,26.3
+LAB accessibility trailing-none=332.0,108.0,50.0,20.3
+LAB accessibility first-none=20.0,137.7,29.3,20.3
+LAB accessibility second-none=57.3,137.7,44.0,20.3
+LAB accessibility trailing-borderless=332.0,206.0,50.0,20.3
+LAB accessibility first-borderless=20.0,235.7,29.3,20.3
+LAB accessibility second-borderless=57.3,235.7,44.0,20.3
+LAB accessibility trailing-plain=332.0,304.0,50.0,20.3
+LAB accessibility first-plain=20.0,333.7,29.3,20.3
+LAB accessibility second-plain=57.3,333.7,44.0,20.3
+LAB accessibility trailing-bordered=308.0,397.3,74.0,34.3
+LAB accessibility first-bordered=20.0,439.7,53.3,34.3
+LAB accessibility second-bordered=81.3,439.7,68.0,34.3
+LAB window rest-list 1798413286.265 1798413289.268
+LAB frames list mixed-bordered.button=284.3,667.3,85.7,34.3;mixed-bordered.text=296.3,674.3,61.7,20.3;mixed-bordered.title=32.0,674.3,57.3,20.3;mixed-borderless.button=308.3,332.2,61.7,20.3;mixed-borderless.text=308.3,332.2,61.7,20.3;mixed-borderless.title=32.0,332.2,57.3,20.3;mixed-none.button=308.3,170.2,61.7,20.3;mixed-none.text=308.3,170.2,61.7,20.3;mixed-none.title=32.0,170.2,57.3,20.3;mixed-plain.button=308.3,493.8,61.7,20.3;mixed-plain.text=308.3,493.8,61.7,20.3;mixed-plain.title=32.0,493.8,57.3,20.3;row-bordered.button=32.0,603.0,120.7,34.3;row-bordered.text=44.0,610.0,96.7,20.3;row-borderless.button=32.0,280.2,96.7,20.3;row-borderless.text=32.0,280.2,96.7,20.3;row-none.button=32.0,118.2,96.7,20.3;row-none.text=32.0,118.2,96.7,20.3;row-plain.button=32.0,441.8,96.7,20.3;row-plain.text=32.0,441.8,96.7,20.3
+LAB accessibility row-none=16.0,102.3,370.0,52.0
+LAB accessibility mixed-none=308.3,170.2,61.7,20.3
+LAB accessibility row-borderless=16.0,264.3,370.0,52.0
+LAB accessibility mixed-borderless=308.3,332.3,61.7,20.3
+LAB accessibility row-plain=16.0,426.0,370.0,52.0
+LAB accessibility mixed-plain=308.3,493.8,61.7,20.3
+LAB accessibility row-bordered=16.0,588.0,370.0,64.3
+LAB accessibility mixed-bordered=284.3,667.3,85.7,34.3
+LAB window press-below-none 1798413300.301 1798413304.750
+LAB window press-below-borderless 1798413306.092 1798413310.189
+LAB window press-below-plain 1798413311.292 1798413315.256
+LAB window press-below-bordered 1798413316.319 1798413320.146
+LAB window press-row-none 1798413328.951 1798413333.206
+LAB window press-row-borderless 1798413334.388 1798413338.545
+LAB window press-row-plain 1798413339.754 1798413343.880
+LAB window press-row-bordered 1798413345.197 1798413349.238
+LAB window press-mixed-none 1798413363.260 1798413367.536
+LAB window press-mixed-borderless 1798413370.286 1798413374.770
+LAB window press-mixed-plain 1798413420.168 1798413425.245
+LAB window press-mixed-bordered 1798413426.655 1798413431.091
+LAB frames alone-none alone.button=152.7,440.8,96.7,20.3;alone.text=152.7,440.8,96.7,20.3
+LAB accessibility alone=152.7,441.0,96.7,20.3
+LAB reach none up hits=1,4,7,10,13,16,19
+LAB reach none down hits=1,4,7,10,13,16,19
+LAB reach none left hits=1,4,7,10,13,16,19
+LAB reach none right hits=1,4,7,10,13,16,19
+LAB frames alone-borderless alone.button=152.7,440.8,96.7,20.3;alone.text=152.7,440.8,96.7,20.3
+LAB accessibility alone=152.7,441.0,96.7,20.3
+LAB reach borderless up hits=1,4,7,10,13,16,19
+LAB reach borderless down hits=1,4,7,10,13,16,19
+LAB reach borderless left hits=1,4,7,10,13,16,19
+LAB reach borderless right hits=1,4,7,10,13,16,19
+LAB frames alone-plain alone.button=152.7,440.8,96.7,20.3;alone.text=152.7,440.8,96.7,20.3
+LAB accessibility alone=152.7,440.8,96.7,20.3
+LAB reach plain up hits=1,4,7,10,13,16,19
+LAB reach plain down hits=1,4,7,10,13,16,19
+LAB reach plain left hits=1,4,7,10,13,16,19
+LAB reach plain right hits=1,4,7,10,13,16,19
+LAB frames alone-bordered alone.button=140.7,433.8,120.7,34.3;alone.text=152.7,440.8,96.7,20.3
+LAB accessibility alone=140.7,434.0,120.7,34.3
+LAB reach bordered up hits=1,4,7,10,13,16,19
+LAB reach bordered down hits=1,4,7,10,13,16,19
+LAB reach bordered left hits=1,4,7,10,13,16,19
+LAB reach bordered right hits=1,4,7,10,13,16,19
+LAB row row-none button=16...386 tapped=249 fires=true
+LAB row mixed-none button=308...370 tapped=249 fires=true
+LAB row row-borderless button=16...386 tapped=249 fires=false
+LAB row mixed-borderless button=308...370 tapped=249 fires=false
+LAB row row-plain button=16...386 tapped=249 fires=false
+LAB row mixed-plain button=308...370 tapped=249 fires=false
+LAB row row-bordered button=16...386 tapped=249 fires=false
+LAB row mixed-bordered button=284...370 tapped=249 fires=false

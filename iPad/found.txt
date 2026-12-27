@@ -1,0 +1,39 @@
+LAB window rest-below 1798413937.264 1798413940.267
+LAB frames below below-bordered.body=20.0,465.0,414.0,20.5;below-bordered.button=20.0,493.5,120.5,34.5;below-bordered.text=32.0,500.5,96.5,20.5;below-bordered.title=20.0,436.5,111.5,20.5;below-borderless.body=20.0,223.0,414.0,20.5;below-borderless.button=20.0,251.5,96.5,20.5;below-borderless.text=20.0,251.5,96.5,20.5;below-borderless.title=20.0,194.5,111.5,20.5;below-none.body=20.0,102.0,414.0,20.5;below-none.button=20.0,130.5,96.5,20.5;below-none.text=20.0,130.5,96.5,20.5;below-none.title=20.0,73.5,111.5,20.5;below-plain.body=20.0,344.0,414.0,20.5;below-plain.button=20.0,372.5,96.5,20.5;below-plain.text=20.0,372.5,96.5,20.5;below-plain.title=20.0,315.5,111.5,20.5
+LAB accessibility below-none=20.0,130.5,96.5,20.5
+LAB accessibility below-borderless=20.0,251.5,96.5,20.5
+LAB accessibility below-plain=20.0,372.5,96.5,20.5
+LAB accessibility below-bordered=20.0,493.5,120.5,34.5
+LAB window rest-beside 1798413948.282 1798413951.290
+LAB frames beside first-bordered.button=20.0,411.5,53.5,34.5;first-bordered.text=32.0,418.5,29.5,20.5;first-borderless.button=20.0,206.5,29.5,20.5;first-borderless.text=20.0,206.5,29.5,20.5;first-none.button=20.0,108.0,29.5,20.5;first-none.text=20.0,108.0,29.5,20.5;first-plain.button=20.0,305.0,29.5,20.5;first-plain.text=20.0,305.0,29.5,20.5;second-bordered.button=81.5,411.5,68.0,34.5;second-bordered.text=93.5,418.5,44.0,20.5;second-borderless.button=57.5,206.5,44.0,20.5;second-borderless.text=57.5,206.5,44.0,20.5;second-none.button=57.5,108.0,44.0,20.5;second-none.text=57.5,108.0,44.0,20.5;second-plain.button=57.5,305.0,44.0,20.5;second-plain.text=57.5,305.0,44.0,20.5;trailing-bordered.button=740.0,369.0,74.0,34.5;trailing-bordered.text=752.0,376.0,50.0,20.5;trailing-bordered.title=20.0,371.0,72.5,26.5;trailing-borderless.button=764.0,177.0,50.0,20.5;trailing-borderless.text=764.0,177.0,50.0,20.5;trailing-borderless.title=20.0,172.0,72.5,26.5;trailing-none.button=764.0,78.5,50.0,20.5;trailing-none.text=764.0,78.5,50.0,20.5;trailing-none.title=20.0,73.5,72.5,26.5;trailing-plain.button=764.0,275.5,50.0,20.5;trailing-plain.text=764.0,275.5,50.0,20.5;trailing-plain.title=20.0,270.5,72.5,26.5
+LAB accessibility trailing-none=764.0,78.5,50.0,20.5
+LAB accessibility first-none=20.0,108.0,29.5,20.5
+LAB accessibility second-none=57.5,108.0,44.0,20.5
+LAB accessibility trailing-borderless=764.0,177.0,50.0,20.5
+LAB accessibility first-borderless=20.0,206.5,29.5,20.5
+LAB accessibility second-borderless=57.5,206.5,44.0,20.5
+LAB accessibility trailing-plain=764.0,275.5,50.0,20.5
+LAB accessibility first-plain=20.0,305.0,29.5,20.5
+LAB accessibility second-plain=57.5,305.0,44.0,20.5
+LAB accessibility trailing-bordered=740.0,369.0,74.0,34.5
+LAB accessibility first-bordered=20.0,411.5,53.5,34.5
+LAB accessibility second-bordered=81.5,411.5,68.0,34.5
+LAB window rest-list 1798413960.979 1798413963.986
+LAB frames list mixed-bordered.button=708.5,638.0,85.5,34.5;mixed-bordered.text=720.5,645.0,61.5,20.5;mixed-bordered.title=40.0,645.0,57.5,20.5;mixed-borderless.button=732.5,302.2,61.5,20.5;mixed-borderless.text=732.5,302.2,61.5,20.5;mixed-borderless.title=40.0,302.2,57.5,20.5;mixed-none.button=732.5,140.2,61.5,20.5;mixed-none.text=732.5,140.2,61.5,20.5;mixed-none.title=40.0,140.2,57.5,20.5;mixed-plain.button=732.5,464.2,61.5,20.5;mixed-plain.text=732.5,464.2,61.5,20.5;mixed-plain.title=40.0,464.2,57.5,20.5;row-bordered.button=40.0,573.5,120.5,34.5;row-bordered.text=52.0,580.5,96.5,20.5;row-borderless.button=40.0,250.2,96.5,20.5;row-borderless.text=40.0,250.2,96.5,20.5;row-none.button=40.0,88.2,96.5,20.5;row-none.text=40.0,88.2,96.5,20.5;row-plain.button=40.0,412.2,96.5,20.5;row-plain.text=40.0,412.2,96.5,20.5
+LAB accessibility row-none=20.0,72.5,794.0,52.0
+LAB accessibility mixed-none=732.5,140.2,61.5,20.5
+LAB accessibility row-borderless=20.0,234.5,794.0,52.0
+LAB accessibility mixed-borderless=732.5,302.5,61.5,20.5
+LAB accessibility row-plain=20.0,396.5,794.0,52.0
+LAB accessibility mixed-plain=732.5,464.2,61.5,20.5
+LAB accessibility row-bordered=20.0,558.5,794.0,64.5
+LAB accessibility mixed-bordered=708.5,638.0,85.5,34.5
+LAB pointer true
+LAB frames hover hover-automatic.button=60.0,776.5,96.5,20.5;hover-automatic.text=60.0,776.5,96.5,20.5;hover-bordered.button=60.0,517.5,120.5,34.5;hover-bordered.text=72.0,524.5,96.5,20.5;hover-borderless.button=60.0,272.5,96.5,20.5;hover-borderless.text=60.0,272.5,96.5,20.5;hover-highlight.button=60.0,654.0,96.5,20.5;hover-highlight.text=60.0,654.0,96.5,20.5;hover-none.button=60.0,150.0,96.5,20.5;hover-none.text=60.0,150.0,96.5,20.5;hover-plain.button=60.0,395.0,96.5,20.5;hover-plain.text=60.0,395.0,96.5,20.5
+LAB window hover-nothing 1798413984.468 1798413988.468
+LAB window hover-none 1798413994.720 1798413998.721
+LAB window hover-borderless 1798414005.675 1798414009.686
+LAB window hover-plain 1798414015.292 1798414019.303
+LAB window hover-bordered 1798414025.394 1798414029.395
+LAB window hover-highlight 1798414035.001 1798414039.011
+LAB window hover-automatic 1798414044.963 1798414048.973

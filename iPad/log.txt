@@ -1,0 +1,221 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Lab.xcodeproj -scheme Lab -derivedDataPath dd -destination id=11577288-B47E-434C-9ED6-D32BD0DABC78 -parallel-testing-enabled NO -resultBundlePath out-iPad.xcresult "-only-testing:LabUITests/LabTests/test1Rest" "-only-testing:LabUITests/LabTests/test5Hover"
+
+Writing result bundle at path:
+	/Users/runner/work/mu-ui/mu-ui/out-iPad.xcresult
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:11577288-B47E-434C-9ED6-D32BD0DABC78, OS:26.2, name:LabiPad }
+{ platform:iOS Simulator, arch:x86_64, id:11577288-B47E-434C-9ED6-D32BD0DABC78, OS:26.2, name:LabiPad }
+2026-12-27 23:25:10.635136+0000 LabUITests-Runner[30490:89949] [Default] Running tests...
+2026-12-27 23:25:10.773885+0000 LabUITests-Runner[30490:89949] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-27 23:25:20.392.
+Test Suite 'LabUITests.xctest' started at 2026-12-27 23:25:20.393.
+Test Suite 'LabTests' started at 2026-12-27 23:25:20.393.
+Test Case '-[LabUITests.LabTests test1Rest]' started.
+    t =     0.00s Start Test at 2026-12-27 23:25:20.394
+    t =     0.64s Set Up
+    t =     0.65s Open app.muukii.lab
+    t =     0.65s     Launch app.muukii.lab
+    t =    10.44s         Setting up automation session
+    t =    12.58s         Wait for app.muukii.lab to idle
+    t =    14.67s Waiting 20.0s for "frames" StaticText to exist
+    t =    15.71s     Checking `Expect predicate `existsNoRetry == 1` for object "frames" StaticText`
+    t =    15.71s         Checking existence of `"frames" StaticText`
+LAB window rest-below 1798413937.264 1798413940.267
+    t =    19.88s Find the "frames" StaticText
+LAB frames below below-bordered.body=20.0,465.0,414.0,20.5;below-bordered.button=20.0,493.5,120.5,34.5;below-bordered.text=32.0,500.5,96.5,20.5;below-bordered.title=20.0,436.5,111.5,20.5;below-borderless.body=20.0,223.0,414.0,20.5;below-borderless.button=20.0,251.5,96.5,20.5;below-borderless.text=20.0,251.5,96.5,20.5;below-borderless.title=20.0,194.5,111.5,20.5;below-none.body=20.0,102.0,414.0,20.5;below-none.button=20.0,130.5,96.5,20.5;below-none.text=20.0,130.5,96.5,20.5;below-none.title=20.0,73.5,111.5,20.5;below-plain.body=20.0,344.0,414.0,20.5;below-plain.button=20.0,372.5,96.5,20.5;below-plain.text=20.0,372.5,96.5,20.5;below-plain.title=20.0,315.5,111.5,20.5
+    t =    19.90s Checking existence of `"below-none" Button`
+    t =    19.97s Find the "below-none" Button
+LAB accessibility below-none=20.0,130.5,96.5,20.5
+    t =    20.04s Checking existence of `"below-borderless" Button`
+    t =    20.06s Find the "below-borderless" Button
+LAB accessibility below-borderless=20.0,251.5,96.5,20.5
+    t =    20.09s Checking existence of `"below-plain" Button`
+    t =    20.13s Find the "below-plain" Button
+LAB accessibility below-plain=20.0,372.5,96.5,20.5
+    t =    20.22s Checking existence of `"below-bordered" Button`
+    t =    20.32s Find the "below-bordered" Button
+LAB accessibility below-bordered=20.0,493.5,120.5,34.5
+    t =    20.44s Open app.muukii.lab
+    t =    20.44s     Launch app.muukii.lab
+    t =    20.44s         Terminate app.muukii.lab:30796
+    t =    21.94s         Setting up automation session
+    t =    24.03s         Wait for app.muukii.lab to idle
+    t =    25.68s Waiting 20.0s for "frames" StaticText to exist
+    t =    26.71s     Checking `Expect predicate `existsNoRetry == 1` for object "frames" StaticText`
+    t =    26.71s         Checking existence of `"frames" StaticText`
+LAB window rest-beside 1798413948.282 1798413951.290
+    t =    30.90s Find the "frames" StaticText
+LAB frames beside first-bordered.button=20.0,411.5,53.5,34.5;first-bordered.text=32.0,418.5,29.5,20.5;first-borderless.button=20.0,206.5,29.5,20.5;first-borderless.text=20.0,206.5,29.5,20.5;first-none.button=20.0,108.0,29.5,20.5;first-none.text=20.0,108.0,29.5,20.5;first-plain.button=20.0,305.0,29.5,20.5;first-plain.text=20.0,305.0,29.5,20.5;second-bordered.button=81.5,411.5,68.0,34.5;second-bordered.text=93.5,418.5,44.0,20.5;second-borderless.button=57.5,206.5,44.0,20.5;second-borderless.text=57.5,206.5,44.0,20.5;second-none.button=57.5,108.0,44.0,20.5;second-none.text=57.5,108.0,44.0,20.5;second-plain.button=57.5,305.0,44.0,20.5;second-plain.text=57.5,305.0,44.0,20.5;trailing-bordered.button=740.0,369.0,74.0,34.5;trailing-bordered.text=752.0,376.0,50.0,20.5;trailing-bordered.title=20.0,371.0,72.5,26.5;trailing-borderless.button=764.0,177.0,50.0,20.5;trailing-borderless.text=764.0,177.0,50.0,20.5;trailing-borderless.title=20.0,172.0,72.5,26.5;trailing-none.button=764.0,78.5,50.0,20.5;trailing-none.text=764.0,78.5,50.0,20.5;trailing-none.title=20.0,73.5,72.5,26.5;trailing-plain.button=764.0,275.5,50.0,20.5;trailing-plain.text=764.0,275.5,50.0,20.5;trailing-plain.title=20.0,270.5,72.5,26.5
+    t =    30.99s Checking existence of `"trailing-none" Button`
+    t =    31.01s Find the "trailing-none" Button
+LAB accessibility trailing-none=764.0,78.5,50.0,20.5
+    t =    31.04s Checking existence of `"first-none" Button`
+    t =    31.07s Find the "first-none" Button
+LAB accessibility first-none=20.0,108.0,29.5,20.5
+    t =    31.09s Checking existence of `"second-none" Button`
+    t =    31.13s Find the "second-none" Button
+LAB accessibility second-none=57.5,108.0,44.0,20.5
+    t =    31.20s Checking existence of `"trailing-borderless" Button`
+    t =    31.25s Find the "trailing-borderless" Button
+LAB accessibility trailing-borderless=764.0,177.0,50.0,20.5
+    t =    31.30s Checking existence of `"first-borderless" Button`
+    t =    31.39s Find the "first-borderless" Button
+LAB accessibility first-borderless=20.0,206.5,29.5,20.5
+    t =    31.44s Checking existence of `"second-borderless" Button`
+    t =    31.53s Find the "second-borderless" Button
+LAB accessibility second-borderless=57.5,206.5,44.0,20.5
+    t =    31.61s Checking existence of `"trailing-plain" Button`
+    t =    31.70s Find the "trailing-plain" Button
+LAB accessibility trailing-plain=764.0,275.5,50.0,20.5
+    t =    31.77s Checking existence of `"first-plain" Button`
+    t =    31.87s Find the "first-plain" Button
+LAB accessibility first-plain=20.0,305.0,29.5,20.5
+    t =    31.95s Checking existence of `"second-plain" Button`
+    t =    32.02s Find the "second-plain" Button
+LAB accessibility second-plain=57.5,305.0,44.0,20.5
+    t =    32.10s Checking existence of `"trailing-bordered" Button`
+    t =    32.20s Find the "trailing-bordered" Button
+LAB accessibility trailing-bordered=740.0,369.0,74.0,34.5
+    t =    32.26s Checking existence of `"first-bordered" Button`
+    t =    32.37s Find the "first-bordered" Button
+LAB accessibility first-bordered=20.0,411.5,53.5,34.5
+    t =    32.44s Checking existence of `"second-bordered" Button`
+    t =    32.55s Find the "second-bordered" Button
+LAB accessibility second-bordered=81.5,411.5,68.0,34.5
+    t =    32.64s Open app.muukii.lab
+    t =    32.64s     Launch app.muukii.lab
+    t =    32.64s         Terminate app.muukii.lab:31357
+    t =    34.54s         Setting up automation session
+    t =    36.66s         Wait for app.muukii.lab to idle
+    t =    38.45s Waiting 20.0s for "frames" StaticText to exist
+    t =    39.46s     Checking `Expect predicate `existsNoRetry == 1` for object "frames" StaticText`
+    t =    39.46s         Checking existence of `"frames" StaticText`
+LAB window rest-list 1798413960.979 1798413963.986
+    t =    43.59s Find the "frames" StaticText
+LAB frames list mixed-bordered.button=708.5,638.0,85.5,34.5;mixed-bordered.text=720.5,645.0,61.5,20.5;mixed-bordered.title=40.0,645.0,57.5,20.5;mixed-borderless.button=732.5,302.2,61.5,20.5;mixed-borderless.text=732.5,302.2,61.5,20.5;mixed-borderless.title=40.0,302.2,57.5,20.5;mixed-none.button=732.5,140.2,61.5,20.5;mixed-none.text=732.5,140.2,61.5,20.5;mixed-none.title=40.0,140.2,57.5,20.5;mixed-plain.button=732.5,464.2,61.5,20.5;mixed-plain.text=732.5,464.2,61.5,20.5;mixed-plain.title=40.0,464.2,57.5,20.5;row-bordered.button=40.0,573.5,120.5,34.5;row-bordered.text=52.0,580.5,96.5,20.5;row-borderless.button=40.0,250.2,96.5,20.5;row-borderless.text=40.0,250.2,96.5,20.5;row-none.button=40.0,88.2,96.5,20.5;row-none.text=40.0,88.2,96.5,20.5;row-plain.button=40.0,412.2,96.5,20.5;row-plain.text=40.0,412.2,96.5,20.5
+    t =    43.70s Checking existence of `"row-none" Button`
+    t =    43.91s Find the "row-none" Button
+LAB accessibility row-none=20.0,72.5,794.0,52.0
+    t =    44.11s Checking existence of `"mixed-none" Button`
+    t =    44.89s Find the "mixed-none" Button
+LAB accessibility mixed-none=732.5,140.2,61.5,20.5
+    t =    45.32s Checking existence of `"row-borderless" Button`
+    t =    45.94s Find the "row-borderless" Button
+LAB accessibility row-borderless=20.0,234.5,794.0,52.0
+    t =    46.28s Checking existence of `"mixed-borderless" Button`
+    t =    46.57s Find the "mixed-borderless" Button
+LAB accessibility mixed-borderless=732.5,302.5,61.5,20.5
+    t =    46.92s Checking existence of `"row-plain" Button`
+    t =    47.53s Find the "row-plain" Button
+LAB accessibility row-plain=20.0,396.5,794.0,52.0
+    t =    47.98s Checking existence of `"mixed-plain" Button`
+    t =    48.52s Find the "mixed-plain" Button
+LAB accessibility mixed-plain=732.5,464.2,61.5,20.5
+    t =    48.76s Checking existence of `"row-bordered" Button`
+    t =    49.01s Find the "row-bordered" Button
+LAB accessibility row-bordered=20.0,558.5,794.0,64.5
+    t =    49.40s Checking existence of `"mixed-bordered" Button`
+    t =    49.70s Find the "mixed-bordered" Button
+LAB accessibility mixed-bordered=708.5,638.0,85.5,34.5
+    t =    49.99s Tear Down
+Test Case '-[LabUITests.LabTests test1Rest]' passed (50.282 seconds).
+Test Case '-[LabUITests.LabTests test5Hover]' started.
+    t =     0.00s Start Test at 2026-12-27 23:26:10.676
+    t =     0.03s Set Up
+LAB pointer true
+    t =     0.03s Open app.muukii.lab
+    t =     0.03s     Launch app.muukii.lab
+    t =     0.03s         Terminate app.muukii.lab:32146
+    t =     2.46s         Setting up automation session
+    t =     4.02s         Wait for app.muukii.lab to idle
+    t =     5.57s Waiting 20.0s for "frames" StaticText to exist
+    t =     6.57s     Checking `Expect predicate `existsNoRetry == 1` for object "frames" StaticText`
+    t =     6.57s         Checking existence of `"frames" StaticText`
+    t =     7.67s Find the "frames" StaticText
+LAB frames hover hover-automatic.button=60.0,776.5,96.5,20.5;hover-automatic.text=60.0,776.5,96.5,20.5;hover-bordered.button=60.0,517.5,120.5,34.5;hover-bordered.text=72.0,524.5,96.5,20.5;hover-borderless.button=60.0,272.5,96.5,20.5;hover-borderless.text=60.0,272.5,96.5,20.5;hover-highlight.button=60.0,654.0,96.5,20.5;hover-highlight.text=60.0,654.0,96.5,20.5;hover-none.button=60.0,150.0,96.5,20.5;hover-none.text=60.0,150.0,96.5,20.5;hover-plain.button=60.0,395.0,96.5,20.5;hover-plain.text=60.0,395.0,96.5,20.5
+    t =     7.71s Hover over Target Application 'app.muukii.lab'[0.90, 0.95]
+    t =     7.71s     Wait for app.muukii.lab to idle
+    t =     7.72s     Find the Target Application 'app.muukii.lab'
+    t =     7.78s     Check for interrupting elements affecting "Lab" Application
+    t =     7.91s         Wait for com.apple.springboard to idle
+    t =     8.10s     Synthesize event
+    t =     8.14s         Find the Target Application 'app.muukii.lab'
+    t =     8.21s         Find the Target Application 'app.muukii.lab'
+    t =     8.28s         Find the Target Application 'app.muukii.lab'
+    t =    13.79s     Wait for app.muukii.lab to idle
+LAB window hover-nothing 1798413984.468 1798413988.468
+    t =    17.79s Checking existence of `"hover-none" Button`
+    t =    17.83s Hover over "hover-none" Button
+    t =    17.83s     Wait for app.muukii.lab to idle
+    t =    17.83s     Find the "hover-none" Button
+    t =    17.98s     Check for interrupting elements affecting "hover-none" Button
+    t =    18.19s         Wait for com.apple.springboard to idle
+    t =    18.22s     Synthesize event
+    t =    24.04s     Wait for app.muukii.lab to idle
+LAB window hover-none 1798413994.720 1798413998.721
+    t =    28.05s Checking existence of `"hover-borderless" Button`
+    t =    29.30s Hover over "hover-borderless" Button
+    t =    29.30s     Wait for app.muukii.lab to idle
+    t =    29.31s     Find the "hover-borderless" Button
+    t =    29.45s     Check for interrupting elements affecting "hover-borderless" Button
+    t =    29.54s         Wait for com.apple.springboard to idle
+    t =    29.57s     Synthesize event
+    t =    34.99s     Wait for app.muukii.lab to idle
+LAB window hover-borderless 1798414005.675 1798414009.686
+    t =    39.01s Checking existence of `"hover-plain" Button`
+    t =    39.07s Hover over "hover-plain" Button
+    t =    39.07s     Wait for app.muukii.lab to idle
+    t =    39.08s     Find the "hover-plain" Button
+    t =    39.15s     Check for interrupting elements affecting "hover-plain" Button
+    t =    39.19s         Wait for com.apple.springboard to idle
+    t =    39.23s     Synthesize event
+    t =    44.61s     Wait for app.muukii.lab to idle
+LAB window hover-plain 1798414015.292 1798414019.303
+    t =    48.63s Checking existence of `"hover-bordered" Button`
+    t =    48.81s Hover over "hover-bordered" Button
+    t =    48.81s     Wait for app.muukii.lab to idle
+    t =    48.81s     Find the "hover-bordered" Button
+    t =    49.02s     Check for interrupting elements affecting "hover-bordered" Button
+    t =    49.19s         Wait for com.apple.springboard to idle
+    t =    49.27s     Synthesize event
+    t =    54.71s     Wait for app.muukii.lab to idle
+LAB window hover-bordered 1798414025.394 1798414029.395
+    t =    58.72s Checking existence of `"hover-highlight" Button`
+    t =    58.79s Hover over "hover-highlight" Button
+    t =    58.79s     Wait for app.muukii.lab to idle
+    t =    58.80s     Find the "hover-highlight" Button
+    t =    58.86s     Check for interrupting elements affecting "hover-highlight" Button
+    t =    58.89s         Wait for com.apple.springboard to idle
+    t =    58.93s     Synthesize event
+    t =    64.32s     Wait for app.muukii.lab to idle
+LAB window hover-highlight 1798414035.001 1798414039.011
+    t =    68.34s Checking existence of `"hover-automatic" Button`
+    t =    68.56s Hover over "hover-automatic" Button
+    t =    68.56s     Wait for app.muukii.lab to idle
+    t =    68.57s     Find the "hover-automatic" Button
+    t =    68.68s     Check for interrupting elements affecting "hover-automatic" Button
+    t =    68.73s         Wait for com.apple.springboard to idle
+    t =    68.79s     Synthesize event
+    t =    74.28s     Wait for app.muukii.lab to idle
+LAB window hover-automatic 1798414044.963 1798414048.973
+    t =    78.30s Tear Down
+Test Case '-[LabUITests.LabTests test5Hover]' passed (78.557 seconds).
+Test Suite 'LabTests' passed at 2026-12-27 23:27:29.234.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 128.838 (128.840) seconds
+Test Suite 'LabUITests.xctest' passed at 2026-12-27 23:27:29.234.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 128.838 (128.842) seconds
+Test Suite 'Selected tests' passed at 2026-12-27 23:27:29.235.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 128.838 (128.843) seconds
+2026-12-27 23:27:32.062 xcodebuild[26901:79970] [MT] IDETestOperationsObserverDebug: 186.326 elapsed -- Testing started completed.
+2026-12-27 23:27:32.063 xcodebuild[26901:79970] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 23:27:32.063 xcodebuild[26901:79970] [MT] IDETestOperationsObserverDebug: 186.326 sec, +186.326 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/mu-ui/mu-ui/out-iPad.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
