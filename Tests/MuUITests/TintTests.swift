@@ -11,6 +11,8 @@ struct PageValue: Sendable {
   let expected: [UInt32]
 }
 
+/// On the main actor, one after the other: AppKit works out the colours that follow light and dark.
+@MainActor
 struct TintTests {
   @Test("The package works out the same colours as the page", arguments: pageValues)
   func matchesPage(_ page: PageValue) {
