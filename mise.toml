@@ -1,0 +1,14 @@
+# `mise tasks` lists what there is. Swift comes from Xcode, so there is nothing to install here.
+
+[tasks.check]
+description = "Everything a pull request has to pass: builds for macOS and iOS, tests, the skill's copies"
+run = [
+  "Scripts/check-copies.sh",
+  "swift build",
+  "swift test",
+  "xcodebuild build -quiet -scheme MuUI -destination 'generic/platform=iOS Simulator' -skipMacroValidation",
+]
+
+[tasks.screenshots]
+description = "Pictures of every part on the iPhone simulator, in light, dark and large text"
+run = "Scripts/screenshots.sh screenshots"

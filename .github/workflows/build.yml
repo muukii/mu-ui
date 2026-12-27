@@ -15,14 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: xcodebuild -version
-      - name: macOS, with the examples
-        run: swift build
-      - name: Tests
-        run: swift test
-      - name: iOS
-        run: xcodebuild build -scheme MuUI -destination 'generic/platform=iOS Simulator' -skipMacroValidation
-      - name: Screenshots
-        run: Scripts/screenshots.sh screenshots
+      - uses: jdx/mise-action@v5
+      - run: mise run check
+      - run: mise run screenshots
       - uses: actions/upload-artifact@v4
         if: always()
         with:
