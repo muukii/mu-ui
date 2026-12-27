@@ -1,0 +1,28 @@
+name: Text button lab
+on:
+  push:
+    branches: [text-button-lab]
+permissions:
+  contents: write
+concurrency:
+  group: text-button-lab
+  cancel-in-progress: true
+jobs:
+  lab:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - run: xcodebuild -version && brew install xcodegen && xcodegen generate
+      - run: xcodebuild build-for-testing -quiet -project Lab.xcodeproj -scheme Lab -derivedDataPath dd -destination 'generic/platform=iOS Simulator'
+      - run: ./run.sh iPhone test1Rest test2Pressed test3Reach test4Row
+        timeout-minutes: 20
+      - run: ./run.sh iPad test1Rest test5Hover
+        if: always()
+        timeout-minutes: 12
+      # Pictures and numbers go to a branch of their own.
+      - if: always()
+        run: |
+          mkdir -p out && cd out && git init -q -b text-button-lab-results
+          git add . && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "What iOS does with a text-only button"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" text-button-lab-results
