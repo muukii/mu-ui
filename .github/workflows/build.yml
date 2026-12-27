@@ -23,15 +23,6 @@ jobs:
       - uses: jdx/mise-action@v5
       - run: mise run check
         timeout-minutes: 10
-      - run: mise run screenshots
-        if: ${{ !cancelled() }}
-        timeout-minutes: 15
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: screenshots
-          path: screenshots
-          if-no-files-found: ignore
   copies:
     runs-on: ubuntu-latest
     timeout-minutes: 5
