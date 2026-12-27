@@ -3,7 +3,7 @@ import SwiftUI
 
 /// The system's alert, with its own shape, buttons and motion:
 ///
-///     Button("Quit", action: { asks = true })
+///     Button("Quit") { if always { quit() } else { asks = true } }
 ///       .quitQuestion(isPresented: $asks, always: $always, quit: quit)
 ///
 /// Nothing is drawn here. The system rounds the buttons to suit its alert, so no shape is set.
@@ -26,7 +26,8 @@ extension View {
   @Previewable @State var asks = false
   @Previewable @State var always = false
 
-  Button("Quit") { asks = true }
+  // The toggle only remembers the answer. Not asking again is up to the button.
+  Button("Quit") { if !always { asks = true } }
     .actionButton()
     .quitQuestion(isPresented: $asks, always: $always) {}
     .padding(60)
