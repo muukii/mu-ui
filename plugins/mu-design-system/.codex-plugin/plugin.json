@@ -1,0 +1,34 @@
+{
+  "name": "mu-design-system",
+  "version": "0.1.1",
+  "description": "MuDesignSystem: colours, type, corners, motion, meanings and components for iOS, Android and the web",
+  "author": {
+    "name": "muukii"
+  },
+  "repository": "https://github.com/muukii/mu-ui",
+  "keywords": [
+    "design-system",
+    "swiftui",
+    "compose",
+    "web",
+    "ui",
+    "components",
+    "design-tokens",
+    "landing-page"
+  ],
+  "skills": "./skills",
+  "interface": {
+    "displayName": "MuDesignSystem",
+    "shortDescription": "Build UI with MuDesignSystem",
+    "longDescription": "MuDesignSystem: colours, type, corners, motion, meanings and components for iOS, Android and the web. Generated from the system's own page.",
+    "developerName": "muukii",
+    "category": "Development",
+    "capabilities": [
+      "Skills"
+    ],
+    "defaultPrompt": [
+      "Build this screen with $mu-design-system."
+    ],
+    "brandColor": "#141413"
+  }
+}
