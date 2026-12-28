@@ -10,15 +10,22 @@ import SwiftUI
 /// The roles do the rest: `.cancel` answers to Escape, and `.keyboardShortcut(.defaultAction)` marks
 /// the answer that Return gives. An answer that removes something for good gets `role: .destructive`
 /// and never that shortcut, so it is not the default. On the Mac an answer that stands apart is the system's checkbox.
+///
+/// The alert hangs on a view of its own without the tint. On iOS a tint above an alert colours only the words
+/// on its buttons, while the default answer keeps the app's accent as its face, so the two can clash.
 extension View {
   func quitQuestion(isPresented: Binding<Bool>, always: Binding<Bool>, quit: @escaping () -> Void) -> some View {
-    alert("Quit Loaf?", isPresented: isPresented) {
-      Button("Quit", action: quit).keyboardShortcut(.defaultAction)
-      Button("Cancel", role: .cancel) {}
-    } message: {
-      Text("A timer is still running.")
+    background {
+      Color.clear
+        .alert("Quit Loaf?", isPresented: isPresented) {
+          Button("Quit", action: quit).keyboardShortcut(.defaultAction)
+          Button("Cancel", role: .cancel) {}
+        } message: {
+          Text("A timer is still running.")
+        }
+        .dialogSuppressionToggle("Always quit", isSuppressed: always)
+        .tint(nil as Color?)
     }
-    .dialogSuppressionToggle("Always quit", isSuppressed: always)
   }
 }
 
