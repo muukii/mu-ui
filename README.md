@@ -41,11 +41,12 @@ To see every part, open the package in Xcode and look at the previews in [Galler
 
 ## Working on it
 
-Two commands, with [mise](https://mise.jdx.dev):
+Three commands, with [mise](https://mise.jdx.dev):
 
 ```sh
 mise run check        # everything a pull request has to pass
 mise run screenshots  # every part on the simulator, into screenshots/
+mise run e2e web      # what the parts do, tested on web, ios or android
 ```
 
 ## For an AI
@@ -68,4 +69,5 @@ https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/llm
 | What | Where |
 | --- | --- |
 | Values, meanings, rules, the web version | On the page. `Generated`, `plugins/mu-design-system` and `Website` are made from it |
+| What the parts have to do, on every platform | [E2E](E2E) |
 | Swift parts and examples | Here, in `Sources/MuUI` and `Examples`. The page and the skill get a copy |

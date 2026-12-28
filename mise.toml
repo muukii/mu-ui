@@ -12,3 +12,7 @@ run = [
 [tasks.screenshots]
 description = "Pictures of every part on the iPhone simulator, in light, dark and large text"
 run = "Scripts/screenshots.sh screenshots"
+
+[tasks.e2e]
+description = "The parts tested on one platform: mise run e2e web, ios or android (needs Node, see E2E)"
+run = "E2E/run.sh"
