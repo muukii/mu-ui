@@ -83,7 +83,7 @@
     const host = still || href !== null ? element : document.createElement(stays ? "ui-toggle" : "ui-button");
     if (host !== element) host.append(element);
     const draw = () => {
-      const look = !stays ? kind : now.chosen ? "filled" : "unchosen";
+      const look = !stays ? kind : now.chosen ? "soft" : "unchosen";
       element.className = `action ${look} ${now.size}${stays ? " stays" : ""}${icon ? " with-icon" : ""}${iconOnly ? " icon-only" : ""}${still === "pressed" ? " pressed" : ""}`;
       if (stays && !still) host.pressed = now.chosen;
     };

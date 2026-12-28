@@ -47,7 +47,7 @@ Custom
 
 ## States
 
-- **One on**: It takes tintColor
+- **One on**: A quiet tint, as on iOS
 - **Pressed**: As the button
 - **Disabled**: Loses its colour
 - **Lower**: 36 pt, for a row of settings
@@ -57,7 +57,7 @@ Custom
 - **Buttons in a row:** Look, press and count all come from the button. What this adds is the row, and that one of them is on.
 - **The number comes first:** Each chip carries its count in a lighter weight, so an empty or tiny result is no surprise.
 - **One at a time:** Choosing a chip lets go of the others. All is a chip too, so there is always one on and always a way back.
-- **Chosen means tint:** Only the chip that is on has tintColor. The rest share the quiet fill of things to choose.
+- **A quiet mark:** The chip that is on has the soft face of tintColor, as on iOS and as the current place in the sidebar. The rest are words alone that step back, with the same room around them, so nothing moves.
 - **Chips or a segmented control:** Use chips when the choices are many, differ in length or wrap to a second line. For two to four fixed choices, use the segmented control.
 
 ## Values

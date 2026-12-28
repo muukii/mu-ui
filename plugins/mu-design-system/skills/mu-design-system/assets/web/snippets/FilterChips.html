@@ -1,7 +1,7 @@
 <!-- import "@ui-sdk/web/toggle" -->
 <div class="fchips" role="group" aria-label="Filters">
   <ui-toggle default-pressed data-filter="all">
-    <button class="action filled large stays"><span data-corner="capsule"><span>All</span><small>12</small></span></button>
+    <button class="action soft large stays"><span data-corner="capsule"><span>All</span><small>12</small></span></button>
   </ui-toggle>
   <ui-toggle data-filter="motion">
     <button class="action unchosen large stays"><span data-corner="capsule"><span>Motion</span><small>5</small></span></button>
@@ -13,7 +13,7 @@
   const chips = [...document.querySelectorAll(".fchips ui-toggle")];
   const turn = (chip, on) => {
     chip.pressed = on;
-    chip.firstElementChild.classList.toggle("filled", on);
+    chip.firstElementChild.classList.toggle("soft", on);
     chip.firstElementChild.classList.toggle("unchosen", !on);
   };
   for (const chip of chips) chip.addEventListener("pressedchange", (event) => {
