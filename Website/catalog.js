@@ -156,6 +156,27 @@
   const pictures = (entry, items) => h("div", { className: "states" }, ...items.map(({ label, size, make, extent = entry.extent }) =>
     h("figure", {}, Card.stage({ ...picture(entry, make(), "small"), extent }), h("figcaption", {}, h("b", {}, label), h("span", {}, size)))));
 
+  /**
+   * The iOS version beside the web one, at the same scale: a point is as large on both. An item is a pair with
+   * `web`, or a picture alone. `size` is in points. With `dark` the picture follows the page's mode.
+   */
+  const IOS = "an iPhone 18 Pro with iOS 27";
+  function besideIOS(entry) {
+    const figure = (content, extent, name, words) => h("figure", {}, Card.stage({ content, extent, size: "small" }), h("figcaption", {}, h("b", {}, name), h("span", {}, words)));
+    const rem = ([width, height]) => `width:${width / 16}rem;height:${height / 16}rem`; // the card enlarges larger text less
+    const screen = ({ picture, dark, size, alt }) => {
+      const shot = (mode, name) => h("img", { className: mode, src: `entries/${entry.id}/ios/${name}.png`, alt, style: rem(size), loading: "lazy", decoding: "async" });
+      return h("div", { className: "ios-screen", "data-corner": String(Tokens.corner.small[0]), style: rem(size) }, ...(dark ? [shot("in-light", picture), shot("in-dark", dark)] : [shot("", picture)]));
+    };
+    const [, start, startDark] = Tokens.tints[0]; // the colours of the pictures, whatever the page's own tint is
+    const web = ({ web: make, size }) => h("div", { inert: true, style: `display:flex;--tint-color:light-dark(${start}, ${startDark});${rem(size)}` }, h("div", { style: "margin:auto" }, make()));
+    return section("Web and iOS",
+      h("p", { className: "key" }, `The same thing in both versions, at the same scale. The web version is drawn by this page. The iOS version is a picture from the simulator, ${IOS}.`),
+      h("div", { className: "states" }, ...entry.ios.flatMap((item) => (item.web
+        ? [figure(web(item), item.size, "Web", item.label), figure(screen(item), item.size, "iOS", "Picture from the simulator")]
+        : [figure(screen(item), item.size, "iOS", item.label)]))));
+  }
+
   // MARK: Properties
 
   /** Tries a component's properties, and the meanings that set them. What you would write stands under it. */
@@ -255,6 +276,7 @@
         h("div", {}, large, controls),
         h("div", { className: "intro" }, h("h1", { tabIndex: -1 }, entry.title), h("p", {}, entry.lead),
           h("dl", { className: "facts" }, ...facts.map(([name, values]) => h("div", {}, h("dt", {}, name), h("dd", {}, ...values)))))),
+      entry.ios && besideIOS(entry),
       entry.component && section("Properties", ...properties(entry)),
       platforms(entry),
       entry.adapted && section("Adapted to the system", pictures(entry, entry.adapted.pictures),
