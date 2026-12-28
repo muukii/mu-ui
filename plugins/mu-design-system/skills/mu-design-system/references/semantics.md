@@ -74,6 +74,7 @@ A colour is named for what it says, never for how it looks. Components use these
 - **on-emphasis**: on-tint-color. Words and icons on emphasis
 - **emphasis-soft**: tint-fill. Emphasis that can stand beside others: another action, the place you are in
 - **emphasis-text**: tint-ink. Emphasised words, on their own or on emphasis-soft
+- **emphasis-text-over**: tint-ink-over. Emphasised words with no face, under a pointer
 - **disabled**: fill. Not now
 - **on-disabled**: soft. Words and icons on what is disabled
 - **over**: float. Lies above content that moves
@@ -98,6 +99,7 @@ A colour is named for what it says, never for how it looks. Components use these
 | on-emphasis | --color-on-emphasis | on-tint-color | onPrimary |
 | emphasis-soft | --color-emphasis-soft | tint-fill | secondaryContainer |
 | emphasis-text | --color-emphasis-text | tint-ink | onSecondaryContainer |
+| emphasis-text-over | --color-emphasis-text-over | tint-ink-over | None |
 | disabled | --color-disabled | fill | Set by the system |
 | on-disabled | --color-on-disabled | soft | Set by the system |
 | over | --color-over | float | primary of the floating button |

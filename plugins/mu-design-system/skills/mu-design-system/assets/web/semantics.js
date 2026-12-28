@@ -63,6 +63,7 @@
     "on-emphasis": ["on-tint-color", "Words and icons on emphasis", "onPrimary"],
     "emphasis-soft": ["tint-fill", "Emphasis that can stand beside others: another action, the place you are in", "secondaryContainer"],
     "emphasis-text": ["tint-ink", "Emphasised words, on their own or on emphasis-soft", "onSecondaryContainer"],
+    "emphasis-text-over": ["tint-ink-over", "Emphasised words with no face, under a pointer", "None"],
     disabled: ["fill", "Not now", "Set by the system"],
     "on-disabled": ["soft", "Words and icons on what is disabled", "Set by the system"],
     over: ["float", "Lies above content that moves", "primary of the floating button"],
@@ -94,7 +95,7 @@
     const each = (sets, make) => Object.entries(sets).map(([name, item]) => make(name, item)).join("\n");
     const shapes = { capsule: ".capsule", rounded: ".roundedRectangle" }, sizes = { compact: ".small", regular: ".regular", large: ".large" };
     const tint = { "tint-color": "color", "on-tint-color": "on", "tint-fill": "fill", "tint-ink": "ink", float: "float", rim: "rim", edge: "edge" };
-    const neutral = Object.entries(colors).filter(([, [value]]) => !(value in tint));
+    const neutral = Object.entries(colors).filter(([, [value]]) => !(value in tint) && value !== "tint-ink-over"); // that one is for a pointer on the web
     return `import SwiftUI
 
 // Made from the page MuDesignSystem (semantics.js). Do not edit here: change the meaning on the page.

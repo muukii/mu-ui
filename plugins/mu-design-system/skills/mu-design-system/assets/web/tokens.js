@@ -53,6 +53,7 @@
     "on-tint-color": ["#ffffff", "#000000", "Text on tintColor: white or black, whichever is seen better"],
     "tint-fill": ["#d5d5d4", "#383837", "Quiet buttons and quiet selections"],
     "tint-ink": ["#141413", "#f2f2f0", "Text in the tint, moved until it reads"],
+    "tint-ink-over": ["#4e4e4d", "#a5a5a3", "The same text under a pointer, a step away. On the web only"],
     float: ["#1c1c1b", "#3d3d3b", "Controls above content"],
     rim: ["#373735", "#5a5a57", "The lit rim of what floats"],
     edge: ["#0c0c0b", "#151514", "The hairline around what floats"],
@@ -66,6 +67,10 @@
   const FILL = [0.12, 0.2]; // share of the tint in tint-fill, on the ground
   const INK = [0.46, 0.8]; // oklch lightness: at most, on light; at least, on dark
   const INK_MORE = [0.38, 0.92]; // 7 to 1
+  // Text without a face changes its lightness under a pointer. A colour goes further away from the ground;
+  // beyond these lightnesses, as with black and white, there is nowhere left to go, so it comes nearer.
+  const OVER = { ends: [0.25, 0.88], further: [0.2, 0.15], nearer: 0.24 };
+  const OVER_MORE = { end: 0.94, nearer: 0.16 }; // with more contrast asked for: still 7 to 1
   // What floats is a deep shade of the tint. The more colour the tint has, the closer the shade comes to
   // these lightnesses, measured from a gold button; its chroma falls with its lightness, so the hue holds.
   const DEEP = { full: 0.12, to: { float: 0.545, rim: 0.605, edge: 0.4 } };
@@ -106,10 +111,14 @@
       return unlab([to, c * kept * Math.cos(turned), c * kept * Math.sin(turned)]);
     };
     const ground = lab(color.ground[mode]);
+    const ink = mode ? Math.max(l, inkAt[1]) : Math.min(l, inkAt[0]), away = mode ? 1 : -1;
+    const end = mode && raised ? OVER_MORE.end : OVER.ends[mode];
+    const over = ink * away > end * away ? ink - away * (raised ? OVER_MORE : OVER).nearer : ink + away * OVER.further[mode];
     return {
       "on-tint-color": luminance(tint) < (raised ? FLIP_MORE : FLIP) ? "#ffffff" : "#000000",
       "tint-fill": unlab([l, a, b].map((v, i) => v * FILL[mode] + ground[i] * (1 - FILL[mode]))),
-      "tint-ink": unlab([mode ? Math.max(l, inkAt[1]) : Math.min(l, inkAt[0]), a, b]),
+      "tint-ink": unlab([ink, a, b]),
+      "tint-ink-over": unlab([over, a, b]),
       float: deep("float"), rim: deep("rim"), edge: deep("edge"),
     };
   }
@@ -126,6 +135,10 @@
       `--on-tint-color: color(from ${T} xyz-d65 calc(${white} * .9505) ${white} calc(${white} * 1.0891));`,
       `--tint-fill: ${both((mode) => `color-mix(in oklab, ${T} ${FILL[mode] * 100}%, var(--ground))`)};`,
       `--tint-ink: ${both((mode) => `oklch(from ${T} ${mode ? "max" : "min"}(l, var(--ink-${mode ? "dark" : "light"})) c h)`)};`,
+      `--tint-ink-over: ${both((mode) => {
+        const near = mode ? `clamp(0, (l - var(--over-end)) * 9999, 1)` : `clamp(0, (${OVER.ends[0]} - l) * 9999, 1)`, [to, from] = mode ? ["+", "-"] : ["-", "+"];
+        return `oklch(from var(--tint-ink) calc(l + ${near} * (0 ${from} var(--over)) + (1 - ${near}) * (0 ${to} ${OVER.further[mode]})) c h)`;
+      })};`,
       ...["float", "rim", "edge"].map((name) => `--${name}: ${deep(name)};`),
     ].join("\n    ");
   }
@@ -181,7 +194,8 @@
   };
   const roomy = ([least, most]) => { const per = (most - least) / 730; return `clamp(${rem(least)}, ${rem(least - per * 390)} + ${+(per * 100).toFixed(2)}cqi, ${rem(most)})`; };
 
-  // The least width of this system's own buttons and segments, in heights. Not a rule for shapes:
+  // The least width of the buttons and segments this system draws itself, in heights: on iOS the system's own
+  // width stays. Not a rule for shapes:
   // circles and shorter capsules are both fine.
   const capsuleRatio = 1.8;
 
@@ -196,6 +210,8 @@
     { what: "On the web, inputs drawn by the browser", instead: "Draw the face here and lay the real input over it, transparent", why: "The same page changes shape from device to device. In an app the system's own part is right",
       web: /type[:=]\s*"(checkbox|radio|range)"/ },
     { what: "A background behind a component", instead: "The component alone on a plain card", why: "It hides the shape and colour of the component itself" },
+    { what: "A face around a text button, on hover or press", instead: "The words change their shade", why: "The room kept for it pushes the words out of line",
+      web: /\.plain[\w-]*:(hover|active)[^{}]*\{[^}]*(background|box-shadow|border)\s*:(?!\s*none)/ },
     { what: "An underline on hover", instead: "Nothing, or a change of colour or face", why: "The line jumps in under words that are being read",
       web: /:hover[^{}]*\{[^}]*underline/ },
     { what: "A second accent colour", instead: "tintColor and the colours worked out from it", why: "Nothing says which one matters" },
@@ -224,7 +240,7 @@
       ...space.map((points) => `--s${points}: ${points}px;`),
       ...Object.entries(height).map(([name, [points]]) => `--h-${name}: ${rem(points)};`),
       ...Object.entries(icon).map(([name, points]) => `--icon-${name}: ${rem(points)};`),
-      `--flip: ${FLIP}; --ink-light: ${INK[0]}; --ink-dark: ${INK[1]};`,
+      `--flip: ${FLIP}; --ink-light: ${INK[0]}; --ink-dark: ${INK[1]}; --over: ${OVER.nearer}; --over-end: ${OVER.ends[1]};`,
       "--outline: transparent;",
       `--capsule: ${capsuleRatio};`,
       ...Object.entries(page.type).map(([name, [weight, size, leading]]) => `--page-${name}: ${weight} ${roomy(size)}/${leading} ${FAMILY};`),
@@ -233,7 +249,7 @@
     ];
     // Worked out again on every element, so setting --tint-color on any of them recolours what is inside it.
     const raised = [...Object.entries(more).map(([name, [light, dark]]) => `--${name}: light-dark(${light}, ${dark});`),
-      `--flip: ${FLIP_MORE}; --ink-light: ${INK_MORE[0]}; --ink-dark: ${INK_MORE[1]}; --outline: var(--line);`].join(" ");
+      `--flip: ${FLIP_MORE}; --ink-light: ${INK_MORE[0]}; --ink-dark: ${INK_MORE[1]}; --over: ${OVER_MORE.nearer}; --over-end: ${OVER_MORE.end}; --outline: var(--line);`].join(" ");
     return `:root { color-scheme: light dark;\n  ${lines.join("\n  ")}\n}\n:root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; }\n`
       + `@media (prefers-contrast: more) { :root { ${raised} } }\n:root[data-contrast=more] { ${raised} }\n`
       // An iPhone passes its text size on only through its own text styles, so there the page starts from one.
@@ -276,9 +292,6 @@ ${Object.entries(corner).filter(([, [radius]]) => radius !== Infinity).map(([nam
     public static func concentric(in outer: CGFloat, gap: CGFloat, least: CGFloat = mark) -> CGFloat {
       max(outer - gap, least)
     }
-
-    /// The least width of buttons and segments, in heights. Circles and shorter capsules are fine elsewhere.
-    public static let capsuleRatio: CGFloat = ${capsuleRatio}
   }
 
   /// At the normal text size. A view multiplies them by its own

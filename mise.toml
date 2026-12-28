@@ -4,7 +4,7 @@
 description = "Everything a pull request has to pass: builds for macOS and iOS, tests, the skill's copies"
 run = [
   "swift build",
-  "xcodebuild build -quiet -scheme MuUI -destination 'generic/platform=iOS Simulator' -skipMacroValidation",
+  "xcodebuild build -quiet -scheme mu-ui-Package -destination 'generic/platform=iOS Simulator' -skipMacroValidation",
   "swift test",
   "Scripts/check-copies.sh", # last, so that a stale copy does not hide what the compiler says
 ]

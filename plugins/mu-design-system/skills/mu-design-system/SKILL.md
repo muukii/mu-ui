@@ -9,7 +9,7 @@ description: >-
   Not for UI in general, or for a project with a design system of its own.
 metadata:
   source: https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa
-  page-version: "as on the page"
+  page-version: "1798449863-0745"
 ---
 
 # MuDesignSystem
@@ -117,6 +117,7 @@ told its role.
 | Nested corners with the same radius | Inner radius = outer radius − gap |
 | On the web, inputs drawn by the browser | Draw the face here and lay the real input over it, transparent |
 | A background behind a component | The component alone on a plain card |
+| A face around a text button, on hover or press | The words change their shade |
 | An underline on hover | Nothing, or a change of colour or face |
 | A second accent colour | tintColor and the colours worked out from it |
 
@@ -170,9 +171,10 @@ the part, there is nothing to import: write the system's own, as the examples do
 read in `assets/ios/`: the package's source, and as examples `Dialog.swift`, `SearchField.swift`,
 `SideBar.swift`, `TopBar.swift` and `DataTable.swift`.
 
-It needs iOS 17 or macOS 14, and Xcode 26 to build. It has not been built with Xcode yet: build the
-project first, and report what the compiler says instead of working around it in the app, so that
-the package can be corrected. Only a project that cannot take a package copies the files it needs.
+It needs iOS 17 or macOS 14, and Xcode 26 to build. Its parts have been looked at in the simulator,
+not on a device yet. If the compiler complains, report what it says instead of working around it in
+the app, so that the package can be corrected. Only a project that cannot take a package copies the
+files it needs.
 
 ## On Android
 
