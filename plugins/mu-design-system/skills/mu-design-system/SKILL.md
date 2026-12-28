@@ -9,7 +9,7 @@ description: >-
   Not for UI in general, or for a project with a design system of its own.
 metadata:
   source: https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa
-  page-version: "1798411027-1743"
+  page-version: "1798449863-0745"
 ---
 
 # MuDesignSystem
@@ -117,6 +117,7 @@ told its role.
 | Nested corners with the same radius | Inner radius = outer radius − gap |
 | On the web, inputs drawn by the browser | Draw the face here and lay the real input over it, transparent |
 | A background behind a component | The component alone on a plain card |
+| A face around a text button, on hover or press | The words change their shade |
 | An underline on hover | Nothing, or a change of colour or face |
 | A second accent colour | tintColor and the colours worked out from it |
 

@@ -52,7 +52,7 @@
       return { ...made, node };
     });
     const words = [el(parts.title ?? "p", "dlg-title", title), text && el(parts.text ?? "p", "dlg-text", text)].filter(Boolean);
-    const face = el("div", "dlg-face", ...(icon ? [el("span", "dlg-icon", icon)] : []), ...words, el("div", "dlg-answers", ...buttons.map(({ node }) => node)));
+    const face = el("div", "dlg-face", ...(icon ? [el("span", "dlg-icon", icon)] : []), ...words, el("div", `dlg-answers${answers.some(({ meaning = "secondary" }) => Semantics.button(meaning, "box").kind === "plain") ? " dlg-words" : ""}`, ...buttons.map(({ node }) => node)));
     face.dataset.corner = String(Tokens.corner.card[0]);
     const element = el(parts.element ?? "div", "dlg", face);
     if (still) element.setAttribute("aria-hidden", "true");

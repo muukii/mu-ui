@@ -90,7 +90,7 @@
     ["More contrast", "Increase Contrast", "The contrast setting, from Android 14", "prefers-contrast, and forced colours"],
     ["Less motion", "Reduce Motion", "Remove animations", "prefers-reduced-motion"],
     ["Typeface", "SF Pro", "The system's", "The system's"],
-    ["Press", "The system's. Ours shrink to 97%", "Material's ripple. Ours shrink to 97% too", "Shrinks to 97%"],
+    ["Press", "The system's. Ours shrink to 97%", "Material's ripple. Ours shrink to 97% too", "Shrinks to 97%. Words alone fade instead"],
   ];
   function follows() {
     return [
@@ -197,6 +197,27 @@
     ];
   }
 
+  /** A text button: nothing but its words, and the part around them that can be pressed. */
+  function wordsAlone() {
+    const box = h("div", { className: "sample tall", "data-corner": String(Tokens.corner.medium[0]) }, h("div", { className: "words-alone" },
+      h("h3", {}, "Storage"), h("p", {}, "12 of 50 GB used"),
+      ActionButton.create({ ...Semantics.button("secondary", "row"), label: "Get more space" }).element,
+      h("div", {}, ActionButton.create({ ...Semantics.button("quiet", "row"), label: "Manage storage" }).element)));
+    const room = SegmentedControl.create({ ...Semantics.choice("setting"), label: "Room to press", options: [["Hidden", 0], ["Shown", 1]], value: 0, onChange: (shown) => box.classList.toggle("room", Boolean(shown)) });
+    return [
+      h("p", { className: "key" }, "A text button is its words and nothing else. With no face to keep room for, the words are in line by themselves."),
+      h("div", { className: "pair" },
+        h("div", {}, box, h("div", { className: "under" }, h("div", { className: "choice" }, h("span", { "aria-hidden": "true" }, "Room to press"), room.element))),
+        h("ol", {},
+          h("li", {}, h("b", {}, "No face, now or later"), ". Under a pointer the words change their shade, while pressed they fade to 20%, as on iOS. Nothing appears around or under them."),
+          h("li", {}, h("b", {}, "A step away"), ". A colour gets stronger. Black and white have nowhere to go, so they step back."),
+          h("li", {}, h("b", {}, "As large as its words"), ". A button with a face lines up by the face, one without by the words."),
+          h("li", {}, h("b", {}, "Room to press"), " is not seen and takes no room: 12 pt past the words, 44 pt high. 24 pt between two of them, and it meets without overlapping."),
+          h("li", {}, h("b", {}, "The keyboard's ring stays"), ", drawn around the words."),
+          h("li", {}, h("b", {}, "In an app"), ", the system's own: .borderless on iOS, TextButton on Android."))),
+    ];
+  }
+
   function spaces() {
     return h("div", { className: "spaces" }, ...Tokens.space.map((points) =>
       h("div", {}, h("i", { style: `width:${points}px` }), h("span", {}, `${points} pt`))));
@@ -210,7 +231,7 @@
     const rows = [
       ["filled", button("filled", "Copy"), "The strongest button. One per screen"],
       ["soft", button("soft", "Back"), "A quiet button"],
-      ["plain", button("plain", "Close"), "Text only"],
+      ["plain", button("plain", "Close"), "Words alone"],
       ["floating", button("floating", "Add"), "Lies above content"],
       ["Icon only", ActionButton.create({ kind: "soft", label: "Add", icon: "M10 4V16M4 10H16", iconOnly: true }).element, "A circle, for an icon everyone knows"],
       ["Stays on", stays.element, "A button that is on or off. On, it is filled"],
@@ -286,6 +307,7 @@
     ["Corners", () => [corners()]],
     ["Concentric corners", () => [...concentric()]],
     ["Balance without a shared centre", () => [...balance()]],
+    ["Words alone", () => [...wordsAlone()]],
     ["Spacing", () => [spaces()]],
     ["Controls", () => [controls()]],
     ["Floating", () => [floating()]],

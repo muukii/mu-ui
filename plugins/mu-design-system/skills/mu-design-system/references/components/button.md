@@ -69,7 +69,7 @@ Custom
 ## States
 
 - **Kinds**: filled, soft, plain, floating
-- **Pressed**: 97%, opacity 80%
+- **Pressed**: 97%, opacity 80%; words alone 20%
 - **Disabled**: Loses its colour
 - **Stays on**: Off, on, each with a count
 - **Rounded**: Corners of 8, 11, 14 pt
@@ -79,6 +79,8 @@ Custom
 ## What makes it work
 
 - **Strength is in the face:** filled is tintColor itself, soft a thin mix of it, plain no face at all. Size and weight never carry the difference.
+- **Words alone stay words:** plain never gets a face, not under a pointer and not while pressed: the words change their shade, and while pressed they fade to 20%, as iOS does it. So it is as large as its words and stands in line with a heading above it, with nothing to set.
+- **Room to press, unseen:** Around plain, what can be pressed goes 12 pt past the words and is 44 pt high. It takes no room in the layout, so leave 24 pt between two of them and at least 12 to a face.
 - **Above content: deep face, lit rim:** floating puts a deep shade of tintColor inside a slightly brighter rim of the same colour. The face is deep enough for white text, even with yellow. The hover capsule uses the same colours.
 - **Meaning before look:** kind, size and shape are properties: they say how a button looks. What it is for is said one layer up, in Semantics, and a place there decides the shape: rounded in a box such as a dialog, a capsule elsewhere.
 - **Stays on, or not:** chosen makes it a button that is on or off. Off it has the quiet face of what can be chosen, on it is filled. A row of them where one is on is the filter chips.
@@ -92,7 +94,9 @@ Custom
 | Part | Value | Basis |
 | --- | --- | --- |
 | Height | compact 28 pt, regular 36 pt, large 44 pt | Foundations |
-| Side padding | 12, 16, 24 pt; one that stays on 12, 12, 16 | Foundations |
+| Side padding | 12, 16, 24 pt; one that stays on 12, 12, 16; plain none | Foundations |
+| Room to press around plain | 12 pt past the words, 44 pt high, not seen | Chosen |
+| Under a pointer, plain | tint-ink-over: a colour a step stronger, black and white a step weaker | Foundations |
 | Label to count | 8 pt, the count in regular weight | Foundations |
 | Label | label at 28 pt, control at 36 and 44 pt | Foundations |
 | Shape: capsule | Continuous. On the web at least 1.8 times as wide as high; on iOS the system's own width | Foundations |
@@ -100,7 +104,7 @@ Custom
 | Icon only | As wide as it is high, no side padding: a circle, or a rounded square | Chosen |
 | Colour | tint-color, on-tint-color, tint-fill, tint-ink, float, rim, on-float; off: fill and ink | Foundations |
 | Names of the kinds | filled, soft, plain, floating | Chosen |
-| Pressed | Shrinks to 97%, opacity 80% | Chosen |
+| Pressed | Shrinks to 97%, opacity 80%; plain only fades, at once, to 20%, as measured on iOS | Chosen |
 | Press spring | press | Foundations |
 | Disabled | Face fill, label soft | Chosen |
 | Reduce Motion | No shrinking, only opacity | Chosen |

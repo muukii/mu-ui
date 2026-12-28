@@ -21,7 +21,7 @@ a { color: inherit; }
 /* The list of everything. With room it stands at the side; otherwise a button in the bar opens it. */
 #side { position: fixed; inset: 4rem auto auto 8px; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; filter: drop-shadow(0 7px 22px rgb(0 0 0 / .16)); }
 #side > div { width: min(18rem, 88vw); max-height: calc(100dvh - 5rem); overflow-y: auto; overscroll-behavior: contain; padding: var(--s16) var(--s12) var(--s24); background: var(--color-container); }
-#top .menu { flex: none; margin-left: -12px; }
+#top .menu { flex: none; margin-right: var(--s12); }
 @container room (min-width: 64rem) {
   #frame { display: grid; grid-template-columns: calc(15rem + max(4vw, 16px)) minmax(0, 1fr); align-items: start; } #top { grid-column: 1 / -1; }
   #side { position: sticky; top: 4.25rem; inset-inline: auto; bottom: auto; z-index: 1; display: block; box-sizing: border-box; width: auto; height: calc(100dvh - 4.25rem); padding-left: calc(max(4vw, 16px) - 12px); filter: none; }
@@ -108,3 +108,6 @@ figcaption { display: flex; justify-content: space-between; gap: var(--s12); pad
 .detail section > .after { margin-top: var(--s24); } .wide-table { overflow-x: auto; } .wide-table > table { min-width: 44rem; }
 .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: var(--s24) var(--s32); margin-bottom: var(--s24); } .columns h3 { font: var(--strong); } .columns p { margin-top: var(--s4); color: var(--color-text-secondary); font: var(--small); } .looks { margin-bottom: var(--s24); } #tints .looks { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .play { transition: none; } .play:active { scale: none; } }
+/* The room around words alone, shown on the foundations. */
+.words-alone { display: grid; justify-items: start; } .words-alone h3 { font: var(--strong); } .words-alone p { margin: 0 0 var(--s16); font: var(--small); color: var(--color-text-secondary); } .words-alone div { display: flex; margin-top: var(--s16); }
+.room .words-alone { --room: color-mix(in srgb, var(--color-text) 12%, transparent); }

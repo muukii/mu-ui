@@ -26,8 +26,8 @@
     title: "Button",
     kind: "Primitive",
     tags: { "Element": ["Button"], "Trigger": ["Press"], "Motion": ["Shrink", "Spring"] },
-    words: ["button", "filled", "soft", "plain", "floating", "add", "plus", "rim", "gold", "tint", "tintColor", "press", "disabled", "capsule", "shape", "rounded", "rounded rectangle", "corner", "key", "shortcut", "toggle", "on", "off", "count", "tag"],
-    extent: [168, 212], // four large buttons, 12 points apart
+    words: ["button", "filled", "soft", "plain", "floating", "add", "plus", "rim", "gold", "tint", "tintColor", "press", "disabled", "text button", "alignment", "hit area", "capsule", "shape", "rounded", "rounded rectangle", "corner", "key", "shortcut", "toggle", "on", "off", "count", "tag"],
+    extent: [168, 188], // three large buttons and one of words alone, 12 points apart
     source: "Made for this system, plus two screenshots",
     added: "2026-12-26",
     lead: "Three strengths, and one kind that lies above content, in two shapes. It can also stay on, and say how many there are. All colour comes from tintColor: change it with the dot in the bar. The buttons on this page are the same component.",
@@ -67,7 +67,7 @@
     },
     states: [
       { label: "Kinds", size: "filled, soft, plain, floating", make: () => kinds({ still: "rest" }) },
-      { label: "Pressed", size: "97%, opacity 80%", make: () => kinds({ still: "pressed" }) },
+      { label: "Pressed", size: "97%, opacity 80%; words alone 20%", make: () => kinds({ still: "pressed" }) },
       { label: "Disabled", size: "Loses its colour", make: () => kinds({ still: "rest", disabled: true }) },
       { label: "Stays on", size: "Off, on, each with a count", make: () => row([false, true].map((chosen) => ActionButton.create({ label: "Motion", count: 5, chosen, still: "rest" }))) },
       { label: "Rounded", size: "Corners of 8, 11, 14 pt", make: () => row(ActionButton.sizes.map((size) => ActionButton.create({ size, label: "Save", shape: "rounded", still: "rest" }))) },
@@ -76,6 +76,8 @@
     ],
     notes: [
       ["Strength is in the face", "filled is tintColor itself, soft a thin mix of it, plain no face at all. Size and weight never carry the difference."],
+      ["Words alone stay words", "plain never gets a face, not under a pointer and not while pressed: the words change their shade, and while pressed they fade to 20%, as iOS does it. So it is as large as its words and stands in line with a heading above it, with nothing to set."],
+      ["Room to press, unseen", "Around plain, what can be pressed goes 12 pt past the words and is 44 pt high. It takes no room in the layout, so leave 24 pt between two of them and at least 12 to a face."],
       ["Above content: deep face, lit rim", "floating puts a deep shade of tintColor inside a slightly brighter rim of the same colour. The face is deep enough for white text, even with yellow. The hover capsule uses the same colours."],
       ["Meaning before look", "kind, size and shape are properties: they say how a button looks. What it is for is said one layer up, in Semantics, and a place there decides the shape: rounded in a box such as a dialog, a capsule elsewhere."],
       ["Stays on, or not", "chosen makes it a button that is on or off. Off it has the quiet face of what can be chosen, on it is filled. A row of them where one is on is the filter chips."],
@@ -86,7 +88,9 @@
     ],
     values: [
       ["Height", "compact 28 pt, regular 36 pt, large 44 pt", "Foundations"],
-      ["Side padding", "12, 16, 24 pt; one that stays on 12, 12, 16", "Foundations"],
+      ["Side padding", "12, 16, 24 pt; one that stays on 12, 12, 16; plain none", "Foundations"],
+      ["Room to press around plain", "12 pt past the words, 44 pt high, not seen", "Chosen"],
+      ["Under a pointer, plain", "tint-ink-over: a colour a step stronger, black and white a step weaker", "Foundations"],
       ["Label to count", "8 pt, the count in regular weight", "Foundations"],
       ["Label", "label at 28 pt, control at 36 and 44 pt", "Foundations"],
       ["Shape: capsule", "Continuous. On the web at least 1.8 times as wide as high; on iOS the system's own width", "Foundations"],
@@ -94,7 +98,7 @@
       ["Icon only", "As wide as it is high, no side padding: a circle, or a rounded square", "Chosen"],
       ["Colour", "tint-color, on-tint-color, tint-fill, tint-ink, float, rim, on-float; off: fill and ink", "Foundations"],
       ["Names of the kinds", "filled, soft, plain, floating", "Chosen"],
-      ["Pressed", "Shrinks to 97%, opacity 80%", "Chosen"],
+      ["Pressed", "Shrinks to 97%, opacity 80%; plain only fades, at once, to 20%, as measured on iOS", "Chosen"],
       ["Press spring", "press", "Foundations"],
       ["Disabled", "Face fill, label soft", "Chosen"],
       ["Reduce Motion", "No shrinking, only opacity", "Chosen"],

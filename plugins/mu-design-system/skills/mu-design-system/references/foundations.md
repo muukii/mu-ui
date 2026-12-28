@@ -49,6 +49,7 @@ Left out even when the original has it. The rules on shape are for surfaces and 
 | Nested corners with the same radius | Inner radius = outer radius − gap | The gap swells at the corner and the two shapes look unrelated |
 | On the web, inputs drawn by the browser | Draw the face here and lay the real input over it, transparent | The same page changes shape from device to device. In an app the system's own part is right |
 | A background behind a component | The component alone on a plain card | It hides the shape and colour of the component itself |
+| A face around a text button, on hover or press | The words change their shade | The room kept for it pushes the words out of line |
 | An underline on hover | Nothing, or a change of colour or face | The line jumps in under words that are being read |
 | A second accent colour | tintColor and the colours worked out from it | Nothing says which one matters |
 
@@ -91,7 +92,7 @@ System parts keep the system's motion. Ours use the same springs everywhere: qui
 | More contrast | Increase Contrast | The contrast setting, from Android 14 | prefers-contrast, and forced colours |
 | Less motion | Reduce Motion | Remove animations | prefers-reduced-motion |
 | Typeface | SF Pro | The system's | The system's |
-| Press | The system's. Ours shrink to 97% | Material's ripple. Ours shrink to 97% too | Shrinks to 97% |
+| Press | The system's. Ours shrink to 97% | Material's ripple. Ours shrink to 97% too | Shrinks to 97%. Words alone fade instead |
 
 ## tintColor
 
@@ -101,6 +102,7 @@ One variable holds the colour that marks what matters. Change it and the colours
 - **on-tint-color**: --on-tint-color. Text on tintColor: white or black, whichever is seen better
 - **tint-fill**: --tint-fill. Quiet buttons and quiet selections
 - **tint-ink**: --tint-ink. Text in the tint, moved until it reads
+- **tint-ink-over**: --tint-ink-over. The same text under a pointer, a step away. On the web only
 - **float**: --float. Controls above content
 - **rim**: --rim. The lit rim of what floats
 - **edge**: --edge. The hairline around what floats
@@ -182,6 +184,17 @@ A square mark in a capsule has no centre to share with it. Blur it, and place th
 3. **By eye or by number**. The same blur puts the capsule on the right at 10 pt, exactly where it is concentric, and the mark on the left at 22.
 4. **Or round it**. A mark in a circle or a capsule of its own can be concentric again.
 5. From Apple's session Design dynamic Live Activities, WWDC23.
+
+## Words alone
+
+A text button is its words and nothing else. With no face to keep room for, the words are in line by themselves.
+
+1. **No face, now or later**. Under a pointer the words change their shade, while pressed they fade to 20%, as on iOS. Nothing appears around or under them.
+2. **A step away**. A colour gets stronger. Black and white have nowhere to go, so they step back.
+3. **As large as its words**. A button with a face lines up by the face, one without by the words.
+4. **Room to press** is not seen and takes no room: 12 pt past the words, 44 pt high. 24 pt between two of them, and it meets without overlapping.
+5. **The keyboard's ring stays**, drawn around the words.
+6. **In an app**, the system's own: .borderless on iOS, TextButton on Android.
 
 ## Spacing
 

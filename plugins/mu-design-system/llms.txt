@@ -122,6 +122,7 @@ told its role.
 | Nested corners with the same radius | Inner radius = outer radius − gap |
 | On the web, inputs drawn by the browser | Draw the face here and lay the real input over it, transparent |
 | A background behind a component | The component alone on a plain card |
+| A face around a text button, on hover or press | The words change their shade |
 | An underline on hover | Nothing, or a change of colour or face |
 | A second accent colour | tintColor and the colours worked out from it |
 
