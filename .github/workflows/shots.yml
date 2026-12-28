@@ -16,12 +16,12 @@ jobs:
         os: [macos-26, macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
-    defaults: { run: { working-directory: Lab } }
+    defaults: { run: { working-directory: Lab, shell: bash } }
     steps:
       - uses: actions/checkout@v5
       - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)" || true
       - run: xcodebuild -version && xcrun simctl list runtimes && brew install xcodegen && xcodegen generate
-      - run: mkdir -p out && xcodebuild build-for-testing -quiet -project Lab.xcodeproj -scheme Lab -derivedDataPath dd -destination 'generic/platform=iOS Simulator' 2>&1 | tee out/build.log; test -d dd/Build/Products/Debug-iphonesimulator/Lab.app
+      - run: mkdir -p out && xcodebuild build-for-testing -quiet -project Lab.xcodeproj -scheme Lab -derivedDataPath dd -destination 'generic/platform=iOS Simulator' 2>&1 | tee out/build.log
       - run: ./run.sh iPhone test1Chips test2Reveal test3Dialog test4Screens
         timeout-minutes: 30
       - run: ./run.sh iPad test4Screens
