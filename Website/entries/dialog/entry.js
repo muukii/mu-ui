@@ -70,7 +70,7 @@
     lead: "A question that has to be answered first. Its buttons are the system's own, with shape set to rounded, so they sit quietly inside its corners.",
     // On each platform: made as, the part in short, built from, leans on or sets, ours.
     platforms: {
-      ios: ["System", "alert", "alert(_:isPresented:actions:message:), with .dialogSuppressionToggle for an answer to keep", "The words, the roles and the default answer. The system chooses the shape of its buttons", "Nothing"],
+      ios: ["System", "alert", "alert(_:isPresented:actions:message:), with .dialogSuppressionToggle for an answer to keep", "The words, the roles and the default answer. The system chooses the shape and the colour of its buttons", "Nothing"],
       android: ["System", "AlertDialog", "AlertDialog of Material 3, with TextButtons", "The words, an icon, and the colours through the theme", "Nothing"],
       web: ["Custom", "UI SDK's Alert dialog", "Alert dialog of UI SDK, in the browser's top layer", "Focus kept inside and given back, Escape, and a page that holds still come from UI SDK", "The look: surface, corners, the row of answers, opening and closing"],
     },
@@ -96,6 +96,11 @@
     },
     controls: [
       { name: "Shape", options: [["Rounded", "rounded"], ["Capsule", "capsule"]], value: "rounded", apply: (box, shape) => box.dialog.setShape(shape) },
+    ],
+    // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
+    ios: [
+      { label: "Two answers", picture: "alert-light", dark: "alert-dark", on: "phone", size: [460, 326], alt: "Quit Loaf? A timer is still running. Cancel, and Quit as the answer Return gives", note: "The system's own blue, whatever tintColor is", web: () => still({ icon: null, answers: QUESTION.answers.slice(1) }) },
+      { label: "At a large text size", picture: "text-large", on: "phone", size: [402, 364], alt: "The same question in large text, with the two answers side by side" },
     ],
     states: [
       { label: "shape: rounded", size: "The start value here", make: () => still() },
@@ -125,7 +130,7 @@
       ["Reduce Motion", "Only opacity", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's alert, with nothing drawn over it. Built with Xcode 26, not tried on a device yet.", file: "entries/dialog/Dialog.swift.txt" },
+      { title: "iOS", note: "The system's alert, with nothing drawn over it. Built with Xcode and seen in the simulator, not tried on a device yet.", file: "entries/dialog/Dialog.swift.txt" },
       { title: "Web", note: "Vercel's UI SDK for behaviour, still in beta, and this system's styles. The dialog that opens over this page works this way.", file: "entries/dialog/Dialog.web.txt" },
     ],
   });

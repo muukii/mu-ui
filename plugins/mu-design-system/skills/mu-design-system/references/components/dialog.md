@@ -26,7 +26,7 @@ A question that has to be answered first. Its buttons are the system's own, with
 System
 
 - **Built from:** alert(_:isPresented:actions:message:), with .dialogSuppressionToggle for an answer to keep
-- **Leans on or sets:** The words, the roles and the default answer. The system chooses the shape of its buttons
+- **Leans on or sets:** The words, the roles and the default answer. The system chooses the shape and the colour of its buttons
 - **Ours:** Nothing
 
 ### Android

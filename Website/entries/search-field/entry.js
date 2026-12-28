@@ -34,6 +34,11 @@
       make: (properties) => h("div", { style: "width:13.75rem" }, SearchField.create(properties).element),
     },
     live: () => field({}),
+    // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
+    ios: [
+      { label: "Empty", picture: "bottom-light", dark: "bottom-dark", on: "phone", size: [402, 285], alt: "A capsule with a magnifier and the word Search", note: "The system places it at the bottom", web: () => field({ still: "rest" }) },
+      { label: "On iPad it stands at the top, over the list", picture: "ipad-light", dark: "ipad-dark", on: "pad", size: [402, 285], alt: "The search field at the top right of an iPad screen" },
+    ],
     states: [
       { label: "Empty", size: "Placeholder in soft", make: () => field({ still: "rest" }) },
       { label: "Focused", size: "The ring is inside the field", make: () => field({ still: "focused" }) },
@@ -59,7 +64,7 @@
       ["Width in the bar", "At most 340 pt", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's search. There is no field of our own to put anywhere. Built with Xcode 26, not tried on a device yet.", file: "entries/search-field/SearchField.swift.txt" },
+      { title: "iOS", note: "The system's search. There is no field of our own to put anywhere. Built with Xcode and seen in the simulator, not tried on a device yet.", file: "entries/search-field/SearchField.swift.txt" },
       { title: "Web", note: "Vercel's UI SDK for behaviour, still in beta, and this system's styles. The live version on this page works this way.", file: "entries/search-field/SearchField.web.txt" },
     ],
   });

@@ -92,8 +92,8 @@
     ],
     // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
     ios: [
-      { label: "Blue chosen, and any other at the end", picture: "row-light", dark: "row-dark", size: [330, 240], alt: "A blue capsule, green, orange and white circles, and a circle for any other colour", web: () => capsules({ options: SYSTEM, value: "Blue", custom: true, still: 0 }, "auto") },
-      { label: "It grows with the text", picture: "text-large", size: [402, 285], alt: "In large text: a blue capsule, green, orange and white circles, all larger, and a smaller colour well" },
+      { label: "Blue chosen, and any other at the end", picture: "row-light", on: "newest", dark: "row-dark", size: [330, 240], alt: "A blue capsule, green, orange and white circles, and a circle for any other colour", web: () => capsules({ options: SYSTEM, value: "Blue", custom: true, still: 0 }, "auto") },
+      { label: "It grows with the text", picture: "text-large", on: "newest", size: [402, 285], alt: "In large text: a blue capsule, green, orange and white circles, all larger, and a smaller colour well" },
     ],
     states: [
       { label: "A pale one", size: "The faint line holds its edge", make: () => capsules({ still: 1 }) },

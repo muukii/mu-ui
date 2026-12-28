@@ -4,8 +4,8 @@
   const { h } = Catalog;
   const LINKS = [["Library", "#library"], ["Shared", "#shared"]];
   /** The bar without its search, or with nothing but it: at 344 points it is always the narrow layout. */
-  const bar = ({ current = "#library", search = null } = {}) => {
-    const made = TopBar.create({ label: "Sample views", home: ["Sample home", "#library"], links: LINKS, current,
+  const bar = ({ current = "#library", search = null, links = LINKS } = {}) => {
+    const made = TopBar.create({ label: "Sample views", home: ["Sample home", "#library"], links, current,
       search: SearchField.create({ label: "Sample search", value: search ?? "" }).element,
       onSelect: (href, event) => { event.preventDefault(); made.setCurrent(href); } });
     return h("div", { style: "width:21.5rem" }, made.element);
@@ -30,6 +30,11 @@
       web: ["Custom", "native links", "Native links in a nav element, and the search field of this system", "The browser's own links, history and focus", "The layout, and the search that opens over the links"],
     },
     live: () => bar(),
+    // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
+    ios: [
+      { label: "Two places and a search", picture: "phone-light", dark: "phone-dark", on: "phone", size: [402, 285], alt: "Library, chosen, Foundations, and a search", note: "The system places it at the bottom", web: () => bar({ links: [["Library", "#library"], ["Foundations", "#shared"]] }) },
+      { label: "On iPad the same tabs are a sidebar", picture: "ipad-light", dark: "ipad-dark", on: "pad", size: [500, 352], alt: "A sidebar with Library, chosen, Foundations and Search beside the content" },
+    ],
     states: [
       { label: "First view", size: "The current link in ink", make: () => still() },
       { label: "Second view", size: "The others in soft", make: () => still({ current: "#shared" }) },
@@ -52,7 +57,7 @@
       ["Search", "At most 340 pt wide", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's tabs and navigation. Needs iOS 18; what is new in iOS 26 is used where it exists. Built with Xcode 26, not tried on a device yet.", file: "entries/top-bar/TopBar.swift.txt" },
+      { title: "iOS", note: "The system's tabs and navigation. Needs iOS 18; what is new in iOS 26 is used where it exists. Built with Xcode and seen in the simulator, not tried on a device yet.", file: "entries/top-bar/TopBar.swift.txt" },
       { title: "Web", note: "Native links, and the search field, which is built on Vercel's UI SDK (still in beta). The live version on this page works this way.", file: "entries/top-bar/TopBar.web.txt" },
     ],
   });

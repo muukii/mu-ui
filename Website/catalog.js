@@ -158,10 +158,12 @@
 
   /**
    * The iOS version beside the web one, at the same scale: a point is as large on both. An item is a pair with
-   * `web`, or a picture alone. `size` is in points. With `dark` the picture follows the page's mode.
+   * `web`, or a picture alone. `size` is in points, `on` the device. With `dark` the picture follows the page's mode.
    */
-  const IOS = "an iPhone 18 Pro with iOS 27";
+  const DEVICES = { newest: "iPhone 18 Pro, iOS 27", phone: "iPhone 17 Pro, iOS 26.5", pad: "iPad Pro 11-inch, iPadOS 26.5" };
   function besideIOS(entry) {
+    // A picture with no dark version says so: it stays light when the page is dark.
+    const taken = ({ on, dark }) => DEVICES[on] + (dark ? "" : ", light only");
     const figure = (content, extent, name, words) => h("figure", {}, Card.stage({ content, extent, size: "small" }), h("figcaption", {}, h("b", {}, name), h("span", {}, words)));
     const rem = ([width, height]) => `width:${width / 16}rem;height:${height / 16}rem`; // the card enlarges larger text less
     const screen = ({ picture, dark, size, alt }) => {
@@ -171,10 +173,10 @@
     const [, start, startDark] = Tokens.tints[0]; // the colours of the pictures, whatever the page's own tint is
     const web = ({ web: make, size, alt }) => h("div", { role: "img", "aria-label": alt }, h("div", { inert: true, style: `display:flex;--tint-color:light-dark(${start}, ${startDark});${rem(size)}` }, h("div", { style: "margin:auto" }, make())));
     return section("Web and iOS",
-      h("p", { className: "key" }, `The same thing in both versions, at the same scale. The web version is drawn by this page. The iOS version is a picture from the simulator, ${IOS}.`),
+      h("p", { className: "key" }, `The same thing in both versions, at the same scale. The web version is drawn by this page. The iOS version is a picture from the simulator, with the device under it.`),
       h("div", { className: "states" }, ...entry.ios.flatMap((item) => (item.web
-        ? [figure(web(item), item.size, "Web", item.label), figure(screen(item), item.size, "iOS", "Picture from the simulator")]
-        : [figure(screen(item), item.size, "iOS", item.label)]))));
+        ? [figure(web(item), item.size, "Web", item.label), figure(screen(item), item.size, "iOS", [item.note, taken(item)].filter(Boolean).join(". "))]
+        : [figure(screen(item), item.size, "iOS", `${item.label}. ${taken(item)}`)]))));
   }
 
   // MARK: Properties
