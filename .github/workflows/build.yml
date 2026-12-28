@@ -14,11 +14,36 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # A Mac is only asked for when something it compiles has changed, because GitHub is often short of them.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      swift: ${{ steps.look.outputs.swift }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - id: look
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then echo swift=true >> "$GITHUB_OUTPUT"
+          elif git diff --quiet "$BASE...HEAD" -- '*.swift' mise.toml Scripts .github/workflows/build.yml; then echo swift=false >> "$GITHUB_OUTPUT"
+          else echo swift=true >> "$GITHUB_OUTPUT"; fi
   swift:
-    runs-on: macos-26
+    needs: changes
+    if: needs.changes.outputs.swift == 'true'
+    # Two pools of Macs. A job that gets no Mac within 15 minutes is cancelled by GitHub: then go by the other one.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
+      # macos-15 starts with an older Xcode.
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
       - run: xcodebuild -version
       - uses: jdx/mise-action@v5
       - run: mise run check
