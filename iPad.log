@@ -1,0 +1,134 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Lab.xcodeproj -scheme Lab -derivedDataPath dd -destination id=4F9B5C54-9B4C-4E06-ABCC-7CCAAA59EEE8 -parallel-testing-enabled NO "-only-testing:LabUITests/Shots/test4Screens"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  mu-ui: /Users/runner/work/mu-ui/mu-ui
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:4F9B5C54-9B4C-4E06-ABCC-7CCAAA59EEE8, OS:26.5, name:ShotsiPad }
+{ platform:iOS Simulator, arch:x86_64, id:4F9B5C54-9B4C-4E06-ABCC-7CCAAA59EEE8, OS:26.5, name:ShotsiPad }
+2026-12-28 12:22:19.866605+0000 LabUITests-Runner[37253:105132] [Default] Running tests...
+2026-12-28 12:22:20.301915+0000 LabUITests-Runner[37253:105132] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+2026-12-28 12:22:20.308484+0000 LabUITests-Runner[37253:106493] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-28 12:22:20.487857+0000 LabUITests-Runner[37253:107341] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+objc[37253]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x109bbc310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106acc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 12:22:26.162.
+Test Suite 'LabUITests.xctest' started at 2026-12-28 12:22:26.164.
+Test Suite 'Shots' started at 2026-12-28 12:22:26.164.
+Test Case '-[LabUITests.Shots test4Screens]' started.
+    t =     0.00s Start Test at 2026-12-28 12:22:26.165
+    t =     0.66s Set Up
+    t =     0.66s Setting device orientation to Landscape Left
+    t =     0.68s     Device orientation changed to Landscape Left
+    t =     1.01s     Interface orientation changed to Landscape Right
+    t =     1.39s     Wait for com.apple.DocumentManager.DockFolderViewService to idle
+    t =     1.44s     Wait for com.apple.springboard to idle
+    t =    13.75s Open app.muukii.shots
+    t =    13.75s     Launch app.muukii.shots
+2026-12-28 12:22:40.582 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-28 12:22:40.582 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    41.70s         Setting up automation session
+    t =    44.15s         Wait for app.muukii.shots to idle
+    t =    60.21s Open app.muukii.shots
+    t =    60.22s     Launch app.muukii.shots
+    t =    60.22s         Terminate app.muukii.shots:40503
+2026-12-28 12:23:29.761 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-28 12:23:29.762 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    65.75s         Setting up automation session
+    t =    81.29s         Wait for app.muukii.shots to idle
+/Users/runner/work/mu-ui/mu-ui/Lab/UITests/Shots.swift:25: error: -[LabUITests.Shots test4Screens] : XCTAssertFalse failed - nobody took the note appearance-light
+    t =   127.99s Open app.muukii.shots
+    t =   127.99s     Launch app.muukii.shots
+    t =   128.00s         Terminate app.muukii.shots:41237
+2026-12-28 12:24:35.222 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-28 12:24:35.222 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   132.77s         Setting up automation session
+    t =   138.28s         Wait for app.muukii.shots to idle
+    t =   147.81s Open app.muukii.shots
+    t =   147.81s     Launch app.muukii.shots
+    t =   147.81s         Terminate app.muukii.shots:44498
+2026-12-28 12:24:54.988 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-28 12:24:54.988 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   150.40s         Setting up automation session
+    t =   151.50s         Wait for app.muukii.shots to idle
+    t =   163.12s Open app.muukii.shots
+    t =   163.12s     Launch app.muukii.shots
+    t =   163.12s         Terminate app.muukii.shots:45200
+2026-12-28 12:25:10.376 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-28 12:25:10.376 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   165.15s         Setting up automation session
+    t =   166.39s         Wait for app.muukii.shots to idle
+    t =   174.15s Open app.muukii.shots
+    t =   174.15s     Launch app.muukii.shots
+    t =   174.15s         Terminate app.muukii.shots:46096
+2026-12-28 12:25:21.324 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-28 12:25:21.324 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   175.40s         Setting up automation session
+    t =   178.59s         Wait for app.muukii.shots to idle
+    t =   193.78s Open app.muukii.shots
+    t =   193.78s     Launch app.muukii.shots
+    t =   193.78s         Terminate app.muukii.shots:46333
+2026-12-28 12:25:40.978 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-28 12:25:40.978 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   196.15s         Setting up automation session
+    t =   198.57s         Wait for app.muukii.shots to idle
+    t =   205.82s Open app.muukii.shots
+    t =   205.82s     Launch app.muukii.shots
+    t =   205.82s         Terminate app.muukii.shots:47644
+2026-12-28 12:25:53.085 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-28 12:25:53.085 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   208.54s         Setting up automation session
+    t =   212.38s         Wait for app.muukii.shots to idle
+    t =   221.87s Open app.muukii.shots
+    t =   221.87s     Launch app.muukii.shots
+    t =   221.87s         Terminate app.muukii.shots:48238
+2026-12-28 12:26:09.076 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-28 12:26:09.076 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   224.13s         Setting up automation session
+    t =   226.43s         Wait for app.muukii.shots to idle
+    t =   236.38s Open app.muukii.shots
+    t =   236.38s     Launch app.muukii.shots
+    t =   236.38s         Terminate app.muukii.shots:48545
+2026-12-28 12:26:23.580 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-28 12:26:23.580 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   238.00s         Setting up automation session
+    t =   239.48s         Wait for app.muukii.shots to idle
+    t =   247.48s Open app.muukii.shots
+    t =   247.48s     Launch app.muukii.shots
+    t =   247.48s         Terminate app.muukii.shots:49612
+2026-12-28 12:26:34.660 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-28 12:26:34.660 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   248.78s         Setting up automation session
+    t =   250.90s         Wait for app.muukii.shots to idle
+    t =   257.78s Open app.muukii.shots
+    t =   257.78s     Launch app.muukii.shots
+    t =   257.78s         Terminate app.muukii.shots:50218
+2026-12-28 12:26:45.028 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-28 12:26:45.028 xcodebuild[35101:100079] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   259.43s         Setting up automation session
+    t =   261.18s         Wait for app.muukii.shots to idle
+    t =   266.42s Tear Down
+Test Case '-[LabUITests.Shots test4Screens]' failed (266.940 seconds).
+Test Suite 'Shots' failed at 2026-12-28 12:26:53.106.
+	 Executed 1 test, with 1 failure (0 unexpected) in 266.940 (266.943) seconds
+Test Suite 'LabUITests.xctest' failed at 2026-12-28 12:26:53.107.
+	 Executed 1 test, with 1 failure (0 unexpected) in 266.940 (266.943) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 12:26:53.107.
+	 Executed 1 test, with 1 failure (0 unexpected) in 266.940 (266.945) seconds
+2026-12-28 12:27:22.617 xcodebuild[35101:100079] [MT] IDETestOperationsObserverDebug: 341.515 elapsed -- Testing started completed.
+2026-12-28 12:27:22.619 xcodebuild[35101:100079] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 12:27:22.619 xcodebuild[35101:100079] [MT] IDETestOperationsObserverDebug: 341.515 sec, +341.515 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/mu-ui/mu-ui/Lab/dd/Logs/Test/Test-Lab-2026.12.28_12-21-34-+0000.xcresult
+
+Failing tests:
+	Shots.test4Screens()
+
+** TEST EXECUTE FAILED **
+
+Testing started

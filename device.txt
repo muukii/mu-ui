@@ -1,0 +1,2 @@
+iPhone com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro com.apple.CoreSimulator.SimRuntime.iOS-26-5
+iPad com.apple.CoreSimulator.SimDeviceType.iPad-Pro-11-inch-M5-16GB com.apple.CoreSimulator.SimRuntime.iOS-26-5
