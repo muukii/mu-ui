@@ -30,10 +30,14 @@ jobs:
           if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then echo swift=true >> "$GITHUB_OUTPUT"
           elif git diff --quiet "$BASE...HEAD" -- '*.swift' mise.toml Scripts .github/workflows/build.yml; then echo swift=false >> "$GITHUB_OUTPUT"
           else echo swift=true >> "$GITHUB_OUTPUT"; fi
-  swift:
+  # Two pools of Macs. GitHub cancels a job that gets no Mac within 15 minutes. The job "swift" below has the verdict.
+  mac:
     needs: changes
     if: needs.changes.outputs.swift == 'true'
-    # Two pools of Macs. A job that gets no Mac within 15 minutes is cancelled by GitHub: then go by the other one.
+    continue-on-error: true
+    outputs:
+      passed: ${{ steps.passed.outputs.passed }}
+      failed: ${{ steps.failed.outputs.failed }}
     strategy:
       fail-fast: false
       matrix:
@@ -48,6 +52,25 @@ jobs:
       - uses: jdx/mise-action@v5
       - run: mise run check
         timeout-minutes: 10
+      - id: passed
+        run: echo passed=true >> "$GITHUB_OUTPUT"
+      - id: failed
+        if: failure()
+        run: echo failed=true >> "$GITHUB_OUTPUT"
+  # Passes when a Mac has checked the commit and none found fault. No Mac at all is a failure, since nothing was checked.
+  swift:
+    needs: [changes, mac]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          NEEDED: ${{ needs.changes.outputs.swift }}
+          PASSED: ${{ needs.mac.outputs.passed }}
+          FAILED: ${{ needs.mac.outputs.failed }}
+        run: |
+          echo "needed: $NEEDED, passed: $PASSED, failed: $FAILED"
+          [ "$NEEDED" = false ] || { [ "$PASSED" = true ] && [ "$FAILED" != true ]; }
   copies:
     runs-on: ubuntu-latest
     timeout-minutes: 5
