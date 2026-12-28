@@ -3,7 +3,8 @@
 MuDesignSystem for apps and for AI: a Swift package that an app imports, and a skill that knows how to
 build with it.
 
-The design system grows on [its page](https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa). On iOS it uses the
+Every web part can be touched on [the website](https://muukii.github.io/mu-ui/), which is made from `Website`
+with each change on main. The design system grows on [its page](https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa). On iOS it uses the
 system's own components first and adds only what is missing.
 
 ## In an app
@@ -66,5 +67,5 @@ https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/llm
 
 | What | Where |
 | --- | --- |
-| Values, meanings, rules, the web version | On the page. `Generated` and `plugins/mu-design-system` are made from it |
+| Values, meanings, rules, the web version | On the page. `Generated`, `plugins/mu-design-system` and `Website` are made from it |
 | Swift parts and examples | Here, in `Sources/MuUI` and `Examples`. The page and the skill get a copy |

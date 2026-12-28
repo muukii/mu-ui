@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MuDesignSystem</title>
+<meta name="claude:search" content="MuDesignSystem: a design system that grows from UI found elsewhere, each piece rebuilt so it can be touched. Its own dialog, colour picker whose choice becomes a capsule, chips, search, bar, cards, table and code block are entries too. The start view is a library in two levels, primitives (single controls) and components (made of them), with a sidebar that lists every part and every section, live previews, search and filters on plain 4:3 cards, all in one quiet design system whose single tint colour, light and dark, text size and contrast can be switched from the bar; a card opens a big stage, the original beside the adapted version, how it is made on iOS, Android and the web (the system's own component first, custom where there is none, UI SDK on the web), values, and code for iOS, Android and the web. A third level holds the parts of a landing page (statement, site bar, split section, figures, feature grid, questions, closing, footer, phone frame), with a whole sample page and a view of rules for landing pages. A foundations view shows the system first rule with every entry on every platform, the three layers (foundations, properties, semantics), colours, type, shapes, corners, concentric corners, spacing, springs, and accessibility for the web, Android and iOS: text size, light and dark, contrast. A semantics view gives looks and colours their meaning: actions (primary, secondary, quiet, confirm, cancel, destructive), places, and colours by what they say, followed from meaning to properties to values. A screens view says how a screen is put together by what a person came to do (decide, work, read, look), with rules for dashboards and which part to use when. A view on making a screen gives the order of work in six phases: brief, words, structure, look, motion, review. A view called the skill shows the agent skill made from the page, file by file, with a zip to download. A view for AI holds the one address to give to an AI, with everything as plain text. Also: component library, style guide, design tokens, semantic tokens, props.">
+<meta name="text-scale" content="scale">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- An AI that reads this source: the whole system as plain text, with a link to every file, is at the address below. -->
+<link rel="alternate" type="text/plain" title="MuDesignSystem as plain text, for an AI" href="https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/llms.txt">
+<script src="tokens.js"></script>
+<script src="tokens-android.js"></script>
+<script src="semantics.js"></script>
+<script src="properties.js"></script>
+<link rel="stylesheet" href="catalog.css">
+<link rel="stylesheet" href="entries/search-field/SearchField.css">
+<link rel="stylesheet" href="entries/filter-chips/FilterChips.css">
+<link rel="stylesheet" href="entries/color-capsules/ColorCapsules.css">
+<link rel="stylesheet" href="entries/top-bar/TopBar.css">
+<link rel="stylesheet" href="entries/side-bar/SideBar.css">
+<link rel="stylesheet" href="entries/card/Card.css">
+<link rel="stylesheet" href="entries/table/DataTable.css">
+<link rel="stylesheet" href="entries/code-block/CodeBlock.css">
+<link rel="stylesheet" href="entries/segmented/SegmentedControl.css">
+<link rel="stylesheet" href="entries/button/ActionButton.css">
+<link rel="stylesheet" href="entries/reveal-capsule/RevealCapsule.css">
+<link rel="stylesheet" href="entries/dialog/Dialog.css">
+<link rel="stylesheet" href="entries/statement/Statement.css">
+<link rel="stylesheet" href="entries/phone-frame/PhoneFrame.css">
+<link rel="stylesheet" href="entries/site-bar/SiteBar.css">
+<link rel="stylesheet" href="entries/split-section/SplitSection.css">
+<link rel="stylesheet" href="entries/bar-figures/BarFigures.css">
+<link rel="stylesheet" href="entries/feature-grid/FeatureGrid.css">
+<link rel="stylesheet" href="entries/questions/Questions.css">
+<link rel="stylesheet" href="entries/closing-section/ClosingSection.css">
+<link rel="stylesheet" href="entries/site-footer/SiteFooter.css">
+<link rel="stylesheet" href="sample.css">
+</head>
+<body>
+<div id="tints" popover><div data-corner="22"><h2>tintColor</h2><h2>Appearance</h2></div></div>
+<div id="room"><div id="frame">
+<header id="top"></header>
+<aside id="side" popover><div data-corner="22" data-scrolls></div></aside>
+<main id="view"></main>
+</div></div>
+<script src="vendor/ui-sdk.js"></script>
+<script src="DesignPlayground.js"></script>
+<!-- The components, then the page that is made of them, then one entry per component, the newest first. -->
+<script src="entries/button/ActionButton.js"></script>
+<script src="entries/search-field/SearchField.js"></script>
+<script src="entries/filter-chips/FilterChips.js"></script>
+<script src="entries/color-capsules/ColorCapsules.js"></script>
+<script src="entries/top-bar/TopBar.js"></script>
+<script src="entries/side-bar/SideBar.js"></script>
+<script src="entries/card/Card.js"></script>
+<script src="entries/table/DataTable.js"></script>
+<script src="entries/code-block/CodeBlock.js"></script>
+<script src="entries/segmented/SegmentedControl.js"></script>
+<script src="entries/reveal-capsule/RevealCapsule.js"></script>
+<script src="entries/dialog/Dialog.js"></script>
+<script src="entries/statement/Statement.js"></script>
+<script src="entries/phone-frame/PhoneFrame.js"></script>
+<script src="entries/site-bar/SiteBar.js"></script>
+<script src="entries/split-section/SplitSection.js"></script>
+<script src="entries/bar-figures/BarFigures.js"></script>
+<script src="entries/feature-grid/FeatureGrid.js"></script>
+<script src="entries/questions/Questions.js"></script>
+<script src="entries/closing-section/ClosingSection.js"></script>
+<script src="entries/site-footer/SiteFooter.js"></script>
+<script src="page-motion.js"></script>
+<script src="sample.js"></script>
+<script src="catalog.js"></script>
+<script src="foundations.js"></script>
+<script src="meanings.js"></script>
+<script src="making.js"></script>
+<script src="pages.js"></script>
+<script src="skill-view.js"></script>
+<script src="plain.js"></script>
+<script src="entries/statement/entry.js"></script>
+<script src="entries/phone-frame/entry.js"></script>
+<script src="entries/site-bar/entry.js"></script>
+<script src="entries/split-section/entry.js"></script>
+<script src="entries/bar-figures/entry.js"></script>
+<script src="entries/feature-grid/entry.js"></script>
+<script src="entries/questions/entry.js"></script>
+<script src="entries/closing-section/entry.js"></script>
+<script src="entries/site-footer/entry.js"></script>
+<script src="entries/search-field/entry.js"></script>
+<script src="entries/filter-chips/entry.js"></script>
+<script src="entries/top-bar/entry.js"></script>
+<script src="entries/side-bar/entry.js"></script>
+<script src="entries/card/entry.js"></script>
+<script src="entries/table/entry.js"></script>
+<script src="entries/code-block/entry.js"></script>
+<script src="entries/segmented/entry.js"></script>
+<script src="entries/button/entry.js"></script>
+<script src="entries/color-capsules/entry.js"></script>
+<script src="entries/dialog/entry.js"></script>
+<script src="entries/reveal-capsule/entry.js"></script>
+<script>Catalog.start();</script>
+</body>
+</html>
