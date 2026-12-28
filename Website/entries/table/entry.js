@@ -24,6 +24,11 @@
       web: ["Custom", "a native table", "A native table element. UI SDK has no plain table and none is needed", "The browser's own table semantics", "The look, and columns that step back"],
     },
     live: () => table(),
+    // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
+    ios: [
+      { label: "Three facts", picture: "phone-light", dark: "phone-dark", on: "phone", size: [402, 292], alt: "Height 44 pt, Foundations; Side padding 24 pt, Foundations; Pressed 97%, Chosen", note: "On iPhone, a list", web: () => table({ rows: [["Height", "44 pt", "Foundations"], ["Side padding", "24 pt", "Foundations"], ["Pressed", "97%", "Chosen"]] }) },
+      { label: "On iPad it has columns, here with large text", picture: "ipad-large", on: "pad", size: [1010, 714], alt: "The same facts in three columns: Part, Value and Basis" },
+    ],
     states: [
       { label: "A quiet column", size: "The basis steps back", make: () => table() },
       { label: "Comparison", size: "The original steps back", make: () => table({ heads: ["Part", "Original", "This system"], rows: [["Height", "27 pt", "28 pt"], ["Corners", "Capsule", "Capsule"], ["Padding", "10.5 pt", "12 pt"]], quiet: [1] }) },
@@ -43,7 +48,7 @@
       ["The cell that speaks up", "Weight 600", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's table where there is room, its list where there is not. Built with Xcode 26, not tried on a device yet.", file: "entries/table/DataTable.swift.txt" },
+      { title: "iOS", note: "The system's table where there is room, its list where there is not. Built with Xcode and seen in the simulator, not tried on a device yet.", file: "entries/table/DataTable.swift.txt" },
       { title: "Web", note: "Native elements and this system's styles, with parts named as in UI SDK. The live version on this page works this way.", file: "entries/table/DataTable.web.txt" },
     ],
   });

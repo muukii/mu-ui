@@ -6,6 +6,8 @@
     { items: [["Library", "#library"], ["Foundations", "#shared"]] },
     { title: "Primitives", items: [["Search field", "#one"], ["Segmented control", "#two"], ["Button", "#three"]] },
   ];
+  /** The places in the pictures of the iOS version. */
+  const SAME = [{ items: [["Library", "#library"], ["Foundations", "#shared"]] }, { title: "Primitives", items: [["Search field", "#one"], ["Filter chip", "#two"], ["Button", "#three"]] }];
   const side = (current = "#library") => {
     const made = SideBar.create({ label: "Sample places", groups: GROUPS, current, onSelect: (href, event) => { event.preventDefault(); made.setCurrent(href); } });
     return h("div", { style: "width:13rem" }, made.element);
@@ -30,6 +32,11 @@
       web: ["Custom", "native links", "Native links and lists in a nav element, and a native popover when there is little room", "The browser's own links, history and focus", "The layout, and the mark on the current place"],
     },
     live: () => side(),
+    // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
+    ios: [
+      { label: "The first place chosen", picture: "ipad-light", dark: "ipad-dark", on: "pad", size: [500, 378], alt: "Library, chosen, and Foundations; under the heading Primitives, Search field, Filter chip and Button", web: () => h("div", { style: "width:13rem" }, SideBar.create({ label: "Sample places", groups: SAME, current: "#library" }).element) },
+      { label: "On iPhone it is the first screen", picture: "phone-light", dark: "phone-dark", on: "phone", size: [402, 326], alt: "A list with the title Library: Library and Foundations, then Primitives with Search field and Filter chip" },
+    ],
     states: [
       { label: "First place", size: "Marked with the quiet tint", make: () => still() },
       { label: "Inside a group", size: "The mark moves, nothing else does", make: () => still("#two") },
@@ -49,7 +56,7 @@
       ["Width here", "15 rem", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's split view and list. Needs iOS 17. Built with Xcode 26, not tried on a device yet.", file: "entries/side-bar/SideBar.swift.txt" },
+      { title: "iOS", note: "The system's split view and list. Needs iOS 17. Built with Xcode and seen in the simulator, not tried on a device yet.", file: "entries/side-bar/SideBar.swift.txt" },
       { title: "Web", note: "Native links and a native popover. The live version on this page works this way.", file: "entries/side-bar/SideBar.web.txt" },
     ],
   });

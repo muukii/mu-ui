@@ -76,10 +76,10 @@
     },
     // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
     ios: [
-      { label: "On a page", picture: "page-light", dark: "page-dark", size: [330, 240], alt: "Primary, a filled capsule; Secondary, a soft one; Quiet, words alone; Not now, disabled", web: () => onPage() },
-      { label: "In a row, in a box, over content", picture: "places-light", dark: "places-dark", size: [354, 258], alt: "Primary, Secondary and Quiet in a row, Cancel and Save with rounded corners in a box, and Add over content", web: () => places() },
-      { label: "Yellow as tintColor: black words, a deep face over content", picture: "tint-yellow", size: [354, 258], alt: "In yellow: Primary, Secondary and Quiet in a row, Cancel and Save in a box, and Add on glass" },
-      { label: "Blue as tintColor", picture: "tint-blue", size: [354, 258], alt: "In blue: Primary, Secondary and Quiet in a row, Cancel and Save in a box, and Add on glass" },
+      { label: "On a page", picture: "page-light", on: "newest", dark: "page-dark", size: [330, 240], alt: "Primary, a filled capsule; Secondary, a soft one; Quiet, words alone; Not now, disabled", web: () => onPage() },
+      { label: "In a row, in a box, over content", picture: "places-light", on: "newest", dark: "places-dark", size: [354, 258], alt: "Primary, Secondary and Quiet in a row, Cancel and Save with rounded corners in a box, and Add over content", web: () => places() },
+      { label: "Yellow as tintColor: black words, a deep face over content", picture: "tint-yellow", on: "newest", size: [354, 258], alt: "In yellow: Primary, Secondary and Quiet in a row, Cancel and Save in a box, and Add on glass" },
+      { label: "Blue as tintColor", picture: "tint-blue", on: "newest", size: [354, 258], alt: "In blue: Primary, Secondary and Quiet in a row, Cancel and Save in a box, and Add on glass" },
     ],
     states: [
       { label: "Kinds", size: "filled, soft, plain, floating", make: () => kinds({ still: "rest" }) },

@@ -36,8 +36,8 @@
     live: ({ speed }) => days({ speed }),
     // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
     ios: [
-      { label: "One choice out of three", picture: "control-light", dark: "control-dark", size: [402, 285], alt: "Day, Week and Month, with Week chosen", web: () => days({ still: 1 }) },
-      { label: "At the accessibility text sizes it becomes a menu", picture: "text-large", size: [402, 285], alt: "The word Week with arrows up and down" },
+      { label: "One choice out of three", picture: "control-light", on: "newest", dark: "control-dark", size: [402, 285], alt: "Day, Week and Month, with Week chosen", web: () => days({ still: 1 }) },
+      { label: "At the accessibility text sizes it becomes a menu", picture: "text-large", on: "newest", size: [402, 285], alt: "The word Week with arrows up and down" },
     ],
     states: [
       { label: "Chosen", size: "A step lighter than the track", make: () => days({ still: 0 }) },

@@ -26,7 +26,7 @@
     live: () => block(),
     // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
     ios: [
-      { label: "Two lines, one of them long", picture: "block-light", dark: "block-dark", size: [402, 285], alt: "A note, a copy button and two lines of code that run past the edge", web: () => h("div", { style: "width:23.125rem" }, CodeBlock.create({ note: "On iOS", tone: "surface", text: 'ActionButton("Save", action: save)\nActionButton("Cancel", .cancel, in: .box, action: close)' }).element) },
+      { label: "Two lines, one of them long", picture: "block-light", on: "newest", dark: "block-dark", size: [402, 285], alt: "A note, a copy button and two lines of code that run past the edge", web: () => h("div", { style: "width:23.125rem" }, CodeBlock.create({ note: "On iOS", tone: "surface", text: 'ActionButton("Save", action: save)\nActionButton("Cancel", .cancel, in: .box, action: close)' }).element) },
     ],
     states: [
       { label: "On a surface", size: "The block takes fill", make: () => still() },

@@ -70,6 +70,11 @@
         ["Icon", "A site's mark", "A neutral picture"],
       ],
     },
+    // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
+    ios: [
+      { label: "Closed", picture: "closed-light", dark: "closed-dark", on: "phone", size: [200, 146], alt: "A dark capsule with a globe and an arrow down", web: () => RevealCapsule.create({ label: LABEL, icon: GLOBE, still: "closed" }).element },
+      { label: "Open", picture: "open-light", dark: "open-dark", on: "phone", size: [200, 146], alt: "The capsule opened, with the words Scroll to tab between the globe and the arrow", note: "While a finger is down", web: () => RevealCapsule.create({ label: LABEL, icon: GLOBE, still: "open" }).element },
+    ],
     states: [
       { label: "Closed", size: "52 × 28 pt", make: () => RevealCapsule.create({ label: LABEL, icon: GLOBE, still: "closed" }).element },
       { label: "Open", size: "About 130 × 28 pt", make: () => RevealCapsule.create({ label: LABEL, icon: GLOBE, still: "open" }).element },
@@ -103,7 +108,7 @@
       ["Reduce Motion", "The width changes at once, the label fades in over 0.15 s", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "Custom, for a pointer. Built with Xcode 26, not tried on a device yet.", file: "entries/reveal-capsule/RevealCapsule.swift.txt" },
+      { title: "iOS", note: "Custom, for a pointer. Built with Xcode and seen in the simulator, not tried on a device yet.", file: "entries/reveal-capsule/RevealCapsule.swift.txt" },
       { title: "Web", note: "Vercel's UI SDK for behaviour, still in beta, and this system's styles. The live version on this page works this way.", file: "entries/reveal-capsule/RevealCapsule.web.txt" },
     ],
   });
