@@ -37,17 +37,38 @@ iOS 17 or macOS 14. Building needs Xcode 26.
 Search, tabs, sidebar, table and alert are the system's own, so there is nothing to import.
 [Examples](Examples) shows them next to `MuUI`.
 
-To see every part, open the package in Xcode and look at the previews in [Gallery](Gallery).
+## MuUI Gallery
+
+Run `mise install` with [mise](https://mise.jdx.dev) to install Tuist for the gallery.
+The MuUI library itself only needs SwiftPM.
+
+```sh
+mise run gallery      # generate and open Gallery/MuUIGallery.xcworkspace
+```
+
+In the generated workspace, select `MuUIGallery` and an iPhone or iPad simulator.
+Press ⌘R to run the app or open [GalleryScreen.swift](Gallery/Views/GalleryScreen.swift) for previews.
+
+- **Library** has eight MuUI components and five SwiftUI examples. Change a setting to see the SwiftUI
+  update, then copy the code. Use the half-filled circle to compare light and dark with the same settings.
+  The palette changes the tint, appearance and text size across the gallery.
+- **Foundations** shows the colours, their roles, type, dimensions and springs. Tap a colour to copy its
+  hex value or Swift name. Type your own text to compare fonts.
+- **Search** accepts names, Swift APIs, tokens and Japanese keywords. Try `FilterChips`, `DS.Space.s16` or `余白`.
+
+For the website's fixed compositions, launch with `-page buttons`, `-page choices` or `-page containers`.
+An optional `-tint blue` or `-tint yellow` also works in the interactive gallery.
 
 ## Working on it
 
-Three commands, with [mise](https://mise.jdx.dev):
-
 ```sh
-mise run check        # everything a pull request has to pass
+mise run check        # build the package and gallery, run package tests and check the skill's copies
 mise run screenshots  # every part on the simulator, into screenshots/
 mise run e2e web      # what the parts do, tested on web, ios or android
 ```
+
+Edit [Project.swift](Gallery/Project.swift) to change the app target and rerun `mise run gallery` after adding files.
+Press ⌘U in the gallery scheme to test search and the bundled example sources.
 
 ## For an AI
 

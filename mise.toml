@@ -1,10 +1,17 @@
-# `mise tasks` lists what there is. Swift comes from Xcode, so there is nothing to install here.
+[tools]
+tuist = "4.220.1"
+
+[tasks.gallery]
+description = "Generate and open the gallery in Xcode"
+run = "tuist generate --path Gallery"
 
 [tasks.check]
 description = "Everything a pull request has to pass: builds for macOS and iOS, tests, the skill's copies"
 run = [
   "swift build",
   "xcodebuild build -quiet -scheme mu-ui-Package -destination 'generic/platform=iOS Simulator' -skipMacroValidation",
+  "tuist generate --path Gallery --no-open",
+  "xcodebuild build-for-testing -quiet -workspace Gallery/MuUIGallery.xcworkspace -scheme MuUIGallery -destination 'generic/platform=iOS Simulator'",
   "swift test",
   "Scripts/check-copies.sh", # last, so that a stale copy does not hide what the compiler says
 ]
