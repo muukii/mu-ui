@@ -8,13 +8,21 @@ final class Shots: XCTestCase {
   override func setUp() async throws { continueAfterFailure = true }
 
   private func open(_ page: String, tint: String = "start", mode: String) -> XCUIApplication {
-    XCUIDevice.shared.appearance = mode == "dark" ? .dark : .light
+    ask("appearance-\(mode == "dark" ? "dark" : "light")")
     let app = XCUIApplication()
     app.launchArguments = ["-page", page, "-tint", tint]
     if mode == "large" { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"] }
     app.launch()
     sleep(2)
     return app
+  }
+
+  /// Leaves a note for the script outside and waits until it has done it.
+  private func ask(_ note: String) {
+    let path = "/tmp/shots/\(note)"
+    XCTAssertNoThrow(try "".write(toFile: path, atomically: true, encoding: .utf8))
+    for _ in 0..<60 where FileManager.default.fileExists(atPath: path) { usleep(250_000) }
+    XCTAssertFalse(FileManager.default.fileExists(atPath: path), "nobody took the note \(note)")
   }
 
   private func save(_ name: String) {
@@ -43,11 +51,14 @@ final class Shots: XCTestCase {
   }
 
   func test3Dialog() {
-    for mode in ["light", "dark", "large"] {
-      let app = open("dialog", mode: mode)
-      app.buttons["Quit"].firstMatch.tap()
+    let all = [("dialog", "start", "light"), ("dialog", "blue", "light"), ("dialog", "yellow", "light")]
+      + ["start", "blue", "yellow"].flatMap { tint in ["light", "dark"].map { ("dialog-free", tint, $0) } }
+      + [("dialog-free", "start", "large"), ("dialog-window", "yellow", "light"), ("dialog-window", "start", "light"), ("dialog-window", "start", "dark")]
+    for (page, tint, mode) in all {
+      let app = open(page, tint: tint, mode: mode)
+      app.buttons["Ask"].firstMatch.tap()
       XCTAssert(app.alerts.firstMatch.waitForExistence(timeout: 5))
-      save("dialog-\(mode)")
+      save("\(page)-\(tint)-\(mode)")
     }
   }
 

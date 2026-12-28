@@ -1,5 +1,6 @@
 import MuUI
 import SwiftUI
+import UIKit
 
 @main
 struct ShotsApp: App {
@@ -10,7 +11,9 @@ struct ShotsApp: App {
     WindowGroup {
       switch page {
       case "reveal": RevealPage()
-      case "dialog": DialogPage().tintColor(tint.color)
+      case "dialog": DialogPage(way: .asItWas).tintColor(tint.color)
+      case "dialog-free": DialogPage(way: .untinted).tintColor(tint.color)
+      case "dialog-window": DialogPage(way: .windowTint(UIColor(tint.color))).tintColor(tint.color)
       case "search": SearchExample().tintColor(tint.color)
       case "sidebar": AppSidebar().tintColor(tint.color)
       case "tabs": AppTabs().tintColor(tint.color)
@@ -33,17 +36,43 @@ private struct RevealPage: View {
   }
 }
 
+/// Three ways to ask, to see where an alert takes its colours from.
 private struct DialogPage: View {
+  enum Way { case asItWas, untinted, windowTint(UIColor) }
+
+  let way: Way
   @State private var asks = false
   @State private var always = false
 
   var body: some View {
-    ZStack {
+    ZStack(alignment: .bottom) {
       DS.Colors.ground.ignoresSafeArea()
-      Button("Quit") { asks = true }
-        .actionButton()
-        .quitQuestion(isPresented: $asks, always: $always) {}
+      switch way {
+      case .asItWas:
+        Button("Ask") { asks = true }
+          .actionButton()
+          .quitQuestion(isPresented: $asks, always: $always) {}
+      case .untinted:
+        ask
+      case .windowTint(let color):
+        ask.onAppear {
+          for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+            for window in scene.windows { window.tintColor = color }
+          }
+        }
+      }
     }
+  }
+
+  /// The alert hangs on a view of its own, outside the tint.
+  private var ask: some View {
+    Button("Ask") { asks = true }
+      .actionButton()
+      .background {
+        Color.clear
+          .quitQuestion(isPresented: $asks, always: $always) {}
+          .tint(nil as Color?)
+      }
   }
 }
 

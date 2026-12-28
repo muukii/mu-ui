@@ -29,6 +29,12 @@ jobs:
         timeout-minutes: 20
       - if: always()
         run: |
+          python3 -m pip install -q --break-system-packages pillow && python3 -c "
+          import glob
+          from PIL import Image
+          for f in glob.glob('out/ipad-*.png'):
+              i = Image.open(f)
+              if i.height > i.width: i.rotate(90, expand=True).save(f)" || true
           mkdir -p out && cd out && git init -q -b part-shots-${{ matrix.os }}
           git add . && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Pictures of single parts"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" part-shots-${{ matrix.os }}

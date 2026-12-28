@@ -36,7 +36,7 @@ struct FactTable: View {
       Table(facts) {
         TableColumn("Part", value: \.name)
         TableColumn("Value", value: \.value)
-        TableColumn("Basis") { Text($0.basis).foregroundStyle(.secondary) }
+        TableColumn("Basis") { Text($0.basis).foregroundStyle(Color.secondary) }
       }
     }
   }
