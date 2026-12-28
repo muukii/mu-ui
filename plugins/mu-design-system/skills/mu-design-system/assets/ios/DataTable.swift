@@ -36,7 +36,9 @@ struct FactTable: View {
       Table(facts) {
         TableColumn("Part", value: \.name)
         TableColumn("Value", value: \.value)
-        TableColumn("Basis") { Text($0.basis).foregroundStyle(.secondary) }
+        // The colour, not the style `.secondary`: iPad already dims every column after the first,
+        // and the style would dim this one twice.
+        TableColumn("Basis") { Text($0.basis).foregroundStyle(Color.secondary) }
       }
     }
   }
