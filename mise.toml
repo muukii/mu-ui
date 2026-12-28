@@ -9,7 +9,7 @@ run = "tuist generate --path Gallery"
 description = "Everything a pull request has to pass: builds for macOS and iOS, tests, the skill's copies"
 run = [
   "swift build",
-  "xcodebuild build -quiet -scheme mu-ui-Package -destination 'generic/platform=iOS Simulator' -skipMacroValidation",
+  'swift build --sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" --triple "$(uname -m)-apple-ios17.0-simulator"',
   "tuist generate --path Gallery --no-open",
   "xcodebuild build-for-testing -quiet -workspace Gallery/MuUIGallery.xcworkspace -scheme MuUIGallery -destination 'generic/platform=iOS Simulator'",
   "swift test",
