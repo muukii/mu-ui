@@ -21,7 +21,8 @@ a { color: inherit; }
 /* The list of everything. With room it stands at the side; otherwise a button in the bar opens it. */
 #side { position: fixed; inset: 4rem auto auto 8px; margin: 0; padding: 0; border: 0; background: none; color: inherit; overflow: visible; filter: drop-shadow(0 7px 22px rgb(0 0 0 / .16)); }
 #side > div { width: min(18rem, 88vw); max-height: calc(100dvh - 5rem); overflow-y: auto; overscroll-behavior: contain; padding: var(--s16) var(--s12) var(--s24); background: var(--color-container); }
-#top .menu { flex: none; margin-right: var(--s12); }
+/* On the button itself, since what wraps it has no box. As much as the button reaches past its icon. */
+#top .menu > * { margin-inline-end: calc((var(--h-large) - var(--icon-regular)) / 2); }
 @container room (min-width: 64rem) {
   #frame { display: grid; grid-template-columns: calc(15rem + max(4vw, 16px)) minmax(0, 1fr); align-items: start; } #top { grid-column: 1 / -1; }
   #side { position: sticky; top: 4.25rem; inset-inline: auto; bottom: auto; z-index: 1; display: block; box-sizing: border-box; width: auto; height: calc(100dvh - 4.25rem); padding-left: calc(max(4vw, 16px) - 12px); filter: none; }
