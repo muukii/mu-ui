@@ -1,0 +1,101 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Lab.xcodeproj -scheme Lab -derivedDataPath dd -destination id=172516DF-B2B5-48ED-8824-31C1C29F0E15 -parallel-testing-enabled NO "-only-testing:LabUITests/Shots/test4Screens"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  mu-ui: /Users/runner/work/mu-ui/mu-ui
+
+2026-12-28 12:55:53.636483+0000 LabUITests-Runner[78715:199396] [Default] Running tests...
+2026-12-28 12:55:53.914097+0000 LabUITests-Runner[78715:199396] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 12:56:41.394.
+Test Suite 'LabUITests.xctest' started at 2026-12-28 12:56:41.395.
+Test Suite 'Shots' started at 2026-12-28 12:56:41.396.
+Test Case '-[LabUITests.Shots test4Screens]' started.
+    t =     0.00s Start Test at 2026-12-28 12:56:41.399
+    t =     1.11s Set Up
+    t =     1.11s Setting device orientation to Landscape Left
+    t =     1.12s     Device orientation changed to Landscape Left
+    t =     1.26s     Interface orientation changed to Landscape Right
+    t =     3.95s     Wait for com.apple.DocumentManager.DockFolderViewService to idle
+    t =     5.57s     Wait for com.apple.springboard to idle
+/Users/runner/work/mu-ui/mu-ui/Lab/UITests/Shots.swift:25: error: -[LabUITests.Shots test4Screens] : XCTAssertFalse failed - nobody took the note appearance-light
+    t =    33.14s Open app.muukii.shots
+    t =    33.15s     Launch app.muukii.shots
+    t =    84.36s         Setting up automation session
+    t =    94.04s         Wait for app.muukii.shots to idle
+    t =   113.35s Open app.muukii.shots
+    t =   113.36s     Launch app.muukii.shots
+    t =   113.36s         Terminate app.muukii.shots:80431
+    t =   117.25s         Setting up automation session
+    t =   146.08s         Wait for app.muukii.shots to idle
+    t =   181.02s Open app.muukii.shots
+    t =   181.02s     Launch app.muukii.shots
+    t =   181.02s         Terminate app.muukii.shots:80705
+    t =   186.82s         Setting up automation session
+    t =   193.02s         Wait for app.muukii.shots to idle
+    t =   205.52s Open app.muukii.shots
+    t =   205.52s     Launch app.muukii.shots
+    t =   205.53s         Terminate app.muukii.shots:83792
+    t =   212.82s         Setting up automation session
+    t =   218.26s         Wait for app.muukii.shots to idle
+    t =   234.39s Open app.muukii.shots
+    t =   234.39s     Launch app.muukii.shots
+    t =   234.40s         Terminate app.muukii.shots:84710
+    t =   238.86s         Setting up automation session
+    t =   243.02s         Wait for app.muukii.shots to idle
+    t =   252.99s Open app.muukii.shots
+    t =   253.00s     Launch app.muukii.shots
+    t =   253.00s         Terminate app.muukii.shots:85222
+    t =   259.79s         Setting up automation session
+    t =   265.18s         Wait for app.muukii.shots to idle
+    t =   279.03s Open app.muukii.shots
+    t =   279.03s     Launch app.muukii.shots
+    t =   279.03s         Terminate app.muukii.shots:86009
+    t =   281.69s         Setting up automation session
+    t =   286.79s         Wait for app.muukii.shots to idle
+    t =   297.10s Open app.muukii.shots
+    t =   297.10s     Launch app.muukii.shots
+    t =   297.10s         Terminate app.muukii.shots:86943
+    t =   299.63s         Setting up automation session
+    t =   305.38s         Wait for app.muukii.shots to idle
+    t =   316.94s Open app.muukii.shots
+    t =   316.94s     Launch app.muukii.shots
+    t =   316.94s         Terminate app.muukii.shots:87959
+    t =   320.00s         Setting up automation session
+    t =   325.50s         Wait for app.muukii.shots to idle
+    t =   335.54s Open app.muukii.shots
+    t =   335.54s     Launch app.muukii.shots
+    t =   335.54s         Terminate app.muukii.shots:88395
+    t =   338.56s         Setting up automation session
+    t =   343.24s         Wait for app.muukii.shots to idle
+    t =   353.89s Open app.muukii.shots
+    t =   353.89s     Launch app.muukii.shots
+    t =   353.89s         Terminate app.muukii.shots:88996
+    t =   356.98s         Setting up automation session
+    t =   362.05s         Wait for app.muukii.shots to idle
+    t =   371.99s Open app.muukii.shots
+    t =   371.99s     Launch app.muukii.shots
+    t =   371.99s         Terminate app.muukii.shots:89791
+    t =   375.80s         Setting up automation session
+    t =   382.50s         Wait for app.muukii.shots to idle
+    t =   391.92s Tear Down
+Test Case '-[LabUITests.Shots test4Screens]' failed (393.470 seconds).
+Test Suite 'Shots' failed at 2026-12-28 13:03:14.869.
+	 Executed 1 test, with 1 failure (0 unexpected) in 393.470 (393.473) seconds
+Test Suite 'LabUITests.xctest' failed at 2026-12-28 13:03:14.870.
+	 Executed 1 test, with 1 failure (0 unexpected) in 393.470 (393.474) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 13:03:14.871.
+	 Executed 1 test, with 1 failure (0 unexpected) in 393.470 (393.477) seconds
+2026-12-28 13:04:21.704 xcodebuild[73046:185664] [MT] IDETestOperationsObserverDebug: 553.897 elapsed -- Testing started completed.
+2026-12-28 13:04:21.705 xcodebuild[73046:185664] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 13:04:21.705 xcodebuild[73046:185664] [MT] IDETestOperationsObserverDebug: 553.897 sec, +553.896 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/mu-ui/mu-ui/Lab/dd/Logs/Test/Test-Lab-2026.12.28_12-54-55-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started

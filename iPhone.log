@@ -1,0 +1,363 @@
+Command line invocation:
+    /Applications/Xcode_26.3.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Lab.xcodeproj -scheme Lab -derivedDataPath dd -destination id=1B5D25C4-2959-4FAF-8703-70A8DA27EC66 -parallel-testing-enabled NO "-only-testing:LabUITests/Shots/test1Chips" "-only-testing:LabUITests/Shots/test2Reveal" "-only-testing:LabUITests/Shots/test3Dialog" "-only-testing:LabUITests/Shots/test4Screens"
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  mu-ui: /Users/runner/work/mu-ui/mu-ui
+
+2026-12-28 12:29:41.885778+0000 LabUITests-Runner[30425:80608] [Default] Running tests...
+2026-12-28 12:29:42.076010+0000 LabUITests-Runner[30425:80958] [General] Failed to send CA Event for app launch measurements for ca_event_type: 0 event_name: com.apple.app_launch_measurement.FirstFramePresentationMetric
+2026-12-28 12:29:42.120974+0000 LabUITests-Runner[30425:80958] [General] Failed to send CA Event for app launch measurements for ca_event_type: 1 event_name: com.apple.app_launch_measurement.ExtendedLaunchMetrics
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-28 12:30:04.360.
+Test Suite 'LabUITests.xctest' started at 2026-12-28 12:30:04.363.
+Test Suite 'Shots' started at 2026-12-28 12:30:04.364.
+Test Case '-[LabUITests.Shots test1Chips]' started.
+    t =     0.01s Start Test at 2026-12-28 12:30:04.372
+    t =     0.95s Set Up
+    t =     8.33s Open app.muukii.shots
+    t =     8.33s     Launch app.muukii.shots
+    t =    26.90s         Setting up automation session
+    t =    80.42s         Wait for app.muukii.shots to idle
+/Users/runner/work/mu-ui/mu-ui/Lab/UITests/Shots.swift:25: error: -[LabUITests.Shots test1Chips] : XCTAssertFalse failed - nobody took the note appearance-dark
+    t =   157.29s Open app.muukii.shots
+    t =   157.29s     Launch app.muukii.shots
+    t =   157.30s         Terminate app.muukii.shots:31749
+    t =   161.08s         Setting up automation session
+    t =   169.14s         Wait for app.muukii.shots to idle
+    t =   187.96s Open app.muukii.shots
+    t =   187.96s     Launch app.muukii.shots
+    t =   187.97s         Terminate app.muukii.shots:36208
+    t =   192.06s         Setting up automation session
+    t =   217.50s         Wait for app.muukii.shots to idle
+    t =   258.38s Open app.muukii.shots
+    t =   258.38s     Launch app.muukii.shots
+    t =   258.38s         Terminate app.muukii.shots:36931
+    t =   267.82s         Setting up automation session
+    t =   276.49s         Wait for app.muukii.shots to idle
+    t =   288.94s Tear Down
+Test Case '-[LabUITests.Shots test1Chips]' failed (295.464 seconds).
+Test Case '-[LabUITests.Shots test2Reveal]' started.
+    t =     0.00s Start Test at 2026-12-28 12:34:59.836
+    t =     0.04s Set Up
+    t =     7.70s Open app.muukii.shots
+    t =     7.70s     Launch app.muukii.shots
+    t =     7.70s         Terminate app.muukii.shots:39625
+    t =    11.98s         Setting up automation session
+    t =    18.75s         Wait for app.muukii.shots to idle
+    t =    25.72s Press "Scroll to tab" Button for 9.0 seconds
+    t =    25.72s     Wait for app.muukii.shots to idle
+    t =    25.74s     Find the "Scroll to tab" Button
+    t =    28.75s     Check for interrupting elements affecting "Scroll to tab" Button
+    t =    29.07s     Synthesize event
+    t =    38.62s     Wait for app.muukii.shots to idle
+    t =    41.67s Open app.muukii.shots
+    t =    41.67s     Launch app.muukii.shots
+    t =    41.67s         Terminate app.muukii.shots:41596
+    t =    44.92s         Setting up automation session
+    t =    54.31s         Wait for app.muukii.shots to idle
+    t =    62.25s Press "Scroll to tab" Button for 9.0 seconds
+    t =    62.26s     Wait for app.muukii.shots to idle
+    t =    62.27s     Find the "Scroll to tab" Button
+    t =    62.46s     Check for interrupting elements affecting "Scroll to tab" Button
+    t =    62.53s     Synthesize event
+    t =    71.87s     Wait for app.muukii.shots to idle
+    t =    71.90s Tear Down
+Test Case '-[LabUITests.Shots test2Reveal]' passed (74.281 seconds).
+Test Case '-[LabUITests.Shots test3Dialog]' started.
+    t =     0.00s Start Test at 2026-12-28 12:36:14.119
+    t =     0.03s Set Up
+    t =     2.63s Open app.muukii.shots
+    t =     2.63s     Launch app.muukii.shots
+    t =     2.63s         Terminate app.muukii.shots:42642
+    t =     6.04s         Setting up automation session
+    t =    12.33s         Wait for app.muukii.shots to idle
+    t =    17.15s Tap "Ask" Button
+    t =    17.15s     Wait for app.muukii.shots to idle
+    t =    17.16s     Find the "Ask" Button
+    t =    17.23s     Check for interrupting elements affecting "Ask" Button
+    t =    17.29s     Synthesize event
+    t =    17.63s     Wait for app.muukii.shots to idle
+    t =    17.99s Waiting 5.0s for Alert (First Match) to exist
+    t =    19.04s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    19.04s         Checking existence of `Alert (First Match)`
+    t =    22.99s Open app.muukii.shots
+    t =    22.99s     Launch app.muukii.shots
+    t =    22.99s         Terminate app.muukii.shots:43959
+    t =    25.85s         Setting up automation session
+    t =    33.14s         Wait for app.muukii.shots to idle
+    t =    38.36s Tap "Ask" Button
+    t =    38.36s     Wait for app.muukii.shots to idle
+    t =    38.37s     Find the "Ask" Button
+    t =    38.43s     Check for interrupting elements affecting "Ask" Button
+    t =    38.49s     Synthesize event
+    t =    38.91s     Wait for app.muukii.shots to idle
+    t =    39.48s Waiting 5.0s for Alert (First Match) to exist
+    t =    40.56s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    40.56s         Checking existence of `Alert (First Match)`
+    t =    45.32s Open app.muukii.shots
+    t =    45.32s     Launch app.muukii.shots
+    t =    45.32s         Terminate app.muukii.shots:44572
+    t =    48.13s         Setting up automation session
+    t =    55.37s         Wait for app.muukii.shots to idle
+    t =    60.11s Tap "Ask" Button
+    t =    60.11s     Wait for app.muukii.shots to idle
+    t =    60.12s     Find the "Ask" Button
+    t =    60.21s     Check for interrupting elements affecting "Ask" Button
+    t =    60.27s     Synthesize event
+    t =    60.80s     Wait for app.muukii.shots to idle
+    t =    61.05s Waiting 5.0s for Alert (First Match) to exist
+    t =    62.11s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    62.11s         Checking existence of `Alert (First Match)`
+    t =    66.78s Open app.muukii.shots
+    t =    66.79s     Launch app.muukii.shots
+    t =    66.79s         Terminate app.muukii.shots:45501
+    t =    69.59s         Setting up automation session
+    t =    76.07s         Wait for app.muukii.shots to idle
+    t =    80.71s Tap "Ask" Button
+    t =    80.71s     Wait for app.muukii.shots to idle
+    t =    80.73s     Find the "Ask" Button
+    t =    81.20s     Check for interrupting elements affecting "Ask" Button
+    t =    81.45s     Synthesize event
+    t =    81.79s     Wait for app.muukii.shots to idle
+    t =    81.80s Waiting 5.0s for Alert (First Match) to exist
+    t =    82.82s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =    82.82s         Checking existence of `Alert (First Match)`
+    t =    86.56s Open app.muukii.shots
+    t =    86.57s     Launch app.muukii.shots
+    t =    86.57s         Terminate app.muukii.shots:46240
+    t =    89.40s         Setting up automation session
+    t =    94.41s         Wait for app.muukii.shots to idle
+    t =    99.06s Tap "Ask" Button
+    t =    99.06s     Wait for app.muukii.shots to idle
+    t =    99.07s     Find the "Ask" Button
+    t =    99.14s     Check for interrupting elements affecting "Ask" Button
+    t =    99.21s     Synthesize event
+    t =    99.57s     Wait for app.muukii.shots to idle
+    t =   100.10s Waiting 5.0s for Alert (First Match) to exist
+    t =   101.13s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   101.13s         Checking existence of `Alert (First Match)`
+    t =   107.12s Open app.muukii.shots
+    t =   107.17s     Launch app.muukii.shots
+    t =   107.17s         Terminate app.muukii.shots:46700
+    t =   110.28s         Setting up automation session
+    t =   117.05s         Wait for app.muukii.shots to idle
+    t =   121.76s Tap "Ask" Button
+    t =   121.76s     Wait for app.muukii.shots to idle
+    t =   121.78s     Find the "Ask" Button
+    t =   121.84s     Check for interrupting elements affecting "Ask" Button
+    t =   121.90s     Synthesize event
+    t =   122.28s     Wait for app.muukii.shots to idle
+    t =   122.48s Waiting 5.0s for Alert (First Match) to exist
+    t =   123.55s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   123.55s         Checking existence of `Alert (First Match)`
+    t =   128.19s Open app.muukii.shots
+    t =   128.19s     Launch app.muukii.shots
+    t =   128.19s         Terminate app.muukii.shots:47484
+    t =   130.76s         Setting up automation session
+    t =   136.62s         Wait for app.muukii.shots to idle
+    t =   141.44s Tap "Ask" Button
+    t =   141.44s     Wait for app.muukii.shots to idle
+    t =   141.45s     Find the "Ask" Button
+    t =   141.53s     Check for interrupting elements affecting "Ask" Button
+    t =   141.59s     Synthesize event
+    t =   141.98s     Wait for app.muukii.shots to idle
+    t =   142.36s Waiting 5.0s for Alert (First Match) to exist
+    t =   143.37s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   143.37s         Checking existence of `Alert (First Match)`
+    t =   149.95s Open app.muukii.shots
+    t =   149.95s     Launch app.muukii.shots
+    t =   149.96s         Terminate app.muukii.shots:48312
+    t =   154.41s         Setting up automation session
+    t =   161.75s         Wait for app.muukii.shots to idle
+    t =   166.45s Tap "Ask" Button
+    t =   166.46s     Wait for app.muukii.shots to idle
+    t =   166.48s     Find the "Ask" Button
+    t =   166.56s     Check for interrupting elements affecting "Ask" Button
+    t =   166.68s     Synthesize event
+    t =   167.16s     Wait for app.muukii.shots to idle
+    t =   167.55s Waiting 5.0s for Alert (First Match) to exist
+    t =   168.55s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   168.55s         Checking existence of `Alert (First Match)`
+    t =   173.15s Open app.muukii.shots
+    t =   173.15s     Launch app.muukii.shots
+    t =   173.15s         Terminate app.muukii.shots:49097
+    t =   176.62s         Setting up automation session
+    t =   183.57s         Wait for app.muukii.shots to idle
+    t =   188.51s Tap "Ask" Button
+    t =   188.51s     Wait for app.muukii.shots to idle
+    t =   188.52s     Find the "Ask" Button
+    t =   188.63s     Check for interrupting elements affecting "Ask" Button
+    t =   188.72s     Synthesize event
+    t =   189.22s     Wait for app.muukii.shots to idle
+    t =   189.51s Waiting 5.0s for Alert (First Match) to exist
+    t =   190.53s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   190.53s         Checking existence of `Alert (First Match)`
+    t =   195.67s Open app.muukii.shots
+    t =   195.67s     Launch app.muukii.shots
+    t =   195.67s         Terminate app.muukii.shots:49859
+    t =   199.68s         Setting up automation session
+    t =   208.00s         Wait for app.muukii.shots to idle
+    t =   212.91s Tap "Ask" Button
+    t =   212.91s     Wait for app.muukii.shots to idle
+    t =   212.92s     Find the "Ask" Button
+    t =   213.23s     Check for interrupting elements affecting "Ask" Button
+    t =   213.31s     Synthesize event
+    t =   213.74s     Wait for app.muukii.shots to idle
+    t =   214.05s Waiting 5.0s for Alert (First Match) to exist
+    t =   215.06s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   215.06s         Checking existence of `Alert (First Match)`
+    t =   219.15s Open app.muukii.shots
+    t =   219.16s     Launch app.muukii.shots
+    t =   219.16s         Terminate app.muukii.shots:50631
+    t =   221.95s         Setting up automation session
+    t =   229.06s         Wait for app.muukii.shots to idle
+    t =   233.76s Tap "Ask" Button
+    t =   233.76s     Wait for app.muukii.shots to idle
+    t =   233.77s     Find the "Ask" Button
+    t =   233.84s     Check for interrupting elements affecting "Ask" Button
+    t =   233.90s     Synthesize event
+    t =   234.28s     Wait for app.muukii.shots to idle
+    t =   234.41s Waiting 5.0s for Alert (First Match) to exist
+    t =   235.47s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   235.48s         Checking existence of `Alert (First Match)`
+    t =   239.61s Open app.muukii.shots
+    t =   239.62s     Launch app.muukii.shots
+    t =   239.62s         Terminate app.muukii.shots:51456
+    t =   242.25s         Setting up automation session
+    t =   248.70s         Wait for app.muukii.shots to idle
+    t =   253.30s Tap "Ask" Button
+    t =   253.30s     Wait for app.muukii.shots to idle
+    t =   253.35s     Find the "Ask" Button
+    t =   253.44s     Check for interrupting elements affecting "Ask" Button
+    t =   253.51s     Synthesize event
+    t =   253.86s     Wait for app.muukii.shots to idle
+    t =   254.06s Waiting 5.0s for Alert (First Match) to exist
+    t =   255.07s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   255.07s         Checking existence of `Alert (First Match)`
+    t =   259.28s Open app.muukii.shots
+    t =   259.28s     Launch app.muukii.shots
+    t =   259.28s         Terminate app.muukii.shots:52281
+    t =   262.33s         Setting up automation session
+    t =   268.86s         Wait for app.muukii.shots to idle
+    t =   273.64s Tap "Ask" Button
+    t =   273.64s     Wait for app.muukii.shots to idle
+    t =   273.66s     Find the "Ask" Button
+    t =   273.72s     Check for interrupting elements affecting "Ask" Button
+    t =   273.80s     Synthesize event
+    t =   274.16s     Wait for app.muukii.shots to idle
+    t =   274.63s Waiting 5.0s for Alert (First Match) to exist
+    t =   275.66s     Checking `Expect predicate `existsNoRetry == 1` for object Alert (First Match)`
+    t =   275.67s         Checking existence of `Alert (First Match)`
+    t =   277.40s Tear Down
+Test Case '-[LabUITests.Shots test3Dialog]' passed (278.224 seconds).
+Test Case '-[LabUITests.Shots test4Screens]' started.
+    t =     0.00s Start Test at 2026-12-28 12:40:52.343
+    t =     0.04s Set Up
+    t =     3.16s Open app.muukii.shots
+    t =     3.17s     Launch app.muukii.shots
+    t =     3.17s         Terminate app.muukii.shots:53042
+    t =     6.62s         Setting up automation session
+    t =    14.08s         Wait for app.muukii.shots to idle
+    t =    24.72s Open app.muukii.shots
+    t =    24.72s     Launch app.muukii.shots
+    t =    24.72s         Terminate app.muukii.shots:53735
+    t =    27.14s         Setting up automation session
+    t =    34.59s         Wait for app.muukii.shots to idle
+    t =    45.30s Open app.muukii.shots
+    t =    45.31s     Launch app.muukii.shots
+    t =    45.31s         Terminate app.muukii.shots:54572
+    t =    48.08s         Setting up automation session
+    t =    54.44s         Wait for app.muukii.shots to idle
+    t =    63.97s Open app.muukii.shots
+    t =    63.97s     Launch app.muukii.shots
+    t =    63.98s         Terminate app.muukii.shots:55413
+    t =    66.88s         Setting up automation session
+    t =    72.72s         Wait for app.muukii.shots to idle
+    t =    78.22s Waiting 3.0s for Button (First Match) to exist
+    t =    79.24s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    79.24s         Checking existence of `Button (First Match)`
+    t =    79.48s Tap Button (First Match)
+    t =    79.48s     Wait for app.muukii.shots to idle
+    t =    79.49s     Find the Button (First Match)
+    t =    79.62s     Check for interrupting elements affecting "BackButton" Button
+    t =    79.73s     Synthesize event
+    t =    80.13s     Wait for app.muukii.shots to idle
+    t =    86.13s Open app.muukii.shots
+    t =    86.13s     Launch app.muukii.shots
+    t =    86.13s         Terminate app.muukii.shots:56241
+    t =    89.77s         Setting up automation session
+    t =    96.45s         Wait for app.muukii.shots to idle
+    t =   106.67s Open app.muukii.shots
+    t =   106.67s     Launch app.muukii.shots
+    t =   106.70s         Terminate app.muukii.shots:57077
+    t =   109.55s         Setting up automation session
+    t =   115.36s         Wait for app.muukii.shots to idle
+    t =   126.46s Open app.muukii.shots
+    t =   126.46s     Launch app.muukii.shots
+    t =   126.47s         Terminate app.muukii.shots:58074
+    t =   129.44s         Setting up automation session
+    t =   136.40s         Wait for app.muukii.shots to idle
+    t =   145.61s Open app.muukii.shots
+    t =   145.62s     Launch app.muukii.shots
+    t =   145.62s         Terminate app.muukii.shots:58914
+    t =   147.82s         Setting up automation session
+    t =   153.80s         Wait for app.muukii.shots to idle
+    t =   159.30s Waiting 3.0s for Button (First Match) to exist
+    t =   160.31s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   160.31s         Checking existence of `Button (First Match)`
+    t =   160.55s Tap Button (First Match)
+    t =   160.55s     Wait for app.muukii.shots to idle
+    t =   160.57s     Find the Button (First Match)
+    t =   160.70s     Check for interrupting elements affecting "BackButton" Button
+    t =   160.82s     Synthesize event
+    t =   161.22s     Wait for app.muukii.shots to idle
+    t =   167.20s Open app.muukii.shots
+    t =   167.20s     Launch app.muukii.shots
+    t =   167.21s         Terminate app.muukii.shots:59468
+    t =   170.49s         Setting up automation session
+    t =   177.10s         Wait for app.muukii.shots to idle
+    t =   186.77s Open app.muukii.shots
+    t =   186.78s     Launch app.muukii.shots
+    t =   186.78s         Terminate app.muukii.shots:60187
+    t =   189.97s         Setting up automation session
+    t =   196.30s         Wait for app.muukii.shots to idle
+    t =   207.44s Open app.muukii.shots
+    t =   207.45s     Launch app.muukii.shots
+    t =   207.45s         Terminate app.muukii.shots:61017
+    t =   210.41s         Setting up automation session
+    t =   216.34s         Wait for app.muukii.shots to idle
+    t =   225.76s Open app.muukii.shots
+    t =   225.77s     Launch app.muukii.shots
+    t =   225.77s         Terminate app.muukii.shots:61965
+    t =   228.35s         Setting up automation session
+    t =   234.42s         Wait for app.muukii.shots to idle
+    t =   239.58s Waiting 3.0s for Button (First Match) to exist
+    t =   240.59s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   240.59s         Checking existence of `Button (First Match)`
+    t =   240.73s Tap Button (First Match)
+    t =   240.73s     Wait for app.muukii.shots to idle
+    t =   240.74s     Find the Button (First Match)
+    t =   240.86s     Check for interrupting elements affecting "BackButton" Button
+    t =   240.97s     Synthesize event
+    t =   241.36s     Wait for app.muukii.shots to idle
+    t =   245.23s Tear Down
+Test Case '-[LabUITests.Shots test4Screens]' passed (245.819 seconds).
+Test Suite 'Shots' failed at 2026-12-28 12:44:58.163.
+	 Executed 4 tests, with 1 failure (0 unexpected) in 893.788 (893.800) seconds
+Test Suite 'LabUITests.xctest' failed at 2026-12-28 12:44:58.166.
+	 Executed 4 tests, with 1 failure (0 unexpected) in 893.788 (893.803) seconds
+Test Suite 'Selected tests' failed at 2026-12-28 12:44:58.168.
+	 Executed 4 tests, with 1 failure (0 unexpected) in 893.788 (893.807) seconds
+2026-12-28 12:46:38.921 xcodebuild[26614:70025] [MT] IDETestOperationsObserverDebug: 1091.929 elapsed -- Testing started completed.
+2026-12-28 12:46:38.923 xcodebuild[26614:70025] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 12:46:38.923 xcodebuild[26614:70025] [MT] IDETestOperationsObserverDebug: 1091.929 sec, +1091.929 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/mu-ui/mu-ui/Lab/dd/Logs/Test/Test-Lab-2026.12.28_12-28-19-+0000.xcresult
+
+** TEST EXECUTE FAILED **
+
+Testing started
