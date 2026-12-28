@@ -77,9 +77,9 @@
     // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
     ios: [
       { label: "On a page", picture: "page-light", dark: "page-dark", size: [330, 240], alt: "Primary, a filled capsule; Secondary, a soft one; Quiet, words alone; Not now, disabled", web: () => onPage() },
-      { label: "In a row, in a box, over content", picture: "places-light", dark: "places-dark", size: [330, 240], alt: "Small capsules in a row, rounded buttons in a box, and Add on glass", web: () => places() },
-      { label: "Yellow as tintColor: black words, a deep face over content", picture: "tint-yellow", size: [330, 240], alt: "The same buttons in yellow" },
-      { label: "Blue as tintColor", picture: "tint-blue", size: [330, 240], alt: "The same buttons in blue" },
+      { label: "In a row, in a box, over content", picture: "places-light", dark: "places-dark", size: [354, 258], alt: "Primary, Secondary and Quiet in a row, Cancel and Save with rounded corners in a box, and Add over content", web: () => places() },
+      { label: "Yellow as tintColor: black words, a deep face over content", picture: "tint-yellow", size: [354, 258], alt: "In yellow: Primary, Secondary and Quiet in a row, Cancel and Save in a box, and Add on glass" },
+      { label: "Blue as tintColor", picture: "tint-blue", size: [354, 258], alt: "In blue: Primary, Secondary and Quiet in a row, Cancel and Save in a box, and Add on glass" },
     ],
     states: [
       { label: "Kinds", size: "filled, soft, plain, floating", make: () => kinds({ still: "rest" }) },
@@ -96,7 +96,7 @@
       ["Room to press, unseen", "Around plain, what can be pressed goes 12 pt past the words and is 44 pt high. It takes no room in the layout, so leave 24 pt between two of them and at least 12 to a face."],
       ["Above content: deep face, lit rim", "floating puts a deep shade of tintColor inside a slightly brighter rim of the same colour. The face is deep enough for white text, even with yellow. The hover capsule uses the same colours."],
       ["Meaning before look", "kind, size and shape are properties: they say how a button looks. What it is for is said one layer up, in Semantics, and a place there decides the shape: rounded in a box such as a dialog, a capsule elsewhere."],
-      ["Stays on, or not", "chosen makes it a button that is on or off. Off it has the quiet face of what can be chosen, on it is filled. A row of them where one is on is the filter chips."],
+      ["Stays on, or not", "chosen makes it a button that is on or off. Off it is words that step back, on it has the soft face, as on iOS. A row of them where one is on is the filter chips."],
       ["The label fits the colour", "tintColor stays exactly as picked and the label adapts: white as long as white is seen better, black on bright colours such as yellow."],
       ["Pale tints still read", "Labels of soft and plain are the tint made darker in light mode and lighter in dark mode, until they read."],
       ["Disabled means no tint", "If it has the tint, it can be pressed. That holds across the whole screen."],

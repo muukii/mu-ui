@@ -31,10 +31,10 @@
     // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
     ios: [
       { label: "One on", picture: "row-light", dark: "row-dark", size: [330, 240], alt: "All 12, Motion 5 and Input 3, with Motion on", web: () => FilterChips.create({ ...Semantics.choice("filter", "row"), options: [["All", "all", 12], ["Motion", "motion", 5], ["Input", "input", 3]], label: "Sample filters", value: "motion", still: "rest" }).element },
-      { label: "With large text the row scrolls", picture: "text-large", size: [402, 285], alt: "The same row in large text, running past the edge" },
+      { label: "With large text the row scrolls", picture: "text-large", size: [402, 285], alt: "In large text: All 12, Motion 5, and Input, which runs past the edge" },
     ],
     states: [
-      { label: "One on", size: "It takes tintColor", make: () => group({ still: "rest", value: "motion" }) },
+      { label: "One on", size: "A quiet tint, as on iOS", make: () => group({ still: "rest", value: "motion" }) },
       { label: "Pressed", size: "As the button", make: () => group({ still: "pressed", value: "motion" }) },
       { label: "Disabled", size: "Loses its colour", make: () => group({ still: "rest", disabled: true }) },
       { label: "Lower", size: "36 pt, for a row of settings", make: () => group({ still: "rest", size: "regular" }) },
@@ -43,7 +43,7 @@
       ["Buttons in a row", "Look, press and count all come from the button. What this adds is the row, and that one of them is on."],
       ["The number comes first", "Each chip carries its count in a lighter weight, so an empty or tiny result is no surprise."],
       ["One at a time", "Choosing a chip lets go of the others. All is a chip too, so there is always one on and always a way back."],
-      ["Chosen means tint", "Only the chip that is on has tintColor. The rest share the quiet fill of things to choose."],
+      ["A quiet mark", "The chip that is on has the soft face of tintColor, as on iOS and as the current place in the sidebar. The rest are words alone that step back, with the same room around them, so nothing moves."],
       ["Chips or a segmented control", "Use chips when the choices are many, differ in length or wrap to a second line. For two to four fixed choices, use the segmented control."],
     ],
     values: [

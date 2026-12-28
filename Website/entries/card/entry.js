@@ -26,7 +26,7 @@
     live: () => sample(),
     // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
     ios: [
-      { label: "A button on a card", picture: "card-light", dark: "card-dark", size: [450, 330], alt: "A white 4:3 card with a black button, its name and a word under it", web: () => h("div", { style: "width:23.125rem" }, Card.create({ title: "Button", detail: "Press", href: "#button", heading: "h3", tone: "surface", ...button("rest") })) },
+      { label: "A button on a card", picture: "card-light", dark: "card-dark", size: [450, 330], alt: "A 4:3 card with the button Save on it, and the words Button and Press under it", web: () => h("div", { style: "width:23.125rem" }, Card.create({ title: "Button", detail: "Press", href: "#button", heading: "h3", tone: "surface", ...button("rest") })) },
     ],
     states: [
       { label: "Picture", size: "Live, scaled as a whole", make: () => still(sample(button("rest"))) },

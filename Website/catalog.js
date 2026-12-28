@@ -169,7 +169,7 @@
       return h("div", { className: "ios-screen", "data-corner": String(Tokens.corner.small[0]), style: rem(size) }, ...(dark ? [shot("in-light", picture), shot("in-dark", dark)] : [shot("", picture)]));
     };
     const [, start, startDark] = Tokens.tints[0]; // the colours of the pictures, whatever the page's own tint is
-    const web = ({ web: make, size }) => h("div", { inert: true, style: `display:flex;--tint-color:light-dark(${start}, ${startDark});${rem(size)}` }, h("div", { style: "margin:auto" }, make()));
+    const web = ({ web: make, size, alt }) => h("div", { role: "img", "aria-label": alt }, h("div", { inert: true, style: `display:flex;--tint-color:light-dark(${start}, ${startDark});${rem(size)}` }, h("div", { style: "margin:auto" }, make())));
     return section("Web and iOS",
       h("p", { className: "key" }, `The same thing in both versions, at the same scale. The web version is drawn by this page. The iOS version is a picture from the simulator, ${IOS}.`),
       h("div", { className: "states" }, ...entry.ios.flatMap((item) => (item.web

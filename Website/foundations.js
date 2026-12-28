@@ -234,7 +234,7 @@
       ["plain", button("plain", "Close"), "Words alone"],
       ["floating", button("floating", "Add"), "Lies above content"],
       ["Icon only", ActionButton.create({ kind: "soft", label: "Add", icon: "M10 4V16M4 10H16", iconOnly: true }).element, "A circle, for an icon everyone knows"],
-      ["Stays on", stays.element, "A button that is on or off. On, it is filled"],
+      ["Stays on", stays.element, "A button that is on or off. On, it is soft"],
       ["Search field", h("div", { style: "width:200px" }, SearchField.create({ label: "Sample search" }).element), "Finds as you type"],
       ["Segmented control", SegmentedControl.create({ label: "Sample", options: [["Day", 1], ["Week", 2]] }).element, "The choice is a quiet highlight; its label keeps its colour"],
     ];

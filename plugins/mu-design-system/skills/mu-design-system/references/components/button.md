@@ -83,7 +83,7 @@ Custom
 - **Room to press, unseen:** Around plain, what can be pressed goes 12 pt past the words and is 44 pt high. It takes no room in the layout, so leave 24 pt between two of them and at least 12 to a face.
 - **Above content: deep face, lit rim:** floating puts a deep shade of tintColor inside a slightly brighter rim of the same colour. The face is deep enough for white text, even with yellow. The hover capsule uses the same colours.
 - **Meaning before look:** kind, size and shape are properties: they say how a button looks. What it is for is said one layer up, in Semantics, and a place there decides the shape: rounded in a box such as a dialog, a capsule elsewhere.
-- **Stays on, or not:** chosen makes it a button that is on or off. Off it has the quiet face of what can be chosen, on it is filled. A row of them where one is on is the filter chips.
+- **Stays on, or not:** chosen makes it a button that is on or off. Off it is words that step back, on it has the soft face, as on iOS. A row of them where one is on is the filter chips.
 - **The label fits the colour:** tintColor stays exactly as picked and the label adapts: white as long as white is seen better, black on bright colours such as yellow.
 - **Pale tints still read:** Labels of soft and plain are the tint made darker in light mode and lighter in dark mode, until they read.
 - **Disabled means no tint:** If it has the tint, it can be pressed. That holds across the whole screen.

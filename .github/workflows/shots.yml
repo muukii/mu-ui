@@ -1,40 +1,149 @@
-name: Part shots
+name: Check on any Mac
 on:
   push:
     branches: [part-shots]
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: part-shots
   cancel-in-progress: true
+# GitHub gives a job back after 15 minutes without a Mac, so each pool is asked again after that.
 jobs:
-  shots:
-    # Three pools of Macs: whichever has room first. The Intel ones have a queue of their own.
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-26, macos-15, macos-15-intel]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 75
-    defaults: { run: { working-directory: Lab, shell: bash } }
+  macos-26-1:
+    runs-on: macos-26
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)" || true
-      - run: xcodebuild -version && xcrun simctl list runtimes && brew install xcodegen && xcodegen generate
-      - run: mkdir -p out && xcodebuild build-for-testing -quiet -project Lab.xcodeproj -scheme Lab -derivedDataPath dd -destination 'generic/platform=iOS Simulator' 2>&1 | tee out/build.log
-      - run: ./run.sh iPhone test1Chips test2Reveal test3Dialog test4Screens
-        timeout-minutes: 30
-      - run: ./run.sh iPad test4Screens
-        if: always()
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - run: xcodebuild -version
+      - uses: jdx/mise-action@v5
+      - run: mise run check
         timeout-minutes: 20
-      - if: always()
-        run: |
-          python3 -m pip install -q --break-system-packages pillow && python3 -c "
-          import glob
-          from PIL import Image
-          for f in glob.glob('out/ipad-*.png'):
-              i = Image.open(f)
-              if i.height > i.width: i.rotate(90, expand=True).save(f)" || true
-          mkdir -p out && cd out && git init -q -b part-shots-${{ matrix.os }}
-          git add . && git -c user.name=github-actions -c user.email=github-actions@github.com commit -qm "Pictures of single parts"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" part-shots-${{ matrix.os }}
+  macos-26-2:
+    needs: macos-26-1
+    if: always() && needs.macos-26-1.result == 'cancelled'
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - run: xcodebuild -version
+      - uses: jdx/mise-action@v5
+      - run: mise run check
+        timeout-minutes: 20
+  macos-26-3:
+    needs: macos-26-2
+    if: always() && needs.macos-26-2.result == 'cancelled'
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - run: xcodebuild -version
+      - uses: jdx/mise-action@v5
+      - run: mise run check
+        timeout-minutes: 20
+  macos-26-4:
+    needs: macos-26-3
+    if: always() && needs.macos-26-3.result == 'cancelled'
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - run: xcodebuild -version
+      - uses: jdx/mise-action@v5
+      - run: mise run check
+        timeout-minutes: 20
+  macos-15-1:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - run: xcodebuild -version
+      - uses: jdx/mise-action@v5
+      - run: mise run check
+        timeout-minutes: 20
+  macos-15-2:
+    needs: macos-15-1
+    if: always() && needs.macos-15-1.result == 'cancelled'
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - run: xcodebuild -version
+      - uses: jdx/mise-action@v5
+      - run: mise run check
+        timeout-minutes: 20
+  macos-15-3:
+    needs: macos-15-2
+    if: always() && needs.macos-15-2.result == 'cancelled'
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - run: xcodebuild -version
+      - uses: jdx/mise-action@v5
+      - run: mise run check
+        timeout-minutes: 20
+  macos-15-4:
+    needs: macos-15-3
+    if: always() && needs.macos-15-3.result == 'cancelled'
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - run: xcodebuild -version
+      - uses: jdx/mise-action@v5
+      - run: mise run check
+        timeout-minutes: 20
+  macos-15-intel-1:
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - run: xcodebuild -version
+      - uses: jdx/mise-action@v5
+      - run: mise run check
+        timeout-minutes: 20
+  macos-15-intel-2:
+    needs: macos-15-intel-1
+    if: always() && needs.macos-15-intel-1.result == 'cancelled'
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - run: xcodebuild -version
+      - uses: jdx/mise-action@v5
+      - run: mise run check
+        timeout-minutes: 20
+  macos-15-intel-3:
+    needs: macos-15-intel-2
+    if: always() && needs.macos-15-intel-2.result == 'cancelled'
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - run: xcodebuild -version
+      - uses: jdx/mise-action@v5
+      - run: mise run check
+        timeout-minutes: 20
+  macos-15-intel-4:
+    needs: macos-15-intel-3
+    if: always() && needs.macos-15-intel-3.result == 'cancelled'
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - run: xcodebuild -version
+      - uses: jdx/mise-action@v5
+      - run: mise run check
+        timeout-minutes: 20
