@@ -24,6 +24,10 @@
       web: ["Custom", "a native article", "An article with one native link that covers it. UI SDK has no card and none is needed", "The browser's own link", "The surface, the stage and its scale"],
     },
     live: () => sample(),
+    // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
+    ios: [
+      { label: "A button on a card", picture: "card-light", dark: "card-dark", size: [450, 330], alt: "A white 4:3 card with a black button, its name and a word under it", web: () => h("div", { style: "width:23.125rem" }, Card.create({ title: "Button", detail: "Press", href: "#button", heading: "h3", tone: "surface", ...button("rest") })) },
+    ],
     states: [
       { label: "Picture", size: "Live, scaled as a whole", make: () => still(sample(button("rest"))) },
       { label: "Note", size: "Words where the picture would be", make: () => still(Card.note({ title: "Next component", detail: "What comes here next." })) },
@@ -45,7 +49,7 @@
       ["Focus ring", "ink, 2 pt, 6 pt inside the picture", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "Custom, since iOS has no card. Built with Xcode 26, not tried on a device yet.", file: "entries/card/Card.swift.txt" },
+      { title: "iOS", note: "Custom, since iOS has no card. Built with Xcode and seen in the simulator, not tried on a device yet.", file: "entries/card/Card.swift.txt" },
       { title: "Web", note: "Native elements and this system's styles, with parts named as in UI SDK. The live version on this page works this way.", file: "entries/card/Card.web.txt" },
     ],
   });

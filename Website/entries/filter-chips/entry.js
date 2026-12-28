@@ -28,6 +28,11 @@
       web: ["Custom", "UI SDK's Toggle", "The button of this system, one for each filter", "On, off and events come from UI SDK, through the button", "The row, and that one is always on"],
     },
     live: ({ speed }) => group({ speed }),
+    // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
+    ios: [
+      { label: "One on", picture: "row-light", dark: "row-dark", size: [330, 240], alt: "All 12, Motion 5 and Input 3, with Motion on", web: () => FilterChips.create({ ...Semantics.choice("filter", "row"), options: [["All", "all", 12], ["Motion", "motion", 5], ["Input", "input", 3]], label: "Sample filters", value: "motion", still: "rest" }).element },
+      { label: "With large text the row scrolls", picture: "text-large", size: [402, 285], alt: "The same row in large text, running past the edge" },
+    ],
     states: [
       { label: "One on", size: "It takes tintColor", make: () => group({ still: "rest", value: "motion" }) },
       { label: "Pressed", size: "As the button", make: () => group({ still: "pressed", value: "motion" }) },
@@ -47,7 +52,7 @@
       ["Always one on", "The first, unless told otherwise", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's toggles in a row. Built with Xcode 26, not tried on a device yet.", file: "entries/filter-chips/FilterChips.swift.txt" },
+      { title: "iOS", note: "The system's toggles in a row. Built with Xcode and seen in the simulator, not tried on a device yet.", file: "entries/filter-chips/FilterChips.swift.txt" },
       { title: "Web", note: "This system's button on Vercel's UI SDK, still in beta. The live version on this page works this way.", file: "entries/filter-chips/FilterChips.web.txt" },
     ],
   });

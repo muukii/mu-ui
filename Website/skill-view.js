@@ -19,7 +19,28 @@
     ["One file", "Every file below can be copied. SKILL.md says which of the others to read, and when."],
   ];
   const address = (path) => `#skill/${path.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-  const text = async (address) => { const answer = await fetch(address); if (!answer.ok) throw new Error(`${address}: ${answer.status}`); return answer.text(); };
+  const AT_ONCE = 6, TRIES = 3, PAUSE = 400;
+  const pause = (time) => new Promise((done) => setTimeout(done, time));
+  /** One file. A request can be lost on the way, so it is asked for again, a little later each time. */
+  async function text(address, tries = TRIES) {
+    try {
+      const answer = await fetch(address);
+      if (!answer.ok) throw new Error(`${address}: ${answer.status}`);
+      return await answer.text();
+    } catch (error) {
+      if (tries <= 1) throw error;
+      await pause(PAUSE * (TRIES - tries + 1));
+      return text(address, tries - 1);
+    }
+  }
+  /** Does `work` for every item, a few at a time, and keeps their order. */
+  async function each(list, work) {
+    const made = new Array(list.length);
+    let next = 0;
+    const lane = async () => { while (next < list.length) { const at = next++; made[at] = await work(list[at]); } };
+    await Promise.all(Array.from({ length: AT_ONCE }, lane));
+    return made;
+  }
   const whole = (words) => (words.endsWith("\n") ? words : `${words}\n`);
 
   let loading = null;
@@ -48,7 +69,7 @@
     const size = index.reduce((sum, part) => sum + part.length, 0);
     return new Blob([...parts, ...index, pack([[4, 0x06054b50], [2, 0], [2, 0], [2, list.length], [2, list.length], [4, size], [4, at], [2, 0]])], { type: "application/zip" });
   }
-  const packed = async () => zip(await Promise.all((await files()).map(async (file) => [`${NAME}/${file.path}`, await read(file)])));
+  const packed = async () => zip(await each(await files(), async (file) => [`${NAME}/${file.path}`, await read(file)]));
 
   /** The button, once this view may save a file. Elsewhere a line says what to do instead. */
   function download() {

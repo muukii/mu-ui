@@ -5,6 +5,7 @@
   const COLOURS = [["Graphite", "#33363a"], ["Sand", "#e6dccb"], ["Navy", "#1c3f7c"], ["Moss", "#7a8568"], ["Rose", "#f2b8c4"], ["Steel", "linear-gradient(90deg, #fafafa, #2a2a2a)"], ["Amber", "#f0a24a"]];
   const MANY = [...COLOURS, ["Clay", "#b5674a"], ["Sky", "#a9cbe6"], ["Olive", "#5b5f35"], ["Plum", "#5d3350"], ["Butter", "#f6e3a1"], ["Sea", "#2f7f86"], ["Lilac", "#c6b8e0"], ["Brick", "#8f2f2a"], ["Copper", "linear-gradient(90deg, #f3c9a8, #7a3f22)"]];
   const FEW = COLOURS.slice(0, 6); // with the circle for any other, as long as all seven
+  const SYSTEM = [["Blue", "light-dark(#0088ff, #0091ff)"], ["Green", "light-dark(#34c759, #30d158)"], ["Orange", "light-dark(#ff8d28, #ff9230)"], ["White", "#ffffff"]]; // as in the picture of the iOS version
   const TINTS = Tokens.tints.map((tint) => [tint[0], `light-dark(${tint[1]}, ${tint[2]})`, tint]);
   const capsules = (options = {}, width = "19.5rem") => {
     const made = ColorCapsules.create({ label: "Sample colours", options: COLOURS, value: "Rose", ...options });
@@ -89,6 +90,11 @@
       { name: "Size", options: [["Compact", "compact"], ["Regular", "regular"], ["Large", "large"]], value: "regular", apply: (box, size) => box.set("size", size) },
       { name: "Any other", options: [["Shown", true], ["Hidden", false]], value: true, apply: (box, shown) => box.set("custom", shown) },
     ],
+    // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
+    ios: [
+      { label: "Blue chosen, and any other at the end", picture: "row-light", dark: "row-dark", size: [330, 240], alt: "A blue capsule, green, orange and white circles, and the system's colour well", web: () => capsules({ options: SYSTEM, value: "Blue", custom: true, still: 0 }, "auto") },
+      { label: "It grows with the text", picture: "text-large", size: [402, 285], alt: "The same row at a large text size; the colour well keeps its size" },
+    ],
     states: [
       { label: "A pale one", size: "The faint line holds its edge", make: () => capsules({ still: 1 }) },
       { label: "On its way", size: "Halfway between two", make: () => capsules({ still: 2.5 }) },
@@ -121,7 +127,7 @@
       ["Reduce Motion", "The widths change at once", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "Custom: buttons in a row that scrolls. The picker for any other colour is the system's. Built with Xcode 26, not tried on a device yet.", file: "entries/color-capsules/ColorCapsules.swift.txt" },
+      { title: "iOS", note: "Custom: buttons in a row that scrolls. The picker for any other colour is the system's. Built with Xcode and seen in the simulator, not tried on a device yet.", file: "entries/color-capsules/ColorCapsules.swift.txt" },
       { title: "Web", note: "Vercel's UI SDK for behaviour, still in beta, and this system's styles. The live version on this page works this way.", file: "entries/color-capsules/ColorCapsules.web.txt" },
     ],
   });

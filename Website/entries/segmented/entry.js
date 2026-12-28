@@ -34,6 +34,11 @@
       make: (properties) => SegmentedControl.create(properties).element,
     },
     live: ({ speed }) => days({ speed }),
+    // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
+    ios: [
+      { label: "One choice out of three", picture: "control-light", dark: "control-dark", size: [402, 285], alt: "Day, Week and Month, with Week chosen", web: () => days({ still: 1 }) },
+      { label: "At the accessibility text sizes it becomes a menu", picture: "text-large", size: [402, 285], alt: "The word Week with arrows up and down" },
+    ],
     states: [
       { label: "Chosen", size: "A step lighter than the track", make: () => days({ still: 0 }) },
       { label: "On its way", size: "The line it passes is gone", make: () => days({ still: 0.5 }) },
@@ -61,7 +66,7 @@
       ["Reduce Motion", "The highlight moves at once", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's picker, with nothing drawn over it. Built with Xcode 26, not tried on a device yet.", file: "entries/segmented/SegmentedControl.swift.txt" },
+      { title: "iOS", note: "The system's picker, with nothing drawn over it. Built with Xcode and seen in the simulator, not tried on a device yet.", file: "entries/segmented/SegmentedControl.swift.txt" },
       { title: "Web", note: "Vercel's UI SDK for behaviour, still in beta, and this system's styles. The live version on this page works this way.", file: "entries/segmented/SegmentedControl.web.txt" },
     ],
   });

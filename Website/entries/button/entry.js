@@ -18,6 +18,15 @@
     return box;
   };
   const adapted = () => h("div", { style: "--tint-color:#f5a90a" }, ActionButton.create({ kind: "floating", size: "compact", label: "Add", icon: PLUS, still: "rest" }).element);
+  /** The gallery of the iOS package, made of the web's buttons. */
+  const said = (label, meaning, place = "page", more = {}) => ActionButton.create({ ...Semantics.button(meaning, place), label, still: "rest", ...more }).element;
+  const group = (name, ...buttons) => h("div", { style: "display:flex;flex-direction:column;gap:8px;align-items:flex-start" }, h("p", { style: "margin:0;font:var(--small);color:var(--color-text-secondary)" }, name), ...buttons);
+  const line = (...buttons) => h("div", { style: "display:flex;gap:8px;align-items:center" }, ...buttons);
+  const onPage = () => group("On a page", said("Primary", "primary"), said("Secondary", "secondary"), said("Quiet", "quiet"), said("Not now", "primary", "page", { disabled: true }));
+  const places = () => h("div", { style: "display:flex;flex-direction:column;gap:24px" },
+    group("In a row", line(said("Primary", "primary", "row"), said("Secondary", "secondary", "row"), said("Quiet", "quiet", "row"))),
+    group("In a box", line(said("Cancel", "cancel", "box"), said("Save", "confirm", "box"))),
+    group("Over content", ActionButton.create({ kind: "floating", size: "regular", label: "Add", icon: PLUS, still: "rest" }).element));
   const every = (action) => (box, value) => { for (const button of box.buttons) action(button, value); };
 
   Catalog.add({
@@ -65,6 +74,13 @@
         ["Pressed", "Not visible in a screenshot", "Same as the other buttons"],
       ],
     },
+    // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
+    ios: [
+      { label: "On a page", picture: "page-light", dark: "page-dark", size: [330, 240], alt: "Primary, a filled capsule; Secondary, a soft one; Quiet, words alone; Not now, disabled", web: () => onPage() },
+      { label: "In a row, in a box, over content", picture: "places-light", dark: "places-dark", size: [330, 240], alt: "Small capsules in a row, rounded buttons in a box, and Add on glass", web: () => places() },
+      { label: "Yellow as tintColor: black words, a deep face over content", picture: "tint-yellow", size: [330, 240], alt: "The same buttons in yellow" },
+      { label: "Blue as tintColor", picture: "tint-blue", size: [330, 240], alt: "The same buttons in blue" },
+    ],
     states: [
       { label: "Kinds", size: "filled, soft, plain, floating", make: () => kinds({ still: "rest" }) },
       { label: "Pressed", size: "97%, opacity 80%; words alone 20%", make: () => kinds({ still: "pressed" }) },
@@ -104,7 +120,7 @@
       ["Reduce Motion", "No shrinking, only opacity", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "The system's button styles, named after the four kinds. Built with Xcode 26, not tried on a device yet.", file: "entries/button/ActionButton.swift.txt" },
+      { title: "iOS", note: "The system's button styles, named after the four kinds. Built with Xcode and seen in the simulator, not tried on a device yet.", file: "entries/button/ActionButton.swift.txt" },
       { title: "Android", note: "Material 3's buttons, coloured by the theme (Android values, in the foundations). Not compiled or tried on a device yet.", file: "entries/button/ActionButton.kt.txt" },
       { title: "Web", note: "Vercel's UI SDK for behaviour, still in beta, and this system's styles. The live version on this page works this way.", file: "entries/button/ActionButton.web.txt" },
     ],

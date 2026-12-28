@@ -54,6 +54,10 @@ h2[tabindex]:focus { outline: none; } .detail > section { scroll-margin-top: var
 section { padding-top: var(--s64); } section > h2 { font: var(--heading); margin-bottom: var(--s16); }
 .states { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s12); }
 figcaption { display: flex; justify-content: space-between; gap: var(--s12); padding: var(--s8) var(--s4) 0; font: var(--small); } figcaption span { color: var(--color-text-secondary); }
+/* A picture of a screen, one for light and one for dark. */
+.ios-screen { overflow: hidden; } .ios-screen img { display: block; } .ios-screen .in-dark { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .ios-screen .in-light { display: none; } :root:not([data-theme=light]) .ios-screen .in-dark { display: block; } }
+:root[data-theme=dark] .ios-screen .in-light { display: none; } :root[data-theme=dark] .ios-screen .in-dark { display: block; }
 .notes, .steps-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s24) var(--s32); }
 .notes dt { font: var(--strong); } .notes dd, .steps-list p { margin-top: var(--s4); color: var(--color-text-secondary); font: var(--small); }
 .steps-list { grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); } .steps-list b { font: var(--strong); }

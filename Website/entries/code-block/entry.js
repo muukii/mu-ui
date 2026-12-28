@@ -24,6 +24,10 @@
       web: ["Custom", "UI SDK's Button", "Native pre, and Button of UI SDK", "Selection and scrolling are the browser's; pressing comes from UI SDK", "The surface, and Copied in place of Copy"],
     },
     live: () => block(),
+    // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
+    ios: [
+      { label: "Two lines, one of them long", picture: "block-light", dark: "block-dark", size: [402, 285], alt: "A note, a copy button and two lines of code that run past the edge", web: () => h("div", { style: "width:23.125rem" }, CodeBlock.create({ note: "On iOS", tone: "surface", text: 'ActionButton("Save", action: save)\nActionButton("Cancel", .cancel, in: .box, action: close)' }).element) },
+    ],
     states: [
       { label: "On a surface", size: "The block takes fill", make: () => still() },
       { label: "Long lines", size: "Code scrolls sideways", make: () => still({ text: `${CODE}\n// A line that is longer than the block is wide scrolls` }) },
@@ -44,7 +48,7 @@
       ["Copied stays", "1.6 s", "Chosen"],
     ],
     code: [
-      { title: "iOS", note: "Custom, around the system's button. Built with Xcode 26, not tried on a device yet.", file: "entries/code-block/CodeBlock.swift.txt" },
+      { title: "iOS", note: "Custom, around the system's button. Built with Xcode and seen in the simulator, not tried on a device yet.", file: "entries/code-block/CodeBlock.swift.txt" },
       { title: "Web", note: "Vercel's UI SDK for behaviour, still in beta, and this system's styles. The live version on this page works this way.", file: "entries/code-block/CodeBlock.web.txt" },
     ],
   });
