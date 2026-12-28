@@ -9,4 +9,8 @@
 .stage.on-surface { background: var(--color-container-inner); }
 .canvas { position: absolute; left: 0; top: 0; width: 400px; height: 300px; display: flex; align-items: center; justify-content: center; transform: scale(var(--fit, 1)); transform-origin: 0 0; }
 .scaled { flex: none; pointer-events: none; transform: scale(var(--scale, var(--fitted, 1))); }
+/* At its real size a picture can be larger than its frame: then the frame scrolls. */
+.stage.actual { display: grid; place-content: safe center; overflow: auto; }
+.stage.actual > .canvas { position: static; width: auto; min-width: max-content; height: auto; min-height: max-content; padding: 28px; transform: none; } /* never narrower than the picture, so that both edges can be reached */
+.stage.actual .scaled { transform: none; }
 .stage.note { overflow: visible; min-height: min-content; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--s24); } .stage.note .card-detail { margin-top: var(--s4); }

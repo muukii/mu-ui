@@ -5,6 +5,8 @@
 .dlg-title { display: block; margin: 0; font: var(--strong); text-wrap: balance; } .dlg-text { display: block; margin: var(--s4) 0 0; font: var(--small); color: var(--color-text-secondary); }
 /* The answers stand at the end; one that is an aside goes to the start. Without room they wrap. */
 .dlg-answers { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s8); margin-top: var(--s24); } .dlg-answers .dlg-aside { margin-right: auto; }
+/* Beside words alone, room for what can be pressed around them. */
+.dlg-answers.dlg-words { align-items: center; gap: var(--s24); }
 
 /* Over a page: UI SDK opens it in the top layer, traps the focus and holds the page still. */
 .dlg-over { position: fixed; inset: 0; margin: auto; width: min(26.5rem, 100vw - 2rem); height: fit-content; max-height: calc(100dvh - 2rem); overflow: visible; }
