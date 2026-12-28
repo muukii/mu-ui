@@ -77,9 +77,9 @@
     // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
     ios: [
       { label: "On a page", picture: "page-light", dark: "page-dark", size: [330, 240], alt: "Primary, a filled capsule; Secondary, a soft one; Quiet, words alone; Not now, disabled", web: () => onPage() },
-      { label: "In a row, in a box, over content", picture: "places-light", dark: "places-dark", size: [330, 240], alt: "Small capsules in a row, rounded buttons in a box, and Add on glass", web: () => places() },
-      { label: "Yellow as tintColor: black words, a deep face over content", picture: "tint-yellow", size: [330, 240], alt: "The same buttons in yellow" },
-      { label: "Blue as tintColor", picture: "tint-blue", size: [330, 240], alt: "The same buttons in blue" },
+      { label: "In a row, in a box, over content", picture: "places-light", dark: "places-dark", size: [354, 258], alt: "Primary, Secondary and Quiet in a row, Cancel and Save with rounded corners in a box, and Add over content", web: () => places() },
+      { label: "Yellow as tintColor: black words, a deep face over content", picture: "tint-yellow", size: [354, 258], alt: "In yellow: Primary, Secondary and Quiet in a row, Cancel and Save in a box, and Add on glass" },
+      { label: "Blue as tintColor", picture: "tint-blue", size: [354, 258], alt: "In blue: Primary, Secondary and Quiet in a row, Cancel and Save in a box, and Add on glass" },
     ],
     states: [
       { label: "Kinds", size: "filled, soft, plain, floating", make: () => kinds({ still: "rest" }) },

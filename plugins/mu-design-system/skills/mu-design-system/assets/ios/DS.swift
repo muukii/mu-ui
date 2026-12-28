@@ -108,7 +108,9 @@ extension DS {
       // Darkened yellow looks olive, so yellows turn towards orange on the way down.
       let angle = atan2(tint.b, tint.a) * 180 / .pi
       let hue = angle < 0 ? angle + 360 : angle
-      let turned = (hue - 22 * max(0, 1 - abs(hue - 100) / 25)) * .pi / 180
+      // In steps with a type each: as one sum it takes some compilers too long.
+      let yellow: Double = max(0, 1 - abs(hue - 100) / 25)
+      let turned: Double = (hue - 22 * yellow) * Double.pi / 180
       /// A deep shade: from a grey, for a tint without colour, to a full one.
       func floating(from grey: Double, to full: Double) -> Color {
         let lightness = grey + min(chroma / 0.12, 1) * (full - grey)

@@ -31,7 +31,7 @@
     // The iOS version beside the web one. Pictures are cut by checks/ios-pictures.py.
     ios: [
       { label: "One on", picture: "row-light", dark: "row-dark", size: [330, 240], alt: "All 12, Motion 5 and Input 3, with Motion on", web: () => FilterChips.create({ ...Semantics.choice("filter", "row"), options: [["All", "all", 12], ["Motion", "motion", 5], ["Input", "input", 3]], label: "Sample filters", value: "motion", still: "rest" }).element },
-      { label: "With large text the row scrolls", picture: "text-large", size: [402, 285], alt: "The same row in large text, running past the edge" },
+      { label: "With large text the row scrolls", picture: "text-large", size: [402, 285], alt: "In large text: All 12, Motion 5, and Input, which runs past the edge" },
     ],
     states: [
       { label: "One on", size: "It takes tintColor", make: () => group({ still: "rest", value: "motion" }) },
