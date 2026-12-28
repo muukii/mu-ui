@@ -1,149 +1,162 @@
-name: Check on any Mac
+name: Try the verdict
 on:
   push:
-    branches: [part-shots]
+    branches:
+    - part-shots
 permissions:
   contents: read
-concurrency:
-  group: part-shots
-  cancel-in-progress: true
-# GitHub gives a job back after 15 minutes without a Mac, so each pool is asked again after that.
 jobs:
-  macos-26-1:
-    runs-on: macos-26
-    timeout-minutes: 30
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      swift: ${{ steps.look.outputs.swift }}
     steps:
-      - uses: actions/checkout@v5
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-      - run: xcodebuild -version
-      - uses: jdx/mise-action@v5
-      - run: mise run check
-        timeout-minutes: 20
-  macos-26-2:
-    needs: macos-26-1
-    if: always() && needs.macos-26-1.result == 'cancelled'
-    runs-on: macos-26
-    timeout-minutes: 30
+    - id: look
+      run: echo swift=true >> "$GITHUB_OUTPUT"
+  mac-one-gone:
+    needs: changes
+    if: needs.changes.outputs.swift == 'true'
+    continue-on-error: true
+    outputs: &id001
+      passed: ${{ steps.passed.outputs.passed }}
+      failed: ${{ steps.failed.outputs.failed }}
+    strategy:
+      fail-fast: false
+      matrix:
+        kind:
+        - ok
+        - gone
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
     steps:
-      - uses: actions/checkout@v5
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-      - run: xcodebuild -version
-      - uses: jdx/mise-action@v5
-      - run: mise run check
-        timeout-minutes: 20
-  macos-26-3:
-    needs: macos-26-2
-    if: always() && needs.macos-26-2.result == 'cancelled'
-    runs-on: macos-26
-    timeout-minutes: 30
+    - run: case ${{ matrix.kind }} in ok*) ;; bad) exit 1;; gone*) sleep 200;; esac
+    - &id002
+      id: passed
+      run: echo passed=true >> "$GITHUB_OUTPUT"
+    - &id003
+      id: failed
+      if: failure()
+      run: echo failed=true >> "$GITHUB_OUTPUT"
+  verdict-one-gone:
+    needs:
+    - changes
+    - mac-one-gone
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-      - run: xcodebuild -version
-      - uses: jdx/mise-action@v5
-      - run: mise run check
-        timeout-minutes: 20
-  macos-26-4:
-    needs: macos-26-3
-    if: always() && needs.macos-26-3.result == 'cancelled'
-    runs-on: macos-26
-    timeout-minutes: 30
+    - env:
+        NEEDED: ${{ needs.changes.outputs.swift }}
+        PASSED: ${{ needs.mac-one-gone.outputs.passed }}
+        FAILED: ${{ needs.mac-one-gone.outputs.failed }}
+      run: 'echo "needed: $NEEDED, passed: $PASSED, failed: $FAILED"
+
+        [ "$NEEDED" = false ] || { [ "$PASSED" = true ] && [ "$FAILED" != true ];
+        }
+
+        '
+  mac-one-bad:
+    needs: changes
+    if: needs.changes.outputs.swift == 'true'
+    continue-on-error: true
+    outputs: *id001
+    strategy:
+      fail-fast: false
+      matrix:
+        kind:
+        - ok
+        - bad
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
     steps:
-      - uses: actions/checkout@v5
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-      - run: xcodebuild -version
-      - uses: jdx/mise-action@v5
-      - run: mise run check
-        timeout-minutes: 20
-  macos-15-1:
-    runs-on: macos-15
-    timeout-minutes: 30
+    - run: case ${{ matrix.kind }} in ok*) ;; bad) exit 1;; gone*) sleep 200;; esac
+    - *id002
+    - *id003
+  verdict-one-bad:
+    needs:
+    - changes
+    - mac-one-bad
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-      - run: xcodebuild -version
-      - uses: jdx/mise-action@v5
-      - run: mise run check
-        timeout-minutes: 20
-  macos-15-2:
-    needs: macos-15-1
-    if: always() && needs.macos-15-1.result == 'cancelled'
-    runs-on: macos-15
-    timeout-minutes: 30
+    - env:
+        NEEDED: ${{ needs.changes.outputs.swift }}
+        PASSED: ${{ needs.mac-one-bad.outputs.passed }}
+        FAILED: ${{ needs.mac-one-bad.outputs.failed }}
+      run: 'echo "needed: $NEEDED, passed: $PASSED, failed: $FAILED"
+
+        [ "$NEEDED" = false ] || { [ "$PASSED" = true ] && [ "$FAILED" != true ];
+        }
+
+        '
+  mac-all-gone:
+    needs: changes
+    if: needs.changes.outputs.swift == 'true'
+    continue-on-error: true
+    outputs: *id001
+    strategy:
+      fail-fast: false
+      matrix:
+        kind:
+        - gone
+        - gone2
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
     steps:
-      - uses: actions/checkout@v5
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-      - run: xcodebuild -version
-      - uses: jdx/mise-action@v5
-      - run: mise run check
-        timeout-minutes: 20
-  macos-15-3:
-    needs: macos-15-2
-    if: always() && needs.macos-15-2.result == 'cancelled'
-    runs-on: macos-15
-    timeout-minutes: 30
+    - run: case ${{ matrix.kind }} in ok*) ;; bad) exit 1;; gone*) sleep 200;; esac
+    - *id002
+    - *id003
+  verdict-all-gone:
+    needs:
+    - changes
+    - mac-all-gone
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-      - run: xcodebuild -version
-      - uses: jdx/mise-action@v5
-      - run: mise run check
-        timeout-minutes: 20
-  macos-15-4:
-    needs: macos-15-3
-    if: always() && needs.macos-15-3.result == 'cancelled'
-    runs-on: macos-15
-    timeout-minutes: 30
+    - env:
+        NEEDED: ${{ needs.changes.outputs.swift }}
+        PASSED: ${{ needs.mac-all-gone.outputs.passed }}
+        FAILED: ${{ needs.mac-all-gone.outputs.failed }}
+      run: 'echo "needed: $NEEDED, passed: $PASSED, failed: $FAILED"
+
+        [ "$NEEDED" = false ] || { [ "$PASSED" = true ] && [ "$FAILED" != true ];
+        }
+
+        '
+  mac-both-ok:
+    needs: changes
+    if: needs.changes.outputs.swift == 'true'
+    continue-on-error: true
+    outputs: *id001
+    strategy:
+      fail-fast: false
+      matrix:
+        kind:
+        - ok
+        - ok2
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
     steps:
-      - uses: actions/checkout@v5
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-      - run: xcodebuild -version
-      - uses: jdx/mise-action@v5
-      - run: mise run check
-        timeout-minutes: 20
-  macos-15-intel-1:
-    runs-on: macos-15-intel
-    timeout-minutes: 30
+    - run: case ${{ matrix.kind }} in ok*) ;; bad) exit 1;; gone*) sleep 200;; esac
+    - *id002
+    - *id003
+  verdict-both-ok:
+    needs:
+    - changes
+    - mac-both-ok
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-      - run: xcodebuild -version
-      - uses: jdx/mise-action@v5
-      - run: mise run check
-        timeout-minutes: 20
-  macos-15-intel-2:
-    needs: macos-15-intel-1
-    if: always() && needs.macos-15-intel-1.result == 'cancelled'
-    runs-on: macos-15-intel
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v5
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-      - run: xcodebuild -version
-      - uses: jdx/mise-action@v5
-      - run: mise run check
-        timeout-minutes: 20
-  macos-15-intel-3:
-    needs: macos-15-intel-2
-    if: always() && needs.macos-15-intel-2.result == 'cancelled'
-    runs-on: macos-15-intel
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v5
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-      - run: xcodebuild -version
-      - uses: jdx/mise-action@v5
-      - run: mise run check
-        timeout-minutes: 20
-  macos-15-intel-4:
-    needs: macos-15-intel-3
-    if: always() && needs.macos-15-intel-3.result == 'cancelled'
-    runs-on: macos-15-intel
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v5
-      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-      - run: xcodebuild -version
-      - uses: jdx/mise-action@v5
-      - run: mise run check
-        timeout-minutes: 20
+    - env:
+        NEEDED: ${{ needs.changes.outputs.swift }}
+        PASSED: ${{ needs.mac-both-ok.outputs.passed }}
+        FAILED: ${{ needs.mac-both-ok.outputs.failed }}
+      run: 'echo "needed: $NEEDED, passed: $PASSED, failed: $FAILED"
+
+        [ "$NEEDED" = false ] || { [ "$PASSED" = true ] && [ "$FAILED" != true ];
+        }
+
+        '
