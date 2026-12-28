@@ -1,0 +1,141 @@
+name: E2E
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# One job for each platform, since each needs a machine of its own. All run the same command as at home.
+jobs:
+  # A device is only asked for when something on it has changed. GitHub is often short of Macs.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ios: ${{ steps.look.outputs.ios }}
+      android: ${{ steps.look.outputs.android }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - id: look
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          changed() { # platform, then what it is made of
+            platform=$1; shift
+            if git cat-file -e "$BASE^{commit}" 2>/dev/null && git diff --quiet "$BASE...HEAD" -- "$@" .github/workflows/e2e.yml E2E ':!E2E/*.md' ':!E2E/web' ':!E2E/tests/web'; then answer=false; else answer=true; fi
+            echo "$platform=$answer" | tee -a "$GITHUB_OUTPUT"
+          }
+          changed ios Sources Examples Package.swift ':!E2E/android'
+          changed android plugins/mu-design-system/skills/mu-design-system/assets/android ':!E2E/ios' ':!E2E/tests/ios'
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: E2E/package-lock.json }
+      - run: npm ci && npx e2e-web install chromium --with-deps
+        working-directory: E2E
+      - run: E2E/run.sh web --reporter list,markdown
+      - if: ${{ !cancelled() }}
+        run: cat E2E/.e2e/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with: { name: e2e-web, path: E2E/.e2e, include-hidden-files: true }
+
+  # Three pools of Macs. GitHub cancels a job that gets no Mac within 15 minutes. The job "ios" below has the verdict.
+  mac:
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
+    continue-on-error: true
+    outputs:
+      passed: ${{ steps.passed.outputs.passed }}
+      failed: ${{ steps.failed.outputs.failed }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      # macos-15 starts with an older Xcode.
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: E2E/package-lock.json }
+      # What drives the simulator is built on the first run, which takes minutes.
+      - uses: actions/cache@v5
+        with:
+          path: ~/.agent-device/apple-runner/derived
+          key: agent-device-${{ matrix.os }}-${{ hashFiles('E2E/package-lock.json') }}
+      - run: E2E/run.sh ios --reporter list,markdown
+      - id: passed
+        run: echo passed=true >> "$GITHUB_OUTPUT"
+      - id: failed
+        if: failure()
+        run: |
+          echo failed=true >> "$GITHUB_OUTPUT"
+          cat E2E/.e2e/results/*/trace.md
+      - if: ${{ !cancelled() }}
+        run: cat E2E/.e2e/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with: { name: 'e2e-${{ matrix.os }}', path: E2E/.e2e, include-hidden-files: true }
+
+  # Passes when a Mac has run the tests and none found fault. No Mac at all is a failure, since nothing was tested.
+  ios:
+    needs: [changes, mac]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          NEEDED: ${{ needs.changes.outputs.ios }}
+          PASSED: ${{ needs.mac.outputs.passed }}
+          FAILED: ${{ needs.mac.outputs.failed }}
+        run: |
+          echo "needed: $NEEDED, passed: $PASSED, failed: $FAILED"
+          [ "$NEEDED" = false ] || { [ "$PASSED" = true ] && [ "$FAILED" != true ]; }
+
+  android:
+    needs: changes
+    if: needs.changes.outputs.android == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: E2E/package-lock.json }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - name: Start an emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          image="system-images;android-36;google_apis;x86_64"
+          sdkmanager --install emulator "$image" < /dev/null > sdkmanager.log || { cat sdkmanager.log; exit 1; }
+          avdmanager create avd --name e2e --package "$image" --device pixel_7 < /dev/null
+          nohup emulator -avd e2e -cores 4 -memory 4096 -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim > emulator.log 2>&1 &
+          timeout 300 adb wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 1; done'
+          # Its own screens are slow at first. What the system says about that would lie over the parts.
+          adb shell settings put global hide_error_dialogs 1
+          for scale in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $scale 0; done
+      - run: E2E/run.sh android --reporter list,markdown
+      - if: ${{ failure() }}
+        run: tail -50 emulator.log; cat E2E/.e2e/results/*/trace.md
+      - if: ${{ !cancelled() }}
+        run: cat E2E/.e2e/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with: { name: e2e-android, path: E2E/.e2e, include-hidden-files: true }
