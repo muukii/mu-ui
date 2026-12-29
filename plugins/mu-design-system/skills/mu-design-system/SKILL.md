@@ -7,6 +7,7 @@ description: >-
   user names MuDesignSystem or Mu's design system, when the project already uses its files (DS.Colors,
   ActionButtonKind, `import MuUI`, tokens.js with tintColor), or when a found UI should be brought to its look.
   Not for UI in general, or for a project with a design system of its own.
+license: MIT, in LICENSE.txt. The files in assets/web/vendor are Apache-2.0.
 metadata:
   source: https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa
   page-version: "1798543924-74c8"

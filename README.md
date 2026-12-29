@@ -92,3 +92,9 @@ https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/llm
 | Values, meanings, rules, the web version | On the page. `Generated`, `plugins/mu-design-system` and `Website` are made from it |
 | What the parts have to do, on every platform | [E2E](E2E) |
 | Swift parts and examples | Here, in `Sources/MuUI` and `Examples`. The page and the skill get a copy |
+
+## Licence
+
+[MIT](LICENSE). Two things in this repository keep the licence of the people who made them, Apache-2.0:
+Vercel's [UI SDK](plugins/mu-design-system/skills/mu-design-system/assets/web/vendor), which the web parts run on,
+and the Gradle wrapper in [E2E/android](E2E/android).
