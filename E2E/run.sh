@@ -49,21 +49,18 @@ case $platform in
   android)
     (cd android && ./gradlew --quiet :app:assembleDebug)
     adb="${ANDROID_HOME:?Set it to the Android SDK}/platform-tools/adb"
-    # The tests take a name too, as in "Pixel 7". adb knows only serials.
+    # The tests take the name of an emulator too, as in "Pixel 7". adb knows only serials.
     if [ "$device" ]; then
       plain() { tr -d '\r' | tr '_A-Z' ' a-z'; }
       ANDROID_SERIAL=
-      for serial in $("$adb" devices | awk '$2 == "device" { print $1 }'); do
-        case $serial in
-          emulator-*) called=$("$adb" -s "$serial" emu avd name | head -1) ;;
-          *) called=$("$adb" -s "$serial" shell getprop ro.product.model) ;;
-        esac
+      for serial in $("$adb" devices | awk '/^emulator-/ && $2 == "device" { print $1 }'); do
+        called=$("$adb" -s "$serial" emu avd name | head -1)
         if [ "$serial" = "$device" ] || [ "$(echo "$called" | plain)" = "$(echo "$device" | plain)" ]; then
           ANDROID_SERIAL=$serial
           break
         fi
       done
-      [ "$ANDROID_SERIAL" ] || { echo "$device is not running. These are:" >&2; "$adb" devices >&2; exit 2; }
+      [ "$ANDROID_SERIAL" ] || { echo "No running emulator is called $device. These are here:" >&2; "$adb" devices >&2; exit 2; }
       export ANDROID_SERIAL
       set -- "$@" --device "$ANDROID_SERIAL"
     fi
