@@ -4,32 +4,11 @@
 set -eu
 out=$(mkdir -p "$1" && cd "$1" && pwd)
 cd "$(dirname "$0")/.."
-bundle=app.muukii.mu-ui.gallery
-
-sdk=$(xcrun --sdk iphonesimulator --show-sdk-path)
-arch=$(uname -m)
-swift build --product MuUIGallery --sdk "$sdk" --triple "$arch-apple-ios17.0-simulator" --scratch-path .build/simulator
-binary=$(swift build --product MuUIGallery --sdk "$sdk" --triple "$arch-apple-ios17.0-simulator" --scratch-path .build/simulator --show-bin-path)/MuUIGallery
-
-app=.build/MuUIGallery.app
-rm -rf "$app" && mkdir -p "$app" && cp "$binary" "$app/"
-cat > "$app/Info.plist" <<P
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict>
-  <key>CFBundleIdentifier</key><string>$bundle</string>
-  <key>CFBundleExecutable</key><string>MuUIGallery</string>
-  <key>CFBundleName</key><string>MuUI</string>
-  <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>1.0</string>
-  <key>CFBundleVersion</key><string>1</string>
-  <key>MinimumOSVersion</key><string>17.0</string>
-  <key>UIDeviceFamily</key><array><integer>1</integer></array>
-  <key>UILaunchScreen</key><dict/>
-  <key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict>
-</dict></plist>
-P
-codesign --force --sign - "$app"
+mise exec -- tuist generate --path Gallery --no-open
+xcodebuild -quiet -workspace Gallery/MuUIGallery.xcworkspace -scheme MuUIGallery \
+  -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath .build/gallery build
+app=.build/gallery/Build/Products/Debug-iphonesimulator/MuUIGallery.app
+bundle=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
 
 # A simulator of its own, taken away at the end, so that no setting of yours changes.
 # simctl does not promise an order. Prefer the newest Pro, then its newest available iOS.

@@ -14,6 +14,7 @@ public struct CodeBlock: View {
   private let code: String
   private let tone: Tone
 
+  @Environment(\.dynamicTypeSize) private var textSize
   @State private var copies = 0
   @State private var isCopied = false
 
@@ -26,7 +27,9 @@ public struct CodeBlock: View {
   public var body: some View {
     VStack(spacing: DS.Space.s12) {
       ViewThatFits(in: .horizontal) {
-        HStack(spacing: DS.Space.s16) { head }
+        if !textSize.isAccessibilitySize {
+          HStack(spacing: DS.Space.s16) { head }
+        }
         VStack(alignment: .leading, spacing: DS.Space.s8) { head }
       }
       ScrollView([.horizontal, .vertical]) {
