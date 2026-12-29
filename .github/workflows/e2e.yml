@@ -131,7 +131,7 @@ jobs:
           # Its own screens are slow at first. What the system says about that would lie over the parts.
           adb shell settings put global hide_error_dialogs 1
           for scale in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $scale 0; done
-      - run: E2E/run.sh android --reporter list,markdown
+      - run: E2E/run.sh android --device e2e --reporter list,markdown
       - if: ${{ failure() }}
         run: tail -50 emulator.log; cat E2E/.e2e/android/results/*/trace.md
       - if: ${{ !cancelled() }}

@@ -2,7 +2,7 @@
 # E2E/run.sh <web|ios|android> [options of `e2e run`]: builds the parts for one platform and runs its tests.
 #   web      needs Node
 #   ios      needs a Mac with Xcode 26; makes a simulator of its own, "MuUI E2E", and keeps it
-#   android  needs the Android SDK and a running emulator; with more than one, --device takes its serial
+#   android  needs the Android SDK and a running emulator; with more than one, say --device and its name or serial
 set -eu
 platform=${1:?Say web, ios or android}
 shift
@@ -49,7 +49,24 @@ case $platform in
   android)
     (cd android && ./gradlew --quiet :app:assembleDebug)
     adb="${ANDROID_HOME:?Set it to the Android SDK}/platform-tools/adb"
-    [ -z "$device" ] || export ANDROID_SERIAL="$device"
+    # The tests take a name too, as in "Pixel 7". adb knows only serials.
+    if [ "$device" ]; then
+      plain() { tr -d '\r' | tr '_A-Z' ' a-z'; }
+      ANDROID_SERIAL=
+      for serial in $("$adb" devices | awk '$2 == "device" { print $1 }'); do
+        case $serial in
+          emulator-*) called=$("$adb" -s "$serial" emu avd name | head -1) ;;
+          *) called=$("$adb" -s "$serial" shell getprop ro.product.model) ;;
+        esac
+        if [ "$serial" = "$device" ] || [ "$(echo "$called" | plain)" = "$(echo "$device" | plain)" ]; then
+          ANDROID_SERIAL=$serial
+          break
+        fi
+      done
+      [ "$ANDROID_SERIAL" ] || { echo "$device is not running. These are:" >&2; "$adb" devices >&2; exit 2; }
+      export ANDROID_SERIAL
+      set -- "$@" --device "$ANDROID_SERIAL"
+    fi
     "$adb" wait-for-device shell 'while [ -z "$(getprop sys.boot_completed)" ]; do sleep 1; done'
     "$adb" install -r android/app/build/outputs/apk/debug/app-debug.apk
     ;;
