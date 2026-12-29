@@ -8,7 +8,7 @@ the web, so that Claude builds with them in any project.
 /plugin install mu-design-system@fluid-skill
 ```
 
-The plugin is made here. For now the marketplace of FluidGroup/fluid-skill holds a copy of its own, which can be older.
+The plugin is made here. The marketplace of FluidGroup/fluid-skill lists it and takes it from muukii/mu-ui, so an install gives the version on main.
 
 Without installing anything, give an AI this address. It holds the procedure and a link to every
 other file:
