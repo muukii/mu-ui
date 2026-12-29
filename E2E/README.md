@@ -25,7 +25,7 @@ newer, or 22.22.3 on Node 22.
 
 On GitHub a pull request runs the web, and the simulator and the emulator when something on them has changed. Each
 job's summary lists its tests. A failed one leaves a trace with the screen at that moment, in the job's artifact or
-in `E2E/.e2e`.
+in `E2E/.e2e/<platform>`.
 
 No test asks an AI, so none needs a key.
 

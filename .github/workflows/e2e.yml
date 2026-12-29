@@ -46,10 +46,10 @@ jobs:
         working-directory: E2E
       - run: E2E/run.sh web --reporter list,markdown
       - if: ${{ !cancelled() }}
-        run: cat E2E/.e2e/summary.md >> "$GITHUB_STEP_SUMMARY"
+        run: cat E2E/.e2e/web/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
-        with: { name: e2e-web, path: E2E/.e2e, include-hidden-files: true }
+        with: { name: e2e-web, path: E2E/.e2e/web, include-hidden-files: true }
 
   # Three pools of Macs. GitHub cancels a job that gets no Mac within 15 minutes. The job "ios" below has the verdict.
   mac:
@@ -83,12 +83,12 @@ jobs:
         if: failure()
         run: |
           echo failed=true >> "$GITHUB_OUTPUT"
-          cat E2E/.e2e/results/*/trace.md
+          cat E2E/.e2e/ios/results/*/trace.md
       - if: ${{ !cancelled() }}
-        run: cat E2E/.e2e/summary.md >> "$GITHUB_STEP_SUMMARY"
+        run: cat E2E/.e2e/ios/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
-        with: { name: 'e2e-${{ matrix.os }}', path: E2E/.e2e, include-hidden-files: true }
+        with: { name: 'e2e-${{ matrix.os }}', path: E2E/.e2e/ios, include-hidden-files: true }
 
   # Passes when a Mac has run the tests and none found fault. No Mac at all is a failure, since nothing was tested.
   ios:
@@ -133,9 +133,9 @@ jobs:
           for scale in window_animation_scale transition_animation_scale animator_duration_scale; do adb shell settings put global $scale 0; done
       - run: E2E/run.sh android --reporter list,markdown
       - if: ${{ failure() }}
-        run: tail -50 emulator.log; cat E2E/.e2e/results/*/trace.md
+        run: tail -50 emulator.log; cat E2E/.e2e/android/results/*/trace.md
       - if: ${{ !cancelled() }}
-        run: cat E2E/.e2e/summary.md >> "$GITHUB_STEP_SUMMARY"
+        run: cat E2E/.e2e/android/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
-        with: { name: e2e-android, path: E2E/.e2e, include-hidden-files: true }
+        with: { name: e2e-android, path: E2E/.e2e/android, include-hidden-files: true }
