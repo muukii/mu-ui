@@ -112,6 +112,7 @@
 .gr-sheet { ${set(steps.single)} position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template-columns: repeat(var(--gr-columns), minmax(0, 1fr)); gap: ${between}px var(--gr-gutter); max-width: ${rem(width)}; margin-inline: auto; padding-inline: var(--gr-margin); }
 .gr-sheet[data-rows] { max-width: none; padding-block: var(--gr-margin); row-gap: var(--s16); }
 .gr-cell { min-width: 0; overflow-wrap: break-word; }
+@container mu-grid (width < ${rem(steps.compact.from)}) { .gr-cell { hyphens: auto; } }
 /* Letters of different sizes meet at the height of their capitals, and end on the line they stand on, not at the edge of their lines. */
 :where(.gr-cell > :is(p, h1, h2, h3, h4, h5, h6)) { margin: 0; }
 .gr-cell > :is(p, h1, h2, h3, h4, h5, h6):first-child { text-box: trim-start cap alphabetic; } .gr-cell > :is(p, h1, h2, h3, h4, h5, h6):last-child { text-box: trim-end cap alphabetic; } .gr-cell > :is(p, h1, h2, h3, h4, h5, h6):only-child { text-box: trim-both cap alphabetic; }
