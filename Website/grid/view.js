@@ -23,9 +23,9 @@
   const sheet = () => Grid.create({ rows: ROWS, ratio: ["4 / 5", "16 / 10", "16 / 10"], cells: [
     cell("label", say("gs-label", "Loaf"), { start: 1, row: 1 }),
     cell("label", say("gs-label", "Issue 4"), { span: [2, 2, 2], start: [3, 3, 5], row: 1 }),
-    cell("label", say("gs-label", "Notes for patient bakers"), { start: [1, 5, 7], row: [7, 1, 1] }),
-    cell("label", say("gs-label", "Winter"), { start: [1, 7, 10], row: [8, 1, 1] }),
-    cell("title", say("gs-cover", "Slow bread", "h3"), { start: 1, row: 2, rows: [2, 4, 4], hang: true }),
+    cell("label", say("gs-label", "Notes for patient bakers"), { start: [1, 5, 7], row: [2, 1, 1] }),
+    cell("label", say("gs-label", "Winter"), { start: [3, 7, 10], row: [2, 1, 1] }),
+    cell("title", say("gs-cover", "Slow bread", "h3"), { start: 1, row: [3, 2, 2], rows: [2, 4, 4], hang: true }),
     cell("label", say("gs-label", "Method"), { span: [1, 2, 3], start: 1, row: [5, 7, 7] }),
     cell("note", say("gs-note", "Mix in the evening, then sleep. Most of the work is done by morning, and none of it by you."), { span: [3, 4, 3], start: [2, 3, 4], row: [5, 7, 7], rows: 2 }),
     cell("picture", picture("A loaf with three cuts"), { span: [2, 2, 3], start: [3, 7, 10], row: 7, rows: 2 }),

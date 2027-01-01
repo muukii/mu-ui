@@ -104,7 +104,7 @@
     const wide = WIDE.map((name) => `@container mu-grid (min-width: ${rem(steps[name].from)}) {
   .gr-sheet { ${set(steps[name])} }
   .gr-sheet > .gr-cell { grid-column: var(--gr-start-${name}) / span var(--gr-span-${name}); }
-  .gr-sheet[data-rows] { aspect-ratio: var(--gr-ratio-${name}, auto); grid-template-rows: repeat(var(--gr-rows), minmax(auto, 1fr)); row-gap: var(--gr-gutter); }
+  .gr-sheet[data-rows] { aspect-ratio: var(--gr-ratio-${name}, auto); grid-template-rows: repeat(var(--gr-rows), minmax(min-content, 1fr)); row-gap: var(--gr-gutter); }
   .gr-sheet[data-rows] > .gr-cell { grid-row: var(--gr-row-${name}) / span var(--gr-rows-${name}); align-self: var(--gr-align-${name}); }
   .gr-lines:not(.gr-rows) > i:nth-child(-n + ${steps[name].columns}) { display: block; }
 }`);

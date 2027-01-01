@@ -99,6 +99,16 @@
       grid.style.width = "100%";
       return [grid];
     },
+    sheet() {
+      const at = (row, rows, more) => ({ row, rows, start: 1, span: 4, ...more });
+      const sheet = Grid.create({ rows: 8, ratio: "4 / 5", cells: [
+        { ...at(1, 2), content: el("p", "Bread") },
+        { ...at(5, 2), content: el("p", "Mix in the evening, then sleep.") },
+        { ...at(7, 2), content: el("p", "Winter") },
+      ] }).element;
+      sheet.style.width = "100%";
+      return [sheet];
+    },
     "reveal-capsule": () => [RevealCapsule.create({ label: "Scroll to tab", icon: '<circle cx="8" cy="8" r="5"/>', onPress: () => say("Scroll to tab") }).element, answer],
   };
 
