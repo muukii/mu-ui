@@ -65,6 +65,30 @@ public enum ControlPlace: Sendable {
   }
 }
 
+/// What something is on a `ColumnGrid`. That decides how many columns it takes.
+public enum GridCell: Sendable {
+  /// The one large thing. What it leaves free stays free.
+  case title
+  /// Text that is read from start to end, 45 to 80 letters to a line.
+  case reading
+  /// Something to look at.
+  case picture
+  /// A few lines of small text.
+  case note
+  /// A name, a date, a figure: a line or two.
+  case label
+
+  public var span: GridColumns {
+    switch self {
+    case .title: GridColumns(4, 8, 12)
+    case .reading: GridColumns(4, 6, 6)
+    case .picture: GridColumns(4, 4, 6)
+    case .note: GridColumns(4, 4, 3)
+    case .label: GridColumns(2, 2, 3)
+    }
+  }
+}
+
 extension DS {
   /// Colours by what they say. The ones that follow the tint are in `DS.Tint`, by the same meanings:
   /// emphasis is `\.tintColor`.

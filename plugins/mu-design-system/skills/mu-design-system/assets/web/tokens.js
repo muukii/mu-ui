@@ -180,11 +180,12 @@
   // Sizes are [least, most] points between 390 and 1120 points of room, not of window.
   const page = {
     type: {
+      cover: [600, [56, 128], 1, "One or two words on a sheet, see Grid"],
       hero: [600, [42, 64], 1.06, "The first sentence of a page"],
       statement: [600, [31, 46], 1.09, "One thing at a time"],
       aside: [600, [26, 30], 1.2, "Beside figures and questions"],
     },
-    tracking: -0.022, // of the size, for all three
+    tracking: -0.022, // of the size, for all four
     width: 1120,
     gap: [96, 160], // between two parts
     corner: 40, // of a large panel
@@ -193,6 +194,22 @@
     arrive: { duration: 0.6, bounce: 0, push: 3, way: 24, step: 70 }, // way in points, step in ms from one to the next
   };
   const roomy = ([least, most]) => { const per = (most - least) / 730; return `clamp(${rem(least)}, ${rem(least - per * 390)} + ${+(per * 100).toFixed(2)}cqi, ${rem(most)})`; };
+
+  // The columns a page stands on: four fields, each divided further when there is more room. `from` is the
+  // room a step begins at, its margins included, in points at the normal text size. The room is counted in
+  // the reader's text size, so larger text leads to the step below just as a smaller window does.
+  const grid = {
+    steps: {
+      single: { from: 0, columns: 1, margin: 16, gutter: 8 },
+      compact: { from: 288, columns: 4, margin: 16, gutter: 8 },
+      medium: { from: 600, columns: 8, margin: 24, gutter: 12 },
+      expanded: { from: 840, columns: 12, margin: 32, gutter: 16 },
+    },
+    fields: 4,
+    between: 32, // from one row of things to the next, on a page that scrolls
+    rows: 8, // of a sheet, whose height is set
+    width: 1184, // at most; from there on the margins grow. Inside it is as wide as a landing page
+  };
 
   // The least width of the buttons and segments this system draws itself, in heights: on iOS the system's own
   // width stays. Not a rule for shapes:
@@ -291,6 +308,26 @@ ${Object.entries(corner).filter(([, [radius]]) => radius !== Infinity).map(([nam
     /// From iOS 26, \`.containerShape(_:)\` on the outer view and \`ConcentricRectangle\` inside do this.
     public static func concentric(in outer: CGFloat, gap: CGFloat, least: CGFloat = mark) -> CGFloat {
       max(outer - gap, least)
+    }
+  }
+
+  /// The columns a page stands on: four fields, each divided further when there is more room.
+  /// \`ColumnGrid\` uses them. Larger text leads to the step below, as a smaller window does.
+  public enum Grid: Int, CaseIterable, Sendable {
+    case ${Object.keys(grid.steps).join(", ")}
+
+${[["from", "CGFloat", "The room it begins at, margins included, at the normal text size."], ["columns", "Int", ""], ["margin", "CGFloat", "Where the system gives no margin of its own."], ["gutter", "CGFloat", "Between two columns."]].map(([name, kind, note]) => `${note ? `    /// ${note}\n` : ""}    public var ${name}: ${kind} {
+      switch self {
+${Object.entries(grid.steps).map(([step, set]) => `      case .${step}: ${set[name]}`).join("\n")}
+      }
+    }`).join("\n")}
+
+    /// From one row of things to the next.
+    public static let between: CGFloat = ${grid.between}
+
+    /// The step for this much room between the margins. \`scale\` is the reader's text size, 1 when it is normal.
+    public static func fitting(_ width: CGFloat, scale: CGFloat = 1) -> Grid {
+      allCases.last { width + 2 * $0.margin >= $0.from * scale } ?? .single
     }
   }
 
@@ -455,5 +492,5 @@ extension Color {
 `;
   }
 
-  return { tintColor, tints, color, more, derived, derive, constants: { FLIP, FLIP_MORE, FILL, INK, INK_MORE, DEEP, GOLD, lightness }, type, sizeCSS, page, roomy, icon, space, corner, rounded, concentric, capsuleRatio, avoid, height, motion, css, swift, dash };
+  return { tintColor, tints, color, more, derived, derive, constants: { FLIP, FLIP_MORE, FILL, INK, INK_MORE, DEEP, GOLD, lightness }, type, sizeCSS, page, roomy, grid, icon, space, corner, rounded, concentric, capsuleRatio, avoid, height, motion, css, swift, dash };
 });

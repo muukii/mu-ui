@@ -26,6 +26,8 @@ A page that presents one app, made of the same colours, corners and springs as t
 
 Only for pages like this. It follows the room a part has, and the reader's text size.
 
+cover: 56 to 128 pt, 600, leading 1. One or two words on a sheet, see Grid
+
 hero: 42 to 64 pt, 600, leading 1.06. The first sentence of a page
 
 statement: 31 to 46 pt, 600, leading 1.09. One thing at a time

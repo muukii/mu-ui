@@ -136,8 +136,9 @@ Made of: Statement
 
 ## The rest
 
-A page that loads everything, a sample landing page, the licence of the bundle, and the markup of each part in short.
+The grid, a page that loads everything, a sample landing page, the licence of the bundle, and the markup of each part in short.
 
+- https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/Grid.html
 - https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/SearchField.html
 - https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/SegmentedControl.html
 - https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/ActionButton.html
@@ -159,6 +160,7 @@ A page that loads everything, a sample landing page, the licence of the bundle, 
 - https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/Questions.html
 - https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/ClosingSection.html
 - https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/skills/mu-design-system/assets/web/snippets/SiteFooter.html
+- https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/skills/mu-design-system/assets/web/grid/Grid.js
 - https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/skills/mu-design-system/assets/web/sample.js
 - https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/skills/mu-design-system/assets/web/sample.css
 - https://raw.githubusercontent.com/muukii/mu-ui/main/plugins/mu-design-system/skills/mu-design-system/assets/web/vendor/ui-sdk-license.txt

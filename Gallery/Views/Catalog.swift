@@ -121,7 +121,7 @@ enum FoundationSection: String, CaseIterable {
     case .colour: "DS.Colors DS.Tint tintColor color colours colors fill ink soft onFloat float rim edge ground surface lift line recede palette hex 色 配色"
     case .roles: "DS.Meaning semantic color textSecondary textReceding background containerInner control selection separator comparison focus disabled onDisabled onOver 色 意味 用途 背景 区切り"
     case .type: "DS.Fonts typography display title heading strong body small control label text フォント 文字 書体"
-    case .sizes: "DS.Space spacing s4 s8 s12 s16 s24 s32 s48 s64 DS.Corner radius mark medium card DS.Height compact regular large 余白 角丸 サイズ 高さ"
+    case .sizes: "DS.Space spacing s4 s8 s12 s16 s24 s32 s48 s64 DS.Corner radius mark medium card DS.Height compact regular large DS.Grid columns gutter グリッド 余白 角丸 サイズ 高さ"
     case .motion: "DS.Motion animation spring open close press アニメーション 動き"
     }
     return (rawValue + " " + keywords).matchesTerms(in: query)

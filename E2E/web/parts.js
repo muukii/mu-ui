@@ -86,6 +86,19 @@
       });
       return [bar.element, place];
     },
+    // Only on the web for now: what is checked is where things lie, and the package has its own tests for that.
+    grid() {
+      const cell = (meaning, name, more) => ({ ...Semantics.cell(meaning), ...more, content: el("p", name) });
+      const grid = Grid.create({ lines: true, cells: [
+        cell("label", "Essay"),
+        cell("title", "Time is the fifth ingredient", { span: [4, 8, 9], start: [1, 1, 4] }),
+        cell("note", "Written in a cold kitchen.", { start: 1 }),
+        cell("reading", "A dough that is hurried tastes of flour.", { start: [1, 1, 4] }),
+        cell("label", "Flour", { start: 1 }), ...["Water", "Starter", "Salt"].map((name) => cell("label", name)),
+      ] }).element;
+      grid.style.width = "100%";
+      return [grid];
+    },
     "reveal-capsule": () => [RevealCapsule.create({ label: "Scroll to tab", icon: '<circle cx="8" cy="8" r="5"/>', onPress: () => say("Scroll to tab") }).element, answer],
   };
 

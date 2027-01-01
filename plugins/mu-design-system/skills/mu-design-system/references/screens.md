@@ -32,3 +32,7 @@ Start from the situation. When nothing fits, use nothing, or the system's own pa
 | One action while content moves under it | Button, in the place over | The action belongs to one item: put it on that item |
 | A small control whose name is needed once | Hover capsule | Used with a finger: a button with its label in sight |
 | A wait of less than a second | Nothing | Longer: what is being done, in the shape of what will come |
+
+## Side by side
+
+As soon as things of different widths stand beside each other, they stand on the same columns. A list, a form or one column of text needs only the system's margin. The columns, and what takes how many, are under Grid.

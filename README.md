@@ -26,13 +26,14 @@ iOS 17 or macOS 14. Building needs Xcode 26.
 
 | In `MuUI` | What it is |
 | --- | --- |
-| `DS` | Values: `Colors`, `Meaning`, `Fonts`, `Space`, `Corner`, `Height`, `Motion`, and `Tint`, the colours worked out from the tint |
+| `DS` | Values: `Colors`, `Meaning`, `Fonts`, `Space`, `Corner`, `Grid`, `Height`, `Motion`, and `Tint`, the colours worked out from the tint |
 | `.tintColor(_:)` | The one colour, for a view and everything inside it |
 | `ActionButton`, `.actionButton(_:size:shape:)` | The system's button, told what it means or how it looks |
 | `.segments()` | The system's segmented picker, a menu at the largest text sizes |
 | `FilterChips` | The system's toggles in a row, one on at a time |
 | `ColorCapsules` | A row of colours, the chosen one a capsule |
 | `Card`, `CodeBlock`, `RevealCapsule` | Parts that iOS does not have |
+| `ColumnGrid`, `.onGrid(_:from:)` | 4, 8 or 12 columns by the room, for things of different widths side by side |
 
 Search, tabs, sidebar, table and alert are the system's own, so there is nothing to import.
 [Examples](Examples) shows them next to `MuUI`.

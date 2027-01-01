@@ -35,7 +35,7 @@
   ];
 
   function type() {
-    const sample = { hero: "Say it in one sentence.", statement: "Then one thing at a time.", aside: "And smaller beside a figure." };
+    const sample = { cover: "Slow bread", hero: "Say it in one sentence.", statement: "Then one thing at a time.", aside: "And smaller beside a figure." };
     return h("div", { className: "page-type" }, ...Object.entries(Tokens.page.type).map(([name, [weight, [least, most], leading, use]]) => h("div", {},
       h("p", { style: `font:var(--page-${name});letter-spacing:var(--page-tracking)` }, sample[name]),
       h("p", { className: "key-line" }, `${name}: ${least} to ${most} pt, ${weight}, leading ${leading}. ${use}`))));
