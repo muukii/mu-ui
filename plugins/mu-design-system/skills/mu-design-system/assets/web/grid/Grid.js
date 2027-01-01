@@ -67,14 +67,16 @@
   /**
    * Large letters have room on their left that grows with them, so they seem to stand in from the column.
    * Takes that room off, for the first letter, as a share of the size, so that it holds when the size changes.
+   * It is read from the drawn letter: Safari's engine gives no figure for it.
    */
   function hang(node) {
     const words = node.firstElementChild ?? node, style = getComputedStyle(words), size = parseFloat(style.fontSize);
-    const pen = size && style.direction === "ltr" && document.createElement("canvas").getContext("2d");
+    const pen = size && style.direction === "ltr" && Object.assign(document.createElement("canvas"), { width: 300, height: 300 }).getContext("2d", { willReadFrequently: true });
     if (!pen) return;
-    pen.font = `${style.fontWeight} 100px ${style.fontFamily}`;
-    const room = -pen.measureText(words.textContent.trim()[0] ?? "").actualBoundingBoxLeft / 100;
-    words.style.marginInlineStart = `${(-room).toFixed(4)}em`;
+    pen.font = `${style.fontWeight} 200px ${style.fontFamily}`;
+    pen.fillText([...words.textContent.trim()][0] ?? "", 50, 220);
+    const { data } = pen.getImageData(0, 0, 300, 300), at = Array.from({ length: 300 }, (_, x) => x).findIndex((x) => { for (let i = x * 4 + 3; i < data.length; i += 1200) if (data[i] > 127) return true; return false; });
+    if (at >= 0) words.style.marginInlineStart = `${((50 - at) / 200).toFixed(4)}em`;
   }
   const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver((all) => {
     for (const { target } of all) { watch.unobserve(target); hang(target); } // once it is on the page and has its type
