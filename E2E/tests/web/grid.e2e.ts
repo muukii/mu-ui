@@ -33,4 +33,18 @@ describe("Grid on the web", () => {
     await browser.setViewport({ width: 438, height: 800 });
     await expect.poll(() => columns("200%")).toBe(1);
   });
+
+  test("a sheet grows with its words, and nothing runs into what is below", web, async ({ part, browser }) => {
+    await browser.setViewport({ width: 438, height: 800 });
+    await part.open("sheet");
+    // The sheet is 390 wide. The last number is the room between the note and what stands under it.
+    const measure = (words: number) => browser.evaluate((words: number) => {
+      const [, note, last] = [...document.querySelectorAll<HTMLElement>(".gr-cell")];
+      note.firstElementChild!.textContent = "Mix in the evening. ".repeat(words);
+      const sheet = document.querySelector(".gr-sheet")!.getBoundingClientRect();
+      return { taller: sheet.height > sheet.width * 1.25 + 1, clear: last.getBoundingClientRect().top >= note.firstElementChild!.getBoundingClientRect().bottom, inside: last.getBoundingClientRect().bottom <= sheet.bottom };
+    }, words);
+    await expect.poll(() => measure(1)).toEqual({ taller: false, clear: true, inside: true });
+    await expect.poll(() => measure(60)).toEqual({ taller: true, clear: true, inside: true });
+  });
 });
