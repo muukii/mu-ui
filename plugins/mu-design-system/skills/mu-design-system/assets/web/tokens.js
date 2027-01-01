@@ -260,7 +260,8 @@
       `--flip: ${FLIP}; --ink-light: ${INK[0]}; --ink-dark: ${INK[1]}; --over: ${OVER.nearer}; --over-end: ${OVER.ends[1]};`,
       "--outline: transparent;",
       `--capsule: ${capsuleRatio};`,
-      ...Object.entries(page.type).map(([name, [weight, size, leading]]) => `--page-${name}: ${weight} ${roomy(size)}/${leading} ${FAMILY};`),
+      // With very large text on a phone a cover would no longer fit: it stops where a word of six letters still does.
+      ...Object.entries(page.type).map(([name, [weight, size, leading]]) => `--page-${name}: ${weight} ${name === "cover" ? `min(${roomy(size)}, 22cqi)` : roomy(size)}/${leading} ${FAMILY};`),
       `--frame-rim: light-dark(${page.frame.rim.join(", ")}); --frame-body: light-dark(${page.frame.body.join(", ")});`,
       `--page-tracking: ${page.tracking}em; --page-width: ${rem(page.width)}; --page-gap: ${roomy(page.gap)};`,
     ];

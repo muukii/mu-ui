@@ -43,7 +43,7 @@ Say what a thing is, and it knows its columns. Set another number where the page
 
 - **Less room:** 12 columns become 8, then 4. The fields stay. A note of one field takes two, then all four; labels stand in pairs on a phone.
 - **Larger text:** The room is counted in the reader's text size. At 150% a window of 1200 pt has room for 800: it takes 8 columns, and nothing gets narrower than it can be read.
-- **Very large text on a phone:** One column. Everything takes the whole width, in the order it is read.
+- **Very large text on a phone:** One column. Everything takes the whole width, in the order it is read. The cover stops growing before a word breaks, other long words are hyphenated.
 - **A sheet with too many words:** It grows taller. Nothing is cut off, and nothing gets smaller to fit.
 - **More room than it needs:** From 1184 pt on the columns stop growing and the margins take the rest. A sheet fills the room it is given.
 - **Part of a page:** The columns follow the room the grid itself has, not the window. Beside a sidebar it takes the step that fits there.
@@ -73,7 +73,7 @@ The columns are the same everywhere. The margin belongs to the platform.
 | Columns and gutter | ColumnGrid, ours. For equal things in rows the system's LazyVGrid, for one row of them containerRelativeFrame | Compose's Grid with these columns and gaps, still experimental in 1.12. For equal things LazyVerticalGrid | Grid, ours, on CSS grid |
 | Larger text | Dynamic Type, through ScaledMetric. At the accessibility sizes an iPhone has one column | sp. Divide the width by the font scale before choosing the step | rem |
 | Right to left | Leading and trailing | start and end | The columns begin at the right. The first letter is not moved |
-| Height of capitals | Not done: a row lines up by the top of its views | Not done | text-box, in current browsers. An older one lines up by the top of the lines |
+| Height of capitals | Not done: a row lines up by the top of its views | Not done | text-box. A browser without it lines up by the top of the lines |
 | Rows | Not in the package. A sheet is a picture or a page | Rows of the same Grid | For a sheet only |
 
 ## Properties
