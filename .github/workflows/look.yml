@@ -3,6 +3,7 @@ on: { push: { branches: [grid-look] } }
 permissions: { contents: write }
 jobs:
   look:
+    strategy: { fail-fast: false, matrix: { kind: [chromium, webkit] } }
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -10,7 +11,10 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 24 }
       - run: node Scripts/website.mjs _site
-      - run: mkdir look && cd look && npm init -y && npm i playwright && npx playwright install --with-deps chromium webkit && sudo apt-get install -y fonts-inter
-      - run: cp look.mjs look/ && (python3 -m http.server 8123 -d _site & ) && sleep 1 && node look/look.mjs
+      - run: mkdir look && cd look && npm init -y && npm i playwright
+      - if: matrix.kind == 'webkit'
+        run: cd look && npx playwright install --with-deps webkit
+      - run: mkdir -p ~/.fonts && cd look && fc-match system-ui
+      - run: cp look.mjs look/ && (python3 -m http.server 8123 -d _site & ) && sleep 1 && KIND=${{ matrix.kind }} node look/look.mjs
       - if: ${{ !cancelled() }}
-        run: cd look/out && git init -q -b grid-look-pictures && git add . && git -c user.name=look -c user.email=noreply@anthropic.com commit -qm pictures && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" grid-look-pictures
+        run: cd look/out && git init -q -b grid-look-pictures-${{ matrix.kind }} && git add . && git -c user.name=look -c user.email=noreply@anthropic.com commit -qm pictures && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" grid-look-pictures-${{ matrix.kind }}

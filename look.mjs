@@ -4,8 +4,8 @@ mkdirSync("look/out", { recursive: true });
 const shots = [
   ["desk", { width: 1440, height: 1000 }, {}], ["phone", { width: 390, height: 844 }, {}], ["tablet", { width: 820, height: 1100 }, {}],
 ];
-for (const [kind, engine] of [["chromium", chromium], ["webkit", webkit]]) {
-  const browser = await engine.launch();
+for (const [kind, engine] of [["chromium", chromium], ["webkit", webkit]].filter(([k]) => k === process.env.KIND)) {
+  const browser = await engine.launch(kind === "chromium" ? { channel: "chrome" } : {});
   await Promise.all(shots.flatMap(([name, viewport]) => ["light", "dark"].map(async (colorScheme) => {
     const page = await browser.newPage({ viewport, colorScheme, deviceScaleFactor: name === "phone" ? 2 : 1 });
     const errors = [];
