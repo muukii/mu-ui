@@ -25,7 +25,7 @@
   const rem = (points) => `${points / 16}rem`;
 
   const { properties, cell } = (() => {
-    const { define, choice, flag, number, list, part, other, NEEDED } = typeof Properties === "undefined" ? require("../properties.js") : Properties;
+    const { define, flag, number, list, part, other, NEEDED } = typeof Properties === "undefined" ? require("../properties.js") : Properties;
     return {
       properties: define("Grid", {
         rows: number(`Equal rows for a sheet whose height is set, usually ${ROWS}. None on a page that scrolls`, null, "look"),
@@ -38,9 +38,9 @@
         start: other("A column, per step", null, "The column it begins at. None: the next free one", "look"),
         row: other("A row, per step", null, "On a sheet: the row it begins at", "look"),
         rows: other("Rows, per step", 1, "On a sheet: how many it takes", "look"),
-        align: choice(["start", "end"], "start", "At the top of its rows or at the bottom"),
+        align: other("start or end, per step", "start", "On a sheet: at the top of its rows or at the bottom", "look"),
         hang: flag("For large words: the first letter itself meets the column, not the room beside it", "look"),
-        content: part("Any element, or words", NEEDED),
+        content: part("Words, an element, or several of them one under the other", NEEDED),
       }),
     };
   })();
@@ -51,15 +51,15 @@
   const stepFor = (room, text = 1) => NAMES.findLast((name) => room >= steps[name].from * text);
 
   function place(given) {
-    const { content, align, hang, ...rest } = cell.read(given);
-    const [span, start, row, rows] = ["span", "start", "row", "rows"].map((name) => per(rest[name]));
-    const node = el("div", "gr-cell", content);
+    const { content, hang, ...rest } = cell.read(given);
+    const [span, start, row, rows, align] = ["span", "start", "row", "rows", "align"].map((name) => per(rest[name]));
+    const node = el("div", "gr-cell", ...[content].flat().map((each) => (typeof each === "string" ? el("p", "", each) : each)));
     WIDE.forEach((name, i) => {
       const { columns } = steps[name], wide = Math.min(span[i], columns);
       if (start[i] && start[i] + wide - 1 > columns) throw new RangeError(`Grid: ${wide} columns from column ${start[i]} do not fit on ${columns} (${name})`);
-      for (const [key, value] of [["span", wide], ["start", start[i] ?? "auto"], ["row", row[i] ?? "auto"], ["rows", rows[i]]]) node.style.setProperty(`--gr-${key}-${name}`, String(value));
+      if (!["start", "end"].includes(align[i])) throw new TypeError(`Grid: align is start or end, not "${align[i]}"`);
+      for (const [key, value] of [["align", align[i] === "end" ? "end" : "stretch"], ["span", wide], ["start", start[i] ?? "auto"], ["row", row[i] ?? "auto"], ["rows", rows[i]]]) node.style.setProperty(`--gr-${key}-${name}`, String(value));
     });
-    if (align === "end") node.dataset.align = "end";
     if (hang) node.dataset.hang = "";
     return node;
   }
@@ -70,7 +70,7 @@
    * It is read from the drawn letter: Safari's engine gives no figure for it.
    */
   function hang(node) {
-    const words = node.firstElementChild ?? node, style = getComputedStyle(words), size = parseFloat(style.fontSize);
+    const words = node.firstElementChild, style = getComputedStyle(words), size = parseFloat(style.fontSize);
     const pen = size && style.direction === "ltr" && Object.assign(document.createElement("canvas"), { width: 300, height: 300 }).getContext("2d", { willReadFrequently: true });
     if (!pen) return;
     pen.font = `${style.fontWeight} 200px ${style.fontFamily}`;
@@ -105,13 +105,16 @@
   .gr-sheet { ${set(steps[name])} }
   .gr-sheet > .gr-cell { grid-column: var(--gr-start-${name}) / span var(--gr-span-${name}); }
   .gr-sheet[data-rows] { aspect-ratio: var(--gr-ratio-${name}, auto); grid-template-rows: repeat(var(--gr-rows), minmax(auto, 1fr)); row-gap: var(--gr-gutter); }
-  .gr-sheet[data-rows] > .gr-cell { grid-row: var(--gr-row-${name}) / span var(--gr-rows-${name}); }
+  .gr-sheet[data-rows] > .gr-cell { grid-row: var(--gr-row-${name}) / span var(--gr-rows-${name}); align-self: var(--gr-align-${name}); }
   .gr-lines:not(.gr-rows) > i:nth-child(-n + ${steps[name].columns}) { display: block; }
 }`);
     return `.gr { container: mu-grid / inline-size; }
 .gr-sheet { ${set(steps.single)} position: relative; isolation: isolate; box-sizing: border-box; display: grid; grid-template-columns: repeat(var(--gr-columns), minmax(0, 1fr)); gap: ${between}px var(--gr-gutter); max-width: ${rem(width)}; margin-inline: auto; padding-inline: var(--gr-margin); }
 .gr-sheet[data-rows] { max-width: none; padding-block: var(--gr-margin); row-gap: var(--s16); }
-.gr-cell { min-width: 0; } .gr-cell[data-align=end] { align-self: end; }
+.gr-cell { min-width: 0; overflow-wrap: break-word; }
+/* Letters of different sizes meet at the height of their capitals, and end on the line they stand on, not at the edge of their lines. */
+:where(.gr-cell > :is(p, h1, h2, h3, h4, h5, h6)) { margin: 0; }
+.gr-cell > :is(p, h1, h2, h3, h4, h5, h6):first-child { text-box: trim-start cap alphabetic; } .gr-cell > :is(p, h1, h2, h3, h4, h5, h6):last-child { text-box: trim-end cap alphabetic; } .gr-cell > :is(p, h1, h2, h3, h4, h5, h6):only-child { text-box: trim-both cap alphabetic; }
 .gr-lines { position: absolute; z-index: -1; inset: 0; display: grid; grid-template-columns: inherit; column-gap: inherit; max-width: inherit; padding-inline: var(--gr-margin); opacity: 0; pointer-events: none; transition: opacity .2s ease-out; }
 [data-lines] > .gr-sheet > .gr-lines { opacity: 1; }
 .gr-lines > i { display: none; background: color-mix(in srgb, var(--color-emphasis-text) 10%, transparent); } .gr-lines > i:first-child { display: block; }

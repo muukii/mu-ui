@@ -26,20 +26,20 @@
     cell("label", say("gs-label", "Notes for patient bakers"), { start: [1, 5, 7], row: [7, 1, 1] }),
     cell("label", say("gs-label", "Winter"), { start: [1, 7, 10], row: [8, 1, 1] }),
     cell("title", say("gs-cover", "Slow bread", "h3"), { start: 1, row: 2, rows: [2, 4, 4], hang: true }),
-    cell("label", say("gs-label", "Method"), { start: 1, row: [4, 7, 7] }),
+    cell("label", say("gs-label", "Method"), { start: 1, row: [4, 7, 7], align: ["end", "start", "start"] }),
     cell("note", say("gs-note", "Mix in the evening, then sleep. Most of the work is done by morning, and none of it by you."), { start: [1, 3, 4], row: [5, 7, 7], rows: 2 }),
     cell("picture", picture("A loaf with three cuts"), { span: [2, 2, 3], start: [3, 7, 10], row: 7, rows: 2 }),
   ] });
 
-  const figure = (name, amount, more) => cell("label", h("div", {}, say("gs-amount", amount), say("gs-label gs-quiet", name)), more);
+  const figure = (name, amount, more) => cell("label", [say("gs-amount", amount), say("gs-label gs-quiet", name)], more);
   /** A page that scrolls: no rows, the words decide how tall it gets. */
   const page = () => Grid.create({ cells: [
     cell("label", say("gs-label", "Essay")),
     cell("title", say("gs-title", "Time is the fifth ingredient", "h3"), { span: [4, 8, 9], start: [1, 1, 4], hang: true }),
     cell("note", say("gs-note", "Written in a cold kitchen, with a dough that took all night."), { start: 1 }),
-    cell("reading", h("div", { className: "gs-text" },
-      h("p", {}, "A dough that is hurried tastes of flour. Left alone in a cool place, the same dough tastes of something, and nobody had to do anything for it."),
-      h("p", {}, "So the plan starts from the hour you want to eat, and counts back. What lies between two steps is yours.")), { start: [1, 1, 4] }),
+    cell("reading", [
+      say("gs-text", "A dough that is hurried tastes of flour. Left alone in a cool place, the same dough tastes of something, and nobody had to do anything for it."),
+      say("gs-text", "So the plan starts from the hour you want to eat, and counts back. What lies between two steps is yours.")], { start: [1, 1, 4] }),
     figure("Flour", "500 g", { start: 1 }), figure("Water", "350 g"), figure("Starter", "100 g"), figure("Salt", "10 g"),
   ] });
 
@@ -89,7 +89,7 @@
   const RULES = [
     ["Begin at a field", `There are always ${fields} fields. What begins at one of them keeps its place when the columns change from 12 to 8 to 4. Only a label may begin between two fields.`],
     ["Line up what is seen", "Words line up by their words, a button with a face by its face, a picture by its edge. The first letter of a large title is moved onto the line, because its own room would hold it back."],
-    ["Top edges meet in a row, left edges in a column", "On a sheet, the last line of text and the lower edge of a picture may end on the same row."],
+    ["Capitals meet in a row", "Large and small words begin at the height of their capitals, level with the top of a picture. On a sheet the last line can stand on the same line as a picture's lower edge."],
     ["Two sizes, far apart", "One thing is large, everything else is small. On a sheet the large one is cover, at least four times the small text. A size in between makes both look like a mistake."],
     ["Leave a field free", "At least one of the four stays empty beside or under the large thing. Room is part of the arrangement, not what is left of it."],
     ["One thing in tintColor", "A face or a picture. Words stay ink."],
@@ -111,6 +111,7 @@
     ["Columns and gutter", "ColumnGrid, ours. For equal things in rows the system's LazyVGrid, for one row of them containerRelativeFrame", "Compose's Grid with these columns and gaps, still experimental in 1.12. For equal things LazyVerticalGrid", "Grid, ours, on CSS grid"],
     ["Larger text", "Dynamic Type, through ScaledMetric. At the accessibility sizes an iPhone has one column", "sp. Divide the width by the font scale before choosing the step", "rem"],
     ["Right to left", "Leading and trailing", "start and end", "The columns begin at the right. The first letter is not moved"],
+    ["Height of capitals", "Not done: a row lines up by the top of its views", "Not done", "text-box, in current browsers. An older one lines up by the top of the lines"],
     ["Rows", "Not in the package. A sheet is a picture or a page", "Rows of the same Grid", "For a sheet only"],
   ];
   const READ = [
