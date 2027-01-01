@@ -23,7 +23,7 @@ for (const [kind, engine] of [["chromium", chromium], ["webkit", webkit]].filter
       for (const size of ["150%", "200%"]) { await page.evaluate((s) => { document.documentElement.style.fontSize = s; }, size); await page.waitForTimeout(400); await shot(`lines-${size.slice(0, 3)}`); }
       await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
     }
-    if (name === "phone" && colorScheme === "light") { await press("Desktop"); await shot("lines-Desktop"); await press("Here"); await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; }); await page.waitForTimeout(400); await shot("lines-200"); await page.evaluate(() => { document.documentElement.style.fontSize = ""; }); }
+    if (name === "phone" && colorScheme === "light") { await press("Desktop"); await shot("lines-Desktop"); await press("Here"); await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; }); await page.waitForTimeout(400); await shot("lines-200"); console.log("scrolls", kind, await page.evaluate(() => { const s = [...document.querySelectorAll(".gs-controls ui-segmented-control")].at(-1); s.scrollLeft = 999; return [s.clientWidth, s.scrollWidth, s.scrollLeft, getComputedStyle(s).overflowX]; })); await page.evaluate(() => { document.documentElement.style.fontSize = ""; }); }
     await page.waitForTimeout(300);
     await page.screenshot({ path: `look/out/${kind}-${name}-${colorScheme}-page.png`, fullPage: true });
     // Where the letters really begin, against the first column.
