@@ -1,6 +1,6 @@
 name: Look
 on: { push: { branches: [grid-look] } }
-permissions: { contents: write }
+permissions: { contents: read }
 jobs:
   look:
     strategy: { fail-fast: false, matrix: { kind: [chromium, webkit] } }
@@ -16,5 +16,3 @@ jobs:
         run: cd look && npx playwright install --with-deps webkit
       - run: mkdir -p ~/.fonts && cd look && fc-match system-ui
       - run: cp look.mjs look/ && (python3 -m http.server 8123 -d _site & ) && sleep 1 && KIND=${{ matrix.kind }} node look/look.mjs
-      - if: ${{ !cancelled() }}
-        run: cd look/out && git init -q -b grid-look-pictures-${{ matrix.kind }} && git add . && git -c user.name=look -c user.email=noreply@anthropic.com commit -qm pictures && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" grid-look-pictures-${{ matrix.kind }}
