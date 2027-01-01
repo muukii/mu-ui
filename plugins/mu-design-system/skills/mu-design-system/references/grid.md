@@ -31,7 +31,7 @@ Say what a thing is, and it knows its columns. Set another number where the page
 
 - **Begin at a field:** There are always 4 fields. What begins at one of them keeps its place when the columns change from 12 to 8 to 4. Only a label may begin between two fields.
 - **Line up what is seen:** Words line up by their words, a button with a face by its face, a picture by its edge. The first letter of a large title is moved onto the line, because its own room would hold it back.
-- **Top edges meet in a row, left edges in a column:** On a sheet, the last line of text and the lower edge of a picture may end on the same row.
+- **Capitals meet in a row:** Large and small words begin at the height of their capitals, level with the top of a picture. On a sheet the last line can stand on the same line as a picture's lower edge.
 - **Two sizes, far apart:** One thing is large, everything else is small. On a sheet the large one is cover, at least four times the small text. A size in between makes both look like a mistake.
 - **Leave a field free:** At least one of the four stays empty beside or under the large thing. Room is part of the arrangement, not what is left of it.
 - **One thing in tintColor:** A face or a picture. Words stay ink.
@@ -73,6 +73,7 @@ The columns are the same everywhere. The margin belongs to the platform.
 | Columns and gutter | ColumnGrid, ours. For equal things in rows the system's LazyVGrid, for one row of them containerRelativeFrame | Compose's Grid with these columns and gaps, still experimental in 1.12. For equal things LazyVerticalGrid | Grid, ours, on CSS grid |
 | Larger text | Dynamic Type, through ScaledMetric. At the accessibility sizes an iPhone has one column | sp. Divide the width by the font scale before choosing the step | rem |
 | Right to left | Leading and trailing | start and end | The columns begin at the right. The first letter is not moved |
+| Height of capitals | Not done: a row lines up by the top of its views | Not done | text-box, in current browsers. An older one lines up by the top of the lines |
 | Rows | Not in the package. A sheet is a picture or a page | Rows of the same Grid | For a sheet only |
 
 ## Properties
@@ -92,9 +93,9 @@ Of the grid, and of each thing on it. A value per step is written [compact, medi
 | start | Look | The column it begins at. None: the next free one | A column, per step | None |
 | row | Look | On a sheet: the row it begins at | A row, per step | None |
 | rows | Look | On a sheet: how many it takes | Rows, per step | 1 |
-| align | Look | At the top of its rows or at the bottom | start, end | start |
+| align | Look | On a sheet: at the top of its rows or at the bottom | start or end, per step | start |
 | hang | Look | For large words: the first letter itself meets the column, not the room beside it | true, false | false |
-| content | Content | Any element, or words | An element | Needed |
+| content | Content | Words, an element, or several of them one under the other | An element | Needed |
 
 ## As read, and here
 
