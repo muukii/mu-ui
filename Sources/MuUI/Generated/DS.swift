@@ -54,6 +54,56 @@ public enum DS {
     }
   }
 
+  /// The columns a page stands on: four fields, each divided further when there is more room.
+  /// `ColumnGrid` uses them. Larger text leads to the step below, as a smaller window does.
+  public enum Grid: Int, CaseIterable, Sendable {
+    case single, compact, medium, expanded
+
+    /// The room it begins at, margins included, at the normal text size.
+    public var from: CGFloat {
+      switch self {
+      case .single: 0
+      case .compact: 288
+      case .medium: 600
+      case .expanded: 840
+      }
+    }
+    public var columns: Int {
+      switch self {
+      case .single: 1
+      case .compact: 4
+      case .medium: 8
+      case .expanded: 12
+      }
+    }
+    /// Where the system gives no margin of its own.
+    public var margin: CGFloat {
+      switch self {
+      case .single: 16
+      case .compact: 16
+      case .medium: 24
+      case .expanded: 32
+      }
+    }
+    /// Between two columns.
+    public var gutter: CGFloat {
+      switch self {
+      case .single: 8
+      case .compact: 8
+      case .medium: 12
+      case .expanded: 16
+      }
+    }
+
+    /// From one row of things to the next.
+    public static let between: CGFloat = 32
+
+    /// The step for this much room between the margins. `scale` is the reader's text size, 1 when it is normal.
+    public static func fitting(_ width: CGFloat, scale: CGFloat = 1) -> Grid {
+      allCases.last { width + 2 * $0.margin >= $0.from * scale } ?? .single
+    }
+  }
+
   /// At the normal text size. A view multiplies them by its own
   /// `@ScaledMetric(relativeTo: .subheadline) private var scale: CGFloat = 1`, so that they grow with its text.
   public enum Height {

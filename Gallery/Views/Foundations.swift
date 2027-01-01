@@ -176,6 +176,16 @@ struct Foundations: View {
         }
       }
     }
+    Section("DS.Grid") {
+      ForEach(DS.Grid.allCases, id: \.self) { step in
+        LabeledContent {
+          Text("\(step.columns)")
+        } label: {
+          Text("\(step)")
+          Text("From \(Int(step.from)) pt, gutter \(Int(step.gutter)) pt")
+        }
+      }
+    }
     Section("DS.Corner") {
       corner("mark", DS.Corner.mark)
       corner("small", DS.Corner.small)

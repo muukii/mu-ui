@@ -2,7 +2,7 @@
 name: mu-design-system
 description: >-
   Build or review UI with MuDesignSystem: its colours with one tintColor, type, continuous and
-  concentric corners, springs, meanings (primary, cancel, destructive, in a dialog), and its
+  concentric corners, springs, grid, meanings (primary, cancel, destructive, in a dialog), and its
   components for iOS (SwiftUI), Android (Compose) and the web, landing pages included. Use when the
   user names MuDesignSystem or Mu's design system, when the project already uses its files (DS.Colors,
   ActionButtonKind, `import MuUI`, tokens.js with tintColor), or when a found UI should be brought to its look.
@@ -10,7 +10,7 @@ description: >-
 license: MIT, in LICENSE.txt. The files in assets/web/vendor are Apache-2.0.
 metadata:
   source: https://claude.ai/artifact/U8vmbqMHXnEryYa5k5CwUa
-  page-version: "1798543924-74c8"
+  page-version: "unpublished"
 ---
 
 # MuDesignSystem
@@ -40,7 +40,8 @@ is done, and which file of which skill answers which question.
 2. **Words.** Write every text on the screen before laying it out, also for empty, failed and done.
    The large sentences of a page that presents something come from a copywriting skill the user has.
 3. **Structure.** Pick the kind of screen and the parts from `references/screens.md`, and for a page
-   that presents something from `references/landing-pages.md`. Then borrow how to arrange them.
+   that presents something from `references/landing-pages.md`. Things of different widths beside each
+   other stand on the columns in `references/grid.md`. Then borrow how to arrange them.
 4. **Look.** From here. Say what each thing means with the tables below; that decides almost
    everything. On iOS and Android take the platform's own component first, set only what it offers
    and draw nothing over it. On the web all of it is ours. A value that is missing is named in the
@@ -107,6 +108,8 @@ told its role.
 - **Continuous corners everywhere**, on the web too and on capsules too. On the web that means
   `data-corner` and `DesignPlayground.continuousCorners(root)`, never `border-radius`.
 - **A corner inside a corner is concentric:** inner radius = outer radius − gap.
+- **One set of columns on a page:** four fields of 1, 2 or 3 columns by the room, `Semantics.cell` says
+  what takes how many, and something begins at a field. Not for lists, forms and settings.
 - **One highlight in a large text:** `ink` for it, `recede` for the rest, from 24 points up.
 - **At home on each platform:** Dynamic Type on iOS, Material 3 on Android, WCAG and the browser's
   settings on the web. Light, dark, more contrast and Reduce Motion all work.
@@ -165,6 +168,7 @@ import MuUI
 ActionButton("Save", action: save)
 ActionButton("Cancel", .cancel, in: .box, action: close)
 ContentView().tintColor(.blue) // recolours everything emphasised inside
+ColumnGrid { Text(story).onGrid(.reading) }.scenePadding(.horizontal) // columns; the margin is the system's
 ```
 
 The package holds the values (`DS`), the meanings and the parts that iOS does not have. Where iOS has
@@ -204,6 +208,8 @@ the part says which. Behaviour comes from Vercel's UI SDK (beta, bundled in
 ActionButton.create({ ...Semantics.button("cancel", "box"), label: "Cancel" }).element;
 DesignPlayground.continuousCorners(document.body); // once the parts are in the document
 ```
+
+For things side by side load `grid/Grid.js` too, after the files above, and lay them out with `Grid.create`.
 
 `page-motion.js` belongs to the first group because it sets the springs as CSS curves. Without it
 everything still works, but moves with a plain curve. The files in `assets/web/snippets/` show the

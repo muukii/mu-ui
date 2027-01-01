@@ -43,6 +43,18 @@
     filter: { use: "Narrows down what is listed, to one kind at a time", part: "FilterChips", set: {}, ios: "Toggle, .button" },
   };
 
+  // MARK: On the grid
+
+  // What something is on a page, and how many columns that takes: [compact, medium, expanded]. Where there is
+  // one column only, everything takes it.
+  const cells = {
+    title: { use: "The one large thing. What it leaves free stays free", set: { span: [4, 8, 12] } },
+    reading: { use: "Text that is read from start to end, 45 to 80 letters to a line", set: { span: [4, 6, 6] } },
+    picture: { use: "Something to look at", set: { span: [4, 4, 6] } },
+    note: { use: "A few lines of small text", set: { span: [4, 4, 3] } },
+    label: { use: "A name, a date, a figure: a line or two", set: { span: [2, 2, 3] } },
+  };
+
   // MARK: Colours
 
   // The meaning of a colour: [value in tokens.js, what it says, colour role in Material 3]. In a style sheet
@@ -82,6 +94,9 @@
   const button = (meaning = "primary", place = "page") => ({ ...look("action", actions, meaning), ...look("place", places, place) });
   /** The same for a SegmentedControl, or for FilterChips. */
   const choice = (meaning = "view", place = "page") => ({ ...look("choice", choices, meaning), size: look("place", places, place).size });
+
+  /** The columns something takes on the Grid. Spread it into a cell. */
+  const cell = (meaning) => ({ ...look("cell", cells, meaning) });
 
   function css() {
     const line = ([name, [value]]) => `--color-${name}: var(--${value});`;
@@ -139,6 +154,17 @@ ${each(places, (name, { set }) => `    case .${name}: ${shapes[set.shape]}`)}
   }
 }
 
+/// What something is on a \`ColumnGrid\`. That decides how many columns it takes.
+public enum GridCell: Sendable {
+${each(cells, (name, { use }) => `  /// ${use}.\n  case ${name}`)}
+
+  public var span: GridColumns {
+    switch self {
+${each(cells, (name, { set }) => `    case .${name}: GridColumns(${set.span.join(", ")})`)}
+    }
+  }
+}
+
 extension DS {
   /// Colours by what they say. The ones that follow the tint are in \`DS.Tint\`, by the same meanings:
 ${Object.entries(colors).filter(([, [value]]) => value in tint).map(([name, [value]]) => `  /// ${camel(name)} is \`${value === "tint-color" ? "\\.tintColor" : tint[value]}\`.`).join("\n")}
@@ -149,5 +175,5 @@ ${neutral.map(([name, [value, use]]) => `    /// ${use}.\n    public static let 
 `;
   }
 
-  return { actions, places, choices, colors, button, choice, css, swift };
+  return { actions, places, choices, cells, colors, button, choice, cell, css, swift };
 });

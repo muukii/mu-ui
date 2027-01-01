@@ -23,7 +23,7 @@ make this folder with `skill/build.js`. Corrections go to the page.
 | In the skill | What it holds |
 | --- | --- |
 | `SKILL.md` | The order of work, meanings, rules, the list of parts |
-| `references/` | The page in words: foundations, semantics, landing pages, one file per part |
+| `references/` | The page in words: foundations, semantics, grid, landing pages, one file per part |
 | `assets/ios` | The source of the Swift package `MuUI`, to read. It is made in `Sources` and `Examples` of this repository |
 | `assets/android` | The theme and the button for Android. Not compiled yet |
 | `assets/web` | The code the page runs, with `example.html` |

@@ -1,0 +1,23 @@
+<main id="page"></main>
+
+<script>
+  const words = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+
+  // A page that scrolls. Each thing says what it is; `start` is the column it begins at, per step:
+  // [compact, medium, expanded]. Without one it takes the next free columns.
+  const page = Grid.create({
+    cells: [
+      { ...Semantics.cell("label"), content: words("p", "Essay") },
+      { ...Semantics.cell("title"), span: [4, 8, 9], start: [1, 1, 4], hang: true, content: words("h1", "Time is the fifth ingredient") },
+      { ...Semantics.cell("note"), start: 1, content: words("p", "Written in a cold kitchen.") },
+      { ...Semantics.cell("reading"), start: [1, 1, 4], content: words("p", "A dough that is hurried tastes of flour.") },
+    ],
+  });
+  document.querySelector("#page").append(page.element);
+
+  // To check what stands on them, show the columns.
+  page.setLines(true);
+
+  // A sheet, whose height is set, has rows too:
+  // Grid.create({ rows: 8, ratio: ["4 / 5", "16 / 10", "16 / 10"], cells: [{ row: 7, rows: 2, ... }] })
+</script>

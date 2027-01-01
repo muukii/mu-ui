@@ -21,7 +21,7 @@ Each phase leaves something behind for the next one, and touches only its own la
 | --- | --- | --- | --- |
 | Brief | None | One sentence: who does what here. A list of the material, and of what is missing | Someone else could say what does not belong on the screen |
 | Words | Names in Semantics | Every text on the screen, also for empty, failed and done | Each button says what happens, and one thing has one name everywhere |
-| Structure | Screens, components | A plain layout for a narrow and a wide screen | With blurred eyes the first thing is the right one |
+| Structure | Screens, grid, components | A plain layout for a narrow and a wide screen | With blurred eyes the first thing is the right one |
 | Look | Semantics, properties, foundations | The screen, in light and dark | No value that is not in Foundations |
 | Motion | Motion in Foundations | What moves, why, and with which spring | Every movement can be interrupted, and none is missed when it is off |
 | Review | All of them | What was checked, what was changed, what is still open | The main action works to the end, also with the worst real content, a large text size and Reduce Motion |

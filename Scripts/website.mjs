@@ -13,13 +13,13 @@ mkdirSync(out, { recursive: true });
 cpSync(join(assets, "web"), out, { recursive: true, filter: (file) => !/(?:^|\/)(?:snippets|example\.html)$/.test(file) });
 cpSync(join(root, "Website"), out, { recursive: true });
 
-// The code samples a part names, such as entries/button/ActionButton.swift.txt.
+// The code samples the page names, such as entries/button/ActionButton.swift.txt.
 const swift = new Map(["Sources/MuUI", "Examples"].flatMap((folder) => walk(join(root, folder)).map((file) => [basename(file), join(root, folder, file)])));
 const homes = { swift: (name) => swift.get(`${name}.swift`), kt: (name) => join(assets, "android", `${name}.kt`), web: (name) => join(assets, "web/snippets", `${name}.html`) };
-for (const entry of walk(join(root, "Website/entries"))) {
-  for (const [, file, name, kind] of readFileSync(join(root, "Website/entries", entry), "utf8").matchAll(/"(entries\/[^"]+\/([^"/]+)\.(swift|kt|web)\.txt)"/g)) {
+for (const page of walk(join(root, "Website")).filter((file) => file.endsWith(".js"))) {
+  for (const [, file, name, kind] of readFileSync(join(root, "Website", page), "utf8").matchAll(/"((?:entries|grid)\/(?:[^"]+\/)?([^"/]+)\.(swift|kt|web)\.txt)"/g)) {
     const home = homes[kind](name);
-    if (!home || !existsSync(home)) throw new Error(`${entry} names ${file}, which is nowhere`);
+    if (!home || !existsSync(home)) throw new Error(`${page} names ${file}, which is nowhere`);
     cpSync(home, join(out, file));
   }
 }

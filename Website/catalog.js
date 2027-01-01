@@ -297,13 +297,14 @@
   // Views that are not entries, by address.
   const FOUNDATIONS = { id: "foundations", make: () => window.Catalog.foundations() };
   const SEMANTICS = { id: "semantics", make: () => window.Catalog.semantics() };
+  const GRID = { id: "grid", make: () => window.Catalog.grid() };
   const SCREENS = { id: "screens", make: () => window.Catalog.screens() };
   const MAKING = { id: "making", make: () => window.Catalog.making() };
   const PAGES = { id: "pages", make: () => window.Catalog.pages() };
   const SKILL = { id: "skill", make: () => window.Catalog.skill(), reach: (part, arriving) => window.Catalog.skillFile(part, { arriving }) };
   const SAMPLE = { id: "sample", make: () => window.Catalog.sample(), bare: true }; // a page of its own, without this one's bar
   const PLAIN = { id: "llms", make: () => window.Catalog.plain() };
-  const VIEWS = [FOUNDATIONS, SEMANTICS, SCREENS, MAKING, PAGES, SKILL, PLAIN, SAMPLE];
+  const VIEWS = [FOUNDATIONS, SEMANTICS, GRID, SCREENS, MAKING, PAGES, SKILL, PLAIN, SAMPLE];
   let view = null, bar = null, side = null, search = null;
   const clearSearch = () => { state.q = ""; search.setValue(""); };
   const typing = () => document.activeElement?.id === "q"; // a search keeps its field
@@ -398,7 +399,7 @@
     bar = TopBar.create({ label: "Views", name: "MuDesignSystem", home: ["The whole library", "#"], leading: menu.element, search: search.element, trailing: tint, onSelect });
     document.getElementById("top").append(bar.element);
     side = SideBar.create({ label: "Everything", onSelect, groups: [
-      { items: [["Library", "#"], ["Foundations", "#foundations"], ["Semantics", "#semantics"], ["Screens", "#screens"], ["Making a screen", "#making"], ["Landing pages", "#pages"], ["The skill", "#skill"], ["For AI", "#llms"]] },
+      { items: [["Library", "#"], ["Foundations", "#foundations"], ["Semantics", "#semantics"], ["Grid", "#grid"], ["Screens", "#screens"], ["Making a screen", "#making"], ["Landing pages", "#pages"], ["The skill", "#skill"], ["For AI", "#llms"]] },
       ...LEVELS.map(([kind, title]) => ({ title, items: [...entries.filter((entry) => entry.kind === kind).map((entry) => [entry.title, `#${entry.id}`]), ...(kind === "Page part" ? [["Sample page", "#sample"]] : [])] })),
       { title: "Foundations by section", items: window.Catalog.sections.map((title) => [title, `#foundations/${slug(title)}`]) },
     ] });
